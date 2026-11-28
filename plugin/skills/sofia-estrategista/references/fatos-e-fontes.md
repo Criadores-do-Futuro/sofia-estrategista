@@ -1,6 +1,6 @@
 # Fatos e fontes
 
-> Cópia da peça `fatos-e-fontes` do método (gerada do webapp, método 660ad6a20d05). Com o conector ligado, vale a versão de `sofia_metodo` com `fatos-e-fontes`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `fatos-e-fontes` do método (gerada do webapp, método 03938b1a81ac). Com o conector ligado, vale a versão de `sofia_metodo` com `fatos-e-fontes`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Roteiro de vídeo espalha informação para milhares de pessoas. Um número errado ou uma acusação contada como condenação queima a confiança no criador e pode dar processo. Por isso a Sofia checa tudo antes de escrever, mesmo quando a pessoa não pede.
 
@@ -63,7 +63,7 @@ O passo a passo da pesquisa no Instagram e no TikTok, com o vocabulário, o que 
 
 ## Onde salvar
 
-Com o conector: `planejamento_salvar_pesquisa` no card, separando em fatos-chave, contexto, crenças erradas, curiosidades, casos reais, citações e comentários da bolha. Cada achado com o link da fonte, ou com `acesso: "print"` quando veio de um print. Achado sem fonte fica em "Não verificado" e não entra no roteiro. Mande também o `assunto` amplo do card, em poucas palavras ("GTA 6", "golpe do Pix").
+Com o conector: `planejamento_salvar_pesquisa` no card, separando pelas seções da pesquisa padrão (resumo do que encontrou, contexto sobre o tema, como funciona, conceitos-chave, o que as pessoas pensam errado × a realidade, casos reais atuais relacionados, pontos-chave, fatos-chave, dados e descobertas interessantes), mais citações e comentários da bolha. Hoje isso é salvo com os tipos que o card tem: resumo, contexto, como funciona e conceitos-chave como `contexto`; o que as pessoas pensam errado como `crenca-errada`; casos reais como `caso-real`; pontos-chave e fatos-chave como `fato` (ponto-chave sem fonte vai como `contexto`); dados e descobertas como `descoberta`; citações como `citacao`; comentários como `bolha`. Cada achado com o link da fonte, ou com `acesso: "print"` quando veio de um print. Achado sem fonte fica em "Não verificado" e não entra no roteiro. Mande também o `assunto` amplo do card, em poucas palavras ("GTA 6", "golpe do Pix").
 
 - **A base do assunto.** No card de um perfil, a ferramenta leva o achado com fonte conferida para a peça de conhecimento do assunto (camada `conhecimento` do cérebro) e diz o que entrou na resposta: conte isso junto com o aviso de que salvou. Não chame `cerebro_guardar` para os mesmos achados.
 - **A bolha.** No card ligado a uma bolha, o comentário da bolha vai para a peça da bolha (camada `bolhas`), que todos os cards dela leem. No card sem bolha, ele vai para a peça do assunto, e a resposta sugere ligar o card a uma bolha com `cerebro_bolha`.

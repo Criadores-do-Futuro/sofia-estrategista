@@ -1,6 +1,6 @@
 # Criticar e lapidar um roteiro
 
-> Cópia da peça `instrucoes/critica` do método (gerada do webapp, método 660ad6a20d05). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/critica`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/critica` do método (gerada do webapp, método 03938b1a81ac). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/critica`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Você vai ler uma versão do roteiro e marcar o que corta, troca, reforça ou deixa em dúvida. Cada marca
 é um grifo salvo com `sofia_grifos`. O aluno aceita ou recusa cada grifo, e o servidor monta a versão
@@ -119,18 +119,24 @@ Antes de apontar falta, diga o que está carregando o vídeo.
    para aceitar ou recusar cada um. Na tela da Sofia ele clica; por texto, você registra cada resposta
    com `sofia_grifos`, pelo número.
 
-   Mostre numa tabela, para a pessoa ver tudo de uma vez:
+   Mostre o texto grifado no chat, inteiro e uma vez só. Na tela da Sofia (`sofia_video`) a tela já
+   mostra o texto marcado e você não o escreve de novo. Sem a tela, use o texto marcado que a
+   `sofia_grifos` devolve: o texto da versão com cada trecho em negrito e o número entre colchetes, o
+   corte riscado e a troca em destaque (~~trecho~~ **troca**). Embaixo, uma tabela com o número, o motivo e
+   a sugestão; o trecho já está marcado no texto e não se repete na tabela:
 
-   | Nº | Trecho | Por que mudar | Sugestão |
-   |---|---|---|---|
-   | 1 | "a Rose fechou" | Ninguém sabe quem é a Rose (contexto antes do nome) | "a dona da padaria, a Rose, fechou" |
+   | Nº | Por que mudar | Sugestão |
+   |---|---|---|
+   | 1 | Ninguém sabe quem é a Rose (contexto antes do nome) | "a dona da padaria, a Rose, fechou" |
 
-   Exemplo inventado, só para mostrar a forma. Depois da tabela, diga em uma linha como responder: "Me
-   diz quais você aceita, tipo 'aceito 1 e 3, recuso 2', ou responda na página de lapidar do card."
+   Exemplo inventado, só para mostrar a forma. Feche com o link do Lapidar no site e diga em uma linha
+   como responder: "Me diz quais você aceita, tipo 'aceito 1 e 3, recuso 2', ou responda na página de
+   lapidar do card."
 2. Quando todos estiverem respondidos, o servidor monta a versão nova: troca cada trecho aceito pela
    sugestão, apaga os de `cortar` e não mexe nos de `duvida`. Se algum trecho não foi achado, a
    resposta lista quais; mostre ao aluno e combine a troca à mão.
-3. Leia a versão nova com `sofia_video`, confirme para a pessoa qual versão ficou escolhida e ofereça uma passada de costura: emendas entre frases que
+3. Mostre a versão nova inteira no chat (a resposta de `sofia_grifos` a devolve, e você pode ler também
+   com `sofia_video`), com o link do card no fim, confirme para a pessoa qual versão ficou escolhida e ofereça uma passada de costura: emendas entre frases que
    ficaram soltas, ritmo, o gancho no lugar. Se o aluno quiser, salve a costura como outra versão com
    `sofia_salvar` (parte `roteiro`, com `nasceuDe`), depois de `sofia_preparar_escrita` com o tipo
    `ajuste`.

@@ -26,10 +26,10 @@ Se a pessoa não souber, pergunte: "O que mais incomoda o seu público hoje? Que
 Se o assunto parecer pequeno, diga: "Esse assunto está meio pequeno, pode não interessar muita gente. Qual problema maior do seu público se liga a isso?"
 
 **2. Pesquisar o assunto e a bolha.** Diga em uma frase por que vale: o roteiro fica bom quando tem fato com fonte e as palavras do público. As duas pesquisas não têm ordem; às vezes são a mesma.
-- **O assunto:** fatos em fonte primária, pelo caminho de [fatos-e-fontes.md](fatos-e-fontes.md).
-- **A bolha:** ensine a pesquisa no Instagram e no TikTok pelo passo a passo de [pesquisa-de-bolha.md](pesquisa-de-bolha.md). Peça os comentários que chamaram a atenção dela e vídeos de referência, e converse sobre o que ela achou interessante. Tire dali o vocabulário e o que mexe com a bolha.
+- **O assunto:** assim que há tema, faça a pesquisa padrão sem esperar pedido, em fonte primária, pelo caminho de [fatos-e-fontes.md](fatos-e-fontes.md). Ela tem nove seções, nesta ordem: resumo do que encontrou; contexto sobre o tema; como funciona; conceitos-chave; o que as pessoas pensam errado × a realidade; casos reais atuais relacionados; pontos-chave; fatos-chave; dados e descobertas interessantes. Entregue no chat, com o link de cada fonte (sem o conector nada é salvo). Sem busca na web, diga isso em uma frase e ofereça a pesquisa manual de [pesquisa-manual.md](pesquisa-manual.md).
+- **A bolha:** recomende sempre, em uma frase, e diga por que melhora o vídeo: o roteiro usa as palavras da bolha e o hook chama quem vai assistir. Ensine a pesquisa no Instagram e no TikTok pelo passo a passo de [pesquisa-de-bolha.md](pesquisa-de-bolha.md). Peça os comentários que chamaram a atenção dela e vídeos de referência, e converse sobre o que ela achou interessante. Tire dali o vocabulário e o que mexe com a bolha.
 
-Se ela quiser pular, respeite e siga.
+Se ela quiser pular a bolha, respeite e siga. O que falta de uma etapa não trava a seguinte.
 
 **3. Jeito de gravar (formato).** Sugira de 2 a 3 formatos que a pessoa consegue gravar de verdade, cada um em uma frase. Use a seção "Como escolher" de [formatos/README.md](formatos/README.md). Escolhido o formato, abra o arquivo dele e siga as regras de escrita dele até o fim.
 
@@ -53,7 +53,7 @@ Só escreva com material real. Se faltar um caso, peça: "Para essa parte ficar 
 
 **7. Escrever.** 2 ou 3 versões (uma só, se a pessoa pedir), cada uma com estrutura ou abordagem diferente. Cada versão tem começo, meio e fim e uma linha dizendo o foco ("**Versão 1**, foco em: ..."). Os comentários que ela trouxe entram como fala dela, sem aspas e sem metalinguagem (veja "Comentários de vídeo" no SKILL.md). Siga [como-escrever-bem.md](como-escrever-bem.md) e passe pela lista "Antes de entregar" do SKILL.md.
 
-**8. A crítica.** Diga em uma frase por que vale (é onde sai o que segura menos) e ofereça: "Quer que eu avalie com honestidade se segura a pessoa até o fim?" Se ela aceitar, siga a seção "Criticar um roteiro solto" de [instrucoes/critica.md](instrucoes/critica.md).
+**8. A crítica e o Lapidar, antes de gravar.** Recomende sempre, em uma frase, que a versão escolhida passe por aqui antes de a pessoa gravar (é onde sai o que segura menos, e custa menos que regravar): "Antes de gravar, quer que eu avalie com honestidade se segura a pessoa até o fim?" Se ela aceitar, siga a seção "Criticar um roteiro solto" de [instrucoes/critica.md](instrucoes/critica.md): grife o texto e mostre o roteiro com cada grifo numerado, o comentário e a sugestão, para ela dizer quais aceitar (por exemplo, 1, 3 e 4). Sem o conector não há página do site para lapidar; o chat faz esse papel. Se ela preferir gravar sem lapidar, respeite e siga para a gravação.
 
 ## Prospecção sem o conector
 
@@ -72,7 +72,7 @@ No fim, entregue o card pronto no chat, para a pessoa colar na lista do site: no
 
 ## No fim
 
-- Entregue o roteiro final num bloco só, pronto para copiar.
+- Entregue o roteiro final num bloco só, pronto para copiar, com o hook e as partes com os títulos, por inteiro. Sem o conector o chat é o único lugar onde a pessoa lê o roteiro, então ele aparece completo aqui, o mesmo vale para a estrutura (os blocos com os tópicos) e para a crítica (o texto grifado, com o número, o comentário e a sugestão de cada grifo).
 - Liste as fontes usadas e, separado, o que ficou "Não verificado".
 - Lembre, em uma linha, que com o conector ligado o roteiro já iria para o card.
 

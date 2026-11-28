@@ -1,6 +1,6 @@
 # Estrutura Análise
 
-> Cópia da peça `estruturas-de-roteiro/analise` do método (gerada do webapp, método 660ad6a20d05). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/analise`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `estruturas-de-roteiro/analise` do método (gerada do webapp, método 03938b1a81ac). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/analise`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Conflito → Resultados → 3 motivos → Moral.**
 

@@ -55,6 +55,7 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 - Em Brainstorming ou Estruturar, sem hook e estilo escolhidos, a ferramenta não salva e devolve o pacote de hook.
 - Salvar um roteiro com o card em Estruturar leva o card para Revisar. O card nunca volta de coluna.
 - Tema, pesquisa, ideia e estrutura têm ferramenta própria no quadro (veja a parte 2).
+- **Mostrar o que salvou.** A resposta devolve o texto salvo, com o hook e as partes com os títulos. Mostre-o à pessoa no chat, por inteiro e legível, não um resumo nem "salvei no card", e feche com uma linha com o link do card. Uma vez só: não escreva o texto de novo na mesma resposta. O mesmo vale para a versão de ajuste, que volta inteira.
 - **`conferencia`.** O selo que o `sofia_conferir` devolveu para esta versão. Com ele e o texto igual ao conferido, a versão fica marcada como conferida. Sem ele, a versão é salva assim mesmo e fica marcada como sem conferência. A resposta traz a linha "Conferência: …".
 
 **Detalhes do `sofia_briefing` e do `sofia_conferir`:**
@@ -66,7 +67,8 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 - Grifos novos da Sofia vão com o selo do pacote da crítica (`sofia_preparar_escrita` com `tipo: "critica"`) no campo `selo`, e com o selo de conferência da etapa critica no campo `conferencia`.
 - Cada grifo pode levar `regras`: até 6 códigos das regras que ele aponta (FH1, M3…). O site mostra o princípio em palavras; o código fica guardado.
 - **Grifos da pessoa:** com `doAluno: true`, o comentário vai nas palavras dela e o tipo é cortar, trocar ou dúvida. Não há aceito nem recusado: são os pedidos dela. Para escrever a versão nova a partir deles, chame `sofia_preparar_escrita` (ajuste) e salve com `nasceuDe` da versão grifada.
-- Respostas vão pelo número do grifo. Sem grifos nem respostas, a ferramenta lista os grifos da versão.
+- Respostas vão pelo número do grifo, aceito ou recusado. A pessoa pode dizer no chat "aceita 1, 3 e 4": você registra as respostas por número; o que ela não citou, pergunte antes de marcar. Sem grifos nem respostas, a ferramenta lista os grifos da versão.
+- Depois de grifar, mostre o texto grifado na conversa, por inteiro e legível, uma vez só. A resposta já devolve o texto marcado: cada trecho em negrito com o número entre colchetes, o corte riscado e a troca em destaque. Mostre-o e, embaixo, só o número, o comentário e a sugestão de cada grifo. Se a tela do `sofia_video` abrir, ela mostra o texto e você não o escreve de novo. Dê sempre o link do site numa linha no fim, já na versão: `/planejamento/{id}/lapidar?roteiro={id da versão}`.
 - Com todos respondidos, o servidor monta e salva a versão nova.
 
 ## 2. Quadro de planejamento
@@ -84,8 +86,8 @@ O quadro tem as colunas Brainstorming, Estruturar, Revisar, Lapidar e Gravar. Ca
 |---|---|---|
 | `planejamento_quadro` | Os cards e a coluna de cada um | A pessoa fala dos cards |
 | `planejamento_criar_card` | Cria um card | Ideia aprovada |
-| `planejamento_salvar_pesquisa` | Salva a pesquisa nos grupos: fatos-chave, contexto, crenças erradas, curiosidades, casos reais, citações, comentários da bolha. Também guarda outras ideias de vídeo. No card de um perfil, o achado com fonte conferida vai também para a peça de conhecimento do assunto, que outros cards do mesmo assunto reaproveitam. O comentário da bolha vai para a peça da bolha, no card ligado a uma, ou para a do assunto, no card sem bolha (conte isso, com a linha que a ferramenta devolve) | Depois de pesquisar |
-| `planejamento_estruturar_card` | Grava o que entra em cada bloco da estrutura, em tópicos curtos ligados aos achados | Em Estruturar, sem texto falado |
+| `planejamento_salvar_pesquisa` | Salva a pesquisa padrão (nove seções) e a da bolha, cada achado no tipo que o card aceita hoje: `contexto` (resumo, contexto, como funciona, conceitos-chave), `crenca-errada`, `caso-real`, `fato` (pontos-chave e fatos-chave), `descoberta` (dados e descobertas, que o site mostra como Curiosidades), `citacao` e `bolha`. Também guarda outras ideias de vídeo. No card de um perfil, o achado com fonte conferida vai também para a peça de conhecimento do assunto, que outros cards do mesmo assunto reaproveitam. O comentário da bolha vai para a peça da bolha, no card ligado a uma, ou para a do assunto, no card sem bolha (conte isso, com a linha que a ferramenta devolve) | Sozinha, assim que o card tem tema no Brainstorming (a pesquisa padrão do assunto); depois, a cada pesquisa nova |
+| `planejamento_estruturar_card` | Grava o que entra em cada bloco da estrutura, em tópicos curtos ligados aos achados. A resposta devolve os blocos salvos: mostre-os à pessoa no chat, cada bloco com o nome e os tópicos, e feche com uma linha com o link do card | Em Estruturar, sem texto falado |
 | `planejamento_mover_card` | Move o card de coluna | Quando a coluna nova tem o que pede |
 | `planejamento_editar_card` | Atualiza campos: tema, notas, ideia, paraQuem, formato, estrutura, elementos, princípios, hook, estilo, roteiroEscolhido, statusDeGravacao e outros | Trocar a versão escolhida, corrigir um campo |
 | `planejamento_gravar` | O roteiro escolhido pronto para gravar, em partes, com a situação da gravação e, se já houver, o guia de cena de cada parte | Card em Gravar |
@@ -116,7 +118,7 @@ O servidor avisa quando há acusação (diga quem acusa e que não há condenaç
 - **Para Revisar:** o card precisa do hook e do estilo escolhidos pela pessoa e do selo do pacote de hook (`sofia_preparar_escrita` com `tipo: "hook"`) no campo `selo`. Mande `escolhidoPeloAluno: true` só depois da resposta dela. Escolha só do hook ou só do estilo fica salva e o card não anda.
 - **Em Revisar sem roteiro:** o card anda e a resposta traz o pacote do roteiro.
 - **Para Lapidar sem grifos:** o card não anda e a resposta traz o pacote da crítica.
-- **Para Gravar:** os grifos precisam estar todos respondidos. O servidor monta a versão com os grifos aceitos. O card nunca é marcado como gravado sozinho.
+- **Para Gravar:** a versão escolhida precisa ter passado pelo Lapidar (ela mesma grifada, ou nascida de uma versão grifada). Sem isso o card não anda, e a resposta traz o pacote da crítica e o link do site `/planejamento/{id}/lapidar?roteiro={id da versão}`. Grife, mostre o texto grifado na conversa (a tela do `sofia_video`, se o app abrir; senão, texto legível), dê sempre o link e ofereça "diga quais aceitar (por exemplo 1, 3 e 4)": a resposta vai por `sofia_grifos` (`respostas`). Se a pessoa quiser gravar sem lapidar, mande `semLapidar: true` e siga. Depois, os grifos precisam estar todos respondidos. O servidor monta a versão com os grifos aceitos. O card nunca é marcado como gravado sozinho.
 - `soMover: true` só quando a pessoa disser "só mova".
 - Quando a ação da coluna é da Sofia (escrever, grifar), faça e siga. Quando a escolha é da pessoa (hook, estilo, versão), pergunte.
 - Avise a pessoa em uma linha quando mover.
