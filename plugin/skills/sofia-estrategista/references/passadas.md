@@ -38,14 +38,14 @@ Se o pacote não trouxer a seção "Passos e equipe desta etapa", ou disser que 
 
 1. `sofia_preparar_escrita` com `tipo: "ideia"` e `entrega: "orquestrar"`.
 2. `sofia_briefing` com `papel: "estrategista-de-ideias"` e `etapa: "ideia"`, todas as partes. Monte, sem mostrar, de 3 a 5 direções no modelo de ideia e até 5 perguntas, da que mais muda a direção para a que menos muda.
-3. `sofia_briefing` com `papel: "especialista-em-bolha"` e `etapa: "ideia"`. Monte 2 ou 3 bolhas candidatas com o plano de pesquisa de cada uma. Se já há tema, faça junto a primeira pesquisa, pela parte 3, com `sofia_briefing` do `pesquisador` na `etapa: "ideia"`.
+3. `sofia_briefing` com `papel: "especialista-em-bolha"` e `etapa: "ideia"`. Monte 2 ou 3 bolhas candidatas com o plano de pesquisa de cada uma. A pesquisa padrão do assunto (nove seções, veja a parte 3) sai junto, sempre que o card tem tema e ainda não tem a pesquisa dele, sem a pessoa pedir e sem perguntar: `sofia_briefing` do `pesquisador` na `etapa: "ideia"`, em paralelo com estes dois briefings. Salve o que ele devolver com `planejamento_salvar_pesquisa` e conte à pessoa em uma linha o que entrou, com o link do card que a ferramenta devolve.
 4. Os dois briefings entram uma vez por conversa. Se a resposta da pessoa mudar a direção, releia só as cartas do papel (`modo: "cartas"`).
-5. Converse: uma pergunta por vez, a mais valiosa primeiro. Grave cada decisão na hora: a bolha com `cerebro_bolha`, os achados com `planejamento_salvar_pesquisa`, a ideia e o formato com `planejamento_editar_card`, os blocos com `planejamento_estruturar_card` e, com o OK da pessoa, a preferência com `cerebro_preferencia`.
+5. Converse: uma pergunta por vez, a mais valiosa primeiro. Grave cada decisão na hora: a bolha com `cerebro_bolha`, os achados com `planejamento_salvar_pesquisa`, a ideia e o formato com `planejamento_editar_card`, os blocos com `planejamento_estruturar_card` (a resposta devolve os blocos salvos: mostre cada um no chat, com o nome e os tópicos, e feche com uma linha com o link do card) e, com o OK da pessoa, a preferência com `cerebro_preferencia`.
 6. Fechar a ideia: `sofia_briefing` com `papel: ["revisor-de-estrutura", "especialista-em-bolha"]`, `etapa: "ideia"` e `modo: "cartas"`. Veredito por carta, correção, e `sofia_conferir` com `etapa: "ideia"`, as ideias em `opcoes` (campo `texto`) e os vereditos.
 
 ## 3. Pesquisa
 
-1. Com busca na internet ou um conector de pesquisa ligado: `sofia_briefing` com `papel: "pesquisador"` e `etapa: "pesquisa"`, e pesquise pelo briefing. Cada achado sai marcado (tipo, acesso, data, ressalva e link), os comentários como foram escritos, sem @, e o que ficou sem fonte vai para "Não verificado".
+1. Com busca na internet ou um conector de pesquisa ligado: `sofia_briefing` com `papel: "pesquisador"` e `etapa: "pesquisa"`, e pesquise pelo briefing as nove seções da pesquisa padrão: resumo do que encontrou; contexto sobre o tema; como funciona; conceitos-chave; o que as pessoas pensam errado × a realidade; casos reais atuais relacionados; pontos-chave; fatos-chave; dados e descobertas interessantes. O que o card já tem não se busca de novo. Cada achado sai marcado (tipo, acesso, data, ressalva e link), os comentários como foram escritos, sem @, e o que ficou sem fonte vai para "Não verificado".
 2. Sem como pesquisar: mostre como ligar um conector de busca no app em uso, só os passos daquele app. Serviço pago só com o OK da pessoa e com a estimativa de custo.
 3. Se não der para ligar, siga a peça `pesquisa-manual` (`pesquisa-manual.md`): o que buscar, onde, que prints tirar e como mandar.
 4. Cada print que chegar vira:
@@ -74,6 +74,7 @@ Igual ao hook, com estas trocas:
 - Revisores, equipe completa: `revisor-o-que-nao-fazer`, `revisor-de-hook` (só o hook e a zona de fixação), `revisor-de-voz`, `especialista-em-bolha`, `revisor-de-estrutura` e `revisor-de-fatos`. Com seis papéis, o modo cartas fica grande: chame em dois grupos de três.
 - Equipe econômica, quando o plano do pacote mandar: `revisor-o-que-nao-fazer`, `revisor-de-estrutura` e `revisor-de-voz`, e `equipe: "economica"` no `sofia_conferir`.
 - Salve cada versão com `sofia_salvar`, o selo do pacote em `selo` e o selo de conferência em `conferencia`. A lista de gravação vai junto, como antes.
+- Depois de salvar, mostre no chat o texto completo de cada versão salva, que a resposta devolve: o hook e as partes com os títulos, por inteiro, sem resumir e sem dizer só "salvei no card". Feche com uma linha com o link do card e não repita o texto na mesma resposta.
 
 ## 6. Ajuste
 
@@ -81,7 +82,7 @@ Igual ao hook, com estas trocas:
 - Mude só o trecho pedido. `sofia_conferir` com `etapa: "ajuste"` e o trecho novo em `texto`. Na chamada do selo, mande também a versão nova inteira em `roteiro`, igual à que vai em `dados.roteiro`: o selo vale para ela.
 - `sofia_briefing` com `papel: ["revisor-o-que-nao-fazer", "revisor-de-voz"]`, `etapa: "ajuste"` e `modo: "cartas"`, só sobre o trecho mudado.
 - Quando o ajuste muda um bloco inteiro, escreva pelo briefing do `roteirista` com `etapa: "ajuste"`.
-- Salve com `sofia_salvar`, `nasceuDe`, o selo do pacote e o de conferência.
+- Salve com `sofia_salvar`, `nasceuDe`, o selo do pacote e o de conferência. Depois, mostre no chat a versão nova inteira, que a resposta devolve, com o link do card numa linha no fim. O "antes → depois" do trecho mudado vai antes de salvar; depois de salvar, vai o texto da versão nova inteira, sem repetir o trecho.
 
 ## 7. Crítica e lapidar
 
@@ -91,6 +92,7 @@ Igual ao hook, com estas trocas:
 4. Tire os grifos repetidos e ordene do que mais muda o vídeo para o que menos muda.
 5. `sofia_conferir` com os vereditos completos para o selo. Na crítica, as falhas viram grifos e não seguram o selo.
 6. Salve com `sofia_grifos`: o selo do pacote em `selo`, o de conferência em `conferencia` e os códigos de cada grifo em `regras`. No comentário do grifo, o princípio vai em palavras; o código fica só em `regras`.
+7. Mostre o texto grifado na conversa, por inteiro e legível, uma vez só: a tela do `sofia_video`, se o app abrir; senão, o texto marcado que o `sofia_grifos` devolve (cada trecho em negrito com o número entre colchetes, o corte riscado e a troca em destaque) e, embaixo, o número, o comentário e a sugestão de cada grifo. Dê sempre o link do site numa linha no fim, já na versão: `/planejamento/{id}/lapidar?roteiro={id da versão}`. Ofereça: "diga quais aceitar (por exemplo 1, 3 e 4)" e registre por `sofia_grifos` (`respostas`, por número). Antes de gravar, a Sofia sugere esse passo para a versão que vai para Gravar; se a pessoa quiser gravar direto, segue sem ele.
 
 ## 8. Codex
 

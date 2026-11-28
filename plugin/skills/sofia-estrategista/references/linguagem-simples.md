@@ -1,6 +1,6 @@
 # Linguagem simples
 
-> Cópia da peça `linguagem-simples` do método (gerada do webapp, método 660ad6a20d05). Com o conector ligado, vale a versão de `sofia_metodo` com `linguagem-simples`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `linguagem-simples` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `linguagem-simples`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Hook, roteiro e conversa saem para uma criança de 8 anos entender na primeira vez que ouve. Esta peça é a fonte das regras de linguagem simples que o pacote da escrita e o `sofia_metodo` põem por cima das instruções.
 

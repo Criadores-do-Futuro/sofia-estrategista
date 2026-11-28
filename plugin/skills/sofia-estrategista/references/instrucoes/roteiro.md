@@ -1,6 +1,6 @@
 # Escrever um roteiro com o conector
 
-> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 660ad6a20d05). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Este guia descreve o caminho de escrita de um roteiro de vídeo curto no Criador Estrategista. O conector
 guarda o método, os dados do aluno e o que a conversa produz. O caminho funciona em português do Brasil,
@@ -12,7 +12,9 @@ o vídeo melhor e ofereça fazer junto. Nunca sugira pular por conta própria. S
 sem, siga sem insistir. Não há número mínimo de achados, comentários ou referências, nem ordem fixa
 dentro da fase. Só duas passagens dependem do que a anterior produz: o roteiro parte de um hook e um
 estilo escolhidos, e o card só entra em Lapidar com grifos. Nesses dois casos, o pacote que volta é o
-do que falta (o do hook ou o da crítica), e você faz esse passo com o aluno.
+do que falta (o do hook ou o da crítica), e você faz esse passo com o aluno. A terceira passagem é só
+sugestão: ao levar o card para Gravar sem a versão lapidada, a ferramenta volta com a sugestão de lapidar
+antes, e o aluno decide. Se ele quer gravar direto, o card segue (`semLapidar: true`).
 
 ## Começo
 
@@ -91,10 +93,34 @@ Se ele não souber a ideia, ajude: que conflito universal o tema toca para o mai
 Que emoção o público já traz? Que discussão existe na bolha? Qual o ponto em comum entre o tema e o
 que ele vende?
 
-**Pesquisa.** Se você consegue buscar na web, procure: contextos-chave, fatos-chave, citações,
-descobertas, crenças erradas comuns e casos reais atuais. Salve cada achado com
-`planejamento_salvar_pesquisa`, com o tipo, o texto, o link da fonte e a data da fonte. A fonte primária
-é a melhor, e a data precisa ser conferida: um fato novo pode ter mudado o que a fonte antiga diz.
+**Pesquisa.** A pesquisa padrão do assunto roda sozinha, assim que o card tem tema, sem o aluno pedir
+e sem perguntar antes. Ela enriquece o card ainda no Brainstorming. Se você consegue buscar na web,
+procure as nove seções, nesta ordem: resumo do que encontrou; contexto sobre o tema; como funciona;
+conceitos-chave; o que as pessoas pensam errado × a realidade; casos reais atuais relacionados;
+pontos-chave; fatos-chave; dados e descobertas interessantes. Citações e comentários da bolha seguem
+como sempre. Salve cada achado com `planejamento_salvar_pesquisa`, com o tipo, o texto, o link da fonte
+e a data da fonte. A fonte primária é a melhor, e a data precisa ser conferida: um fato novo pode ter
+mudado o que a fonte antiga diz.
+
+Como cada seção é salva hoje, com os tipos que o card tem:
+
+| Seção | Tipo em `planejamento_salvar_pesquisa` |
+|---|---|
+| Resumo do que encontrou | `contexto` |
+| Contexto sobre o tema | `contexto` |
+| Como funciona | `contexto` |
+| Conceitos-chave | `contexto` |
+| O que as pessoas pensam errado × a realidade | `crenca-errada` |
+| Casos reais atuais relacionados | `caso-real` |
+| Pontos-chave | `fato` (com fonte conferida; sem fonte, `contexto`) |
+| Fatos-chave | `fato` |
+| Dados e descobertas interessantes | `descoberta` |
+| Citações | `citacao` |
+| Comentários da bolha | `bolha` |
+
+Quando acabar de salvar, conte ao aluno em uma linha o que guardou e passe o link do card que a
+ferramenta devolve. Se o card já tem a pesquisa do assunto, complete só o que falta, sem repetir. Serviço
+pago de coleta só com o OK do aluno e uma estimativa antes.
 
 Achado sem link de fonte aparece só na seção "Não verificado" e nunca entra no roteiro como fato. Se
 você não consegue buscar na web, diga isso ao aluno e peça que ele traga as fontes, ou salve o que ele
@@ -122,7 +148,10 @@ escolha com o aluno pelo passo 1 da peça `furar-bolha`: familiaridade (do que e
 dia a dia) e proximidade com o objetivo (o que conecta com o que ele vende). Crie com `criar: true`, o
 `tipo` (um dos 6 da peça) e um resumo.
 
-**A pesquisa da bolha.** Guie o aluno, um passo por vez:
+**A pesquisa da bolha.** Recomende sempre, em uma frase e uma vez por conversa, fazer a pesquisa da bolha
+(os comentários mais curtidos, para ver como o público fala) e diga por que ela melhora o vídeo: o roteiro usa as palavras da
+bolha e o hook chama quem vai assistir. Sem insistir: se o aluno deixar para depois, siga. Guie o aluno,
+um passo por vez:
 1. Treinar o algoritmo. Bolha de tema: a barra de busca do TikTok (tema não tem perfil oficial), uns
    30 minutos vendo de 3 a 5 vídeos do tema até o fim, curtindo e compartilhando. No Instagram, o feed
    se treina do mesmo jeito. Bolha de criador: o perfil dele, ou vídeos de outras pessoas falando dele.
@@ -215,7 +244,9 @@ bolha, com a estrutura sugerida) e `estruturas-de-roteiro/README` (as 5 estrutur
 Formato, estrutura e elementos viciantes precisam combinar entre si. Leia `estruturas-de-roteiro/<estrutura>`
 e distribua os achados da pesquisa nos blocos dela. Com referência, o molde guia a distribuição.
 Salve o formato e a estrutura com `planejamento_editar_card` e o que entra em cada bloco com
-`planejamento_estruturar_card`.
+`planejamento_estruturar_card`. Depois de salvar, mostre a estrutura no chat, inteira: cada bloco com o
+nome e os tópicos, como ficaram gravados (a resposta da ferramenta devolve a lista). Uma vez só, sem
+resumo e sem "salvei no card", e feche com uma linha com o link do card.
 
 ## Fase 3: o hook
 
@@ -312,15 +343,18 @@ Cada versão leva:
 - `lacunas`: lista de `{lacuna, fecha}`, dizendo onde cada lacuna abre e onde fecha;
 - `oQuePrecisaSerReal`: o que o aluno precisa ter vivido, mostrar ou comprovar para gravar.
 
-Mostre cada versão com uma nota curta ("Versão 1: estrutura [nome], foco em [princípio dominante]") e
-salve com `sofia_salvar` (parte `roteiro`, com o selo; as 2 ou 3 versões usam o mesmo). Salvar um roteiro
-leva o card para Revisar.
+Salve cada versão com `sofia_salvar` (parte `roteiro`, com o selo; as 2 ou 3 versões usam o mesmo) e
+mostre ao aluno o texto completo de cada uma, tal como foi salvo (a resposta da ferramenta o devolve): o
+hook e as partes, com os títulos, e uma nota curta ("Versão 1: estrutura [nome], foco em [princípio
+dominante]"). Nada de resumo nem de "salvei no card". Mostre uma vez só, sem escrever o rascunho antes e o
+salvo depois, e feche com uma linha com o link do card. Salvar um roteiro leva o card para Revisar.
 
 ## Fase 5: escolha e ajuste
 
 Pergunte qual versão ele prefere e se quer ajustar algo. Para ajustar, chame `sofia_preparar_escrita`
 com o tipo `ajuste`, aplique só o que ele pediu e salve como versão nova, com `nasceuDe` e o selo desse
-pacote. Nenhuma versão é apagada. Corte grande só com `pediuCorte: true`, quando ele pediu o corte.
+pacote. Nenhuma versão é apagada. Corte grande só com `pediuCorte: true`, quando ele pediu o corte. Mostre
+a versão nova inteira no chat, como foi salva, com o link do card no fim.
 
 Quando o aluno ajustar o roteiro do jeito dele (trocar uma palavra, encurtar uma fala, mudar o tom),
 pergunte em uma linha se você guarda esse jeito para os próximos roteiros. Com o OK dele, guarde com
@@ -352,13 +386,27 @@ diga em uma frase por que ela vale (um olhar de fora pega o que quem escreveu n�
 > Agora eu passo uma crítica neste roteiro: marco o que corta, troca ou reforça, e você aceita ou recusa
 > cada marca.
 
-Siga `instrucoes/critica` (pela `sofia_metodo`). Se ele quiser pular, respeite e siga para a gravação.
+Siga `instrucoes/critica` (pela `sofia_metodo`). Antes de levar o roteiro para a gravação, sugira o
+Lapidar: se a versão escolhida ainda não passou por ele, diga em uma frase por que vale e, se o aluno
+topar, leve o card para Lapidar e grife o roteiro (`sofia_grifos`). Depois:
+
+1. Mostre o texto grifado na conversa, inteiro e uma vez só: em app com tela da Sofia, abra a
+   `sofia_video` (a tela mostra o texto e você não o escreve de novo); sem a tela, use o texto marcado
+   que a `sofia_grifos` devolve, com o trecho em negrito e o número entre colchetes (corte riscado, troca
+   em destaque) e, embaixo, o número, o comentário e a sugestão de cada grifo.
+2. Passe sempre o link do site, já neste roteiro: `/planejamento/{id}/lapidar?roteiro={id da versão}`.
+3. Ofereça responder pela conversa: "diga quais aceitar (por exemplo 1, 3 e 4)". Cada resposta vai com
+   `sofia_grifos` (`respostas`), e só com o que o aluno disse.
+
+Se ele preferir gravar direto, siga para a gravação, sem insistir (`semLapidar: true` em
+`planejamento_mover_card`).
 
 ## Fase 7: a versão melhorada
 
 Com os grifos respondidos, o servidor monta a versão nova (ou leve o card para Gravar com
-`planejamento_mover_card`, que monta a versão com os aceitos e escolhe ela). Leia com `sofia_video`,
-ofereça a passada de costura e salve como outra versão se ele quiser.
+`planejamento_mover_card`, que monta a versão com os aceitos e escolhe ela). Mostre a versão nova inteira
+no chat (a resposta da `sofia_grifos` a devolve), com o link do card no fim, ofereça a passada de costura
+e salve como outra versão se ele quiser.
 
 ## Fase 8: a gravação
 
