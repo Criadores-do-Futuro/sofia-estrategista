@@ -1,6 +1,6 @@
 # Escrever um roteiro com o conector
 
-> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Este guia descreve o caminho de escrita de um roteiro de vídeo curto no Criador Estrategista. O conector
 guarda o método, os dados do aluno e o que a conversa produz. O caminho funciona em português do Brasil,
@@ -93,8 +93,10 @@ Se ele não souber a ideia, ajude: que conflito universal o tema toca para o mai
 Que emoção o público já traz? Que discussão existe na bolha? Qual o ponto em comum entre o tema e o
 que ele vende?
 
-**Pesquisa.** A pesquisa padrão do assunto roda sozinha, assim que o card tem tema, sem o aluno pedir
-e sem perguntar antes. Ela enriquece o card ainda no Brainstorming. Se você consegue buscar na web,
+**Pesquisa.** A pesquisa padrão do assunto faz parte do brainstorm, e abrir o card com a Sofia é o
+pedido dela. Com o card já com tema, avise o aluno em uma linha ("Vou pesquisar o assunto para o card.")
+e faça a pesquisa; se ele disser que não quer, pare. Ela enriquece o card ainda no Brainstorming.
+Se você consegue buscar na web,
 procure as nove seções, nesta ordem: resumo do que encontrou; contexto sobre o tema; como funciona;
 conceitos-chave; o que as pessoas pensam errado × a realidade; casos reais atuais relacionados;
 pontos-chave; fatos-chave; dados e descobertas interessantes. Citações e comentários da bolha seguem
@@ -102,17 +104,17 @@ como sempre. Salve cada achado com `planejamento_salvar_pesquisa`, com o tipo, o
 e a data da fonte. A fonte primária é a melhor, e a data precisa ser conferida: um fato novo pode ter
 mudado o que a fonte antiga diz.
 
-Como cada seção é salva hoje, com os tipos que o card tem:
+Cada seção é salva no seu tipo:
 
 | Seção | Tipo em `planejamento_salvar_pesquisa` |
 |---|---|
-| Resumo do que encontrou | `contexto` |
+| Resumo do que encontrou | `resumo` |
 | Contexto sobre o tema | `contexto` |
-| Como funciona | `contexto` |
-| Conceitos-chave | `contexto` |
+| Como funciona | `como-funciona` |
+| Conceitos-chave | `conceito` |
 | O que as pessoas pensam errado × a realidade | `crenca-errada` |
 | Casos reais atuais relacionados | `caso-real` |
-| Pontos-chave | `fato` (com fonte conferida; sem fonte, `contexto`) |
+| Pontos-chave | `ponto-chave` |
 | Fatos-chave | `fato` |
 | Dados e descobertas interessantes | `descoberta` |
 | Citações | `citacao` |

@@ -6,7 +6,7 @@ tags: [sofia, hooks, knowledge]
 
 # Hooks que Funcionam
 
-> Cópia da peça `knowledge/hooks-que-funcionam` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `knowledge/hooks-que-funcionam`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `knowledge/hooks-que-funcionam` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `knowledge/hooks-que-funcionam`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Base evolutiva de hooks coletados de vídeos virais analisados, com os tipos de hook, os padrões e o jeito de mostrar as opções. O hook é o primeiro segundo do vídeo: a fala, o texto na tela e o que aparece, para a pessoa parar de rolar. A base de todo hook está na peça `fazer-hook`: em 2 segundos, quem assiste sabe sobre o que é o vídeo e o que ganha se continuar, com imagem, texto e fala contando a mesma coisa. Esta peça traz os tipos de hook. Quando há card, o método do hook vem no pacote do `sofia_preparar_escrita` com `tipo: "hook"`, ou em `sofia_metodo` com `hook/<formato>` quando ainda não há card.
 

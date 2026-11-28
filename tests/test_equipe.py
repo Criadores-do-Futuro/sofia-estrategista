@@ -239,7 +239,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.4.0')
+        self.assertEqual(versao, '2.4.1')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):
@@ -276,6 +276,68 @@ class TextoNovoTest(unittest.TestCase):
                 self.assertEqual(adverbios, [])
             with self.subTest(arquivo=nome, regra='não é X, é Y'):
                 self.assertEqual(MOLDE.findall(sem_citacao), [])
+
+
+class PesquisaDoBrainstormTest(unittest.TestCase):
+    """A política do diretório proíbe induzir a chamar outras ferramentas sem pedido do usuário. A pesquisa
+    padrão continua sem confirmação, mas o texto diz que abrir o brainstorm é o pedido dela, que a Sofia avisa
+    em uma linha e que para se a pessoa não quiser. Estas frases não podem voltar."""
+
+    # "Sem perguntar" e "sem pedir" existem em outros assuntos (a bolha, o corte do roteiro): só contam perto da pesquisa.
+    SEM_PEDIDO = r'sem perguntar|sem o aluno pedir|sem a pessoa pedir|sem ela pedir|sem você pedir|sem esperar pedido'
+    PROIBIDAS = re.compile(
+        rf'pesquisa[^.\n]{{0,160}}({SEM_PEDIDO})|({SEM_PEDIDO})[^.\n]{{0,160}}pesquisa|'
+        r'roda sozinha|pesquisa o assunto sozinha|rode-a sem|rode sem', re.IGNORECASE)
+    ARQUIVOS = (
+        SKILL / 'SKILL.md', REFERENCIAS / 'conector.md', REFERENCIAS / 'sem-conector.md',
+        REFERENCIAS / 'passadas.md', REFERENCIAS / 'instrucoes/roteiro.md', REFERENCIAS / 'fatos-e-fontes.md',
+        ROOT / 'agents/pesquisador.md', ROOT / 'agents/estrategista-de-ideias.md', ROOT / 'commands/ideias.md',
+        ROOT / 'commands/pesquisa.md', ROOT / 'README.md',
+    )
+
+    def test_nenhum_texto_da_pesquisa_diz_que_ela_roda_sem_pedido(self):
+        for arquivo in self.ARQUIVOS:
+            texto = arquivo.read_text(encoding='utf-8')
+            if arquivo.name == 'roteiro.md':
+                # Só o parágrafo da pesquisa: o resto da peça fala de outras coisas ("siga sem perguntar", da bolha).
+                texto = texto.split('**Pesquisa.**', 1)[1].split('Achado sem link de fonte', 1)[0]
+            with self.subTest(arquivo=arquivo.relative_to(ROOT).as_posix()):
+                self.assertEqual([m.group(0) for m in self.PROIBIDAS.finditer(texto)], [])
+
+    def test_o_teste_acusa_as_frases_que_nao_podem_voltar(self):
+        for frase in ('A pesquisa padrão roda sozinha no brainstorm.', 'rode a pesquisa, sem perguntar e sem esperar',
+                      'a Sofia pesquisa o assunto sem a pessoa pedir', 'faça a pesquisa padrão sem esperar pedido',
+                      'rode-a sem perguntar e salve no card'):
+            with self.subTest(frase=frase):
+                self.assertIsNotNone(self.PROIBIDAS.search(frase))
+        for frase in ('Com certeza de qual é, siga sem perguntar.', 'Nunca encurte nem resuma sem ela pedir.'):
+            with self.subTest(frase=frase):
+                self.assertIsNone(self.PROIBIDAS.search(frase))
+
+    def test_abrir_o_brainstorm_e_o_pedido_e_a_sofia_avisa(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('abrir o brainstorm de um card com você é o pedido dela', skill)
+        self.assertIn('avise em uma linha ("Vou pesquisar o assunto para o card.")', skill)
+        self.assertIn('se a pessoa disser que não quer, pare', skill)
+
+    def test_readme_diz_em_uma_frase_que_o_brainstorm_inclui_a_pesquisa_na_web(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        secao = readme.split('## Versão 2.4.1', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('O brainstorm inclui uma pesquisa na web sobre o tema do card.', secao)
+        self.assertIn('Se a pessoa disser que não quer, ela para.', secao)
+
+    def test_cada_secao_da_pesquisa_tem_o_seu_tipo(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        tabela = skill.split('| # | Seção |', 1)[1].split('\n\n', 1)[0]
+        tipos = re.findall(r'^\| \d \| [^|]+ \| [^|]+ \| `([a-z-]+)`', tabela, re.MULTILINE)
+        self.assertEqual(tipos, ['resumo', 'contexto', 'como-funciona', 'conceito', 'crenca-errada', 'caso-real',
+                                 'ponto-chave', 'fato', 'descoberta'])
+        self.assertEqual(len(set(tipos)), len(tipos))
+        conector = (REFERENCIAS / 'conector.md').read_text(encoding='utf-8')
+        for tipo in ('resumo', 'como-funciona', 'conceito', 'ponto-chave'):
+            with self.subTest(tipo=tipo):
+                self.assertIn(f'`{tipo}`', conector)
+                self.assertIn(f'`{tipo}`', (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

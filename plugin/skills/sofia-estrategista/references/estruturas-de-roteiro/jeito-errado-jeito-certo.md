@@ -1,6 +1,6 @@
 # Estrutura Jeito Errado x Jeito Certo
 
-> Cópia da peça `estruturas-de-roteiro/jeito-errado-jeito-certo` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/jeito-errado-jeito-certo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `estruturas-de-roteiro/jeito-errado-jeito-certo` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/jeito-errado-jeito-certo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Conflito → Jeito errado → Virada → Jeito certo → Mudança.**
 
