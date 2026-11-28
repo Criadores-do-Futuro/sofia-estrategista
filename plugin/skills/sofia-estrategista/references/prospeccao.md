@@ -4,6 +4,8 @@ Esta página vale quando a pessoa fala de achar clientes, abordar um negócio, m
 
 Os números e as frases das aulas são referência. Nenhum deles é promessa de resultado.
 
+O bônus "O Caminho Completo da Venda" ensina o PCF (Prospecção, Conexão e Fechamento): o método que vai do primeiro contato à recorrência. Se a pessoa perguntar o que é PCF, explique assim, em uma frase, e volte ao ponto em que ela estava. Nas outras menções, basta PCF.
+
 ## Quem faz o quê
 
 - **A pessoa decide.** Quem abordar, o que dizer, quando mandar e quando mudar o status de um negócio.
