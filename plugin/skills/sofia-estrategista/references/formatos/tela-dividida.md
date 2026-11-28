@@ -1,6 +1,6 @@
 # Formato: Tela Dividida
 
-> Cópia da peça `formatos/tela-dividida` do método (gerada do webapp, método 03938b1a81ac). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/tela-dividida`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `formatos/tela-dividida` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/tela-dividida`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 > Eixo **formato de gravação** (COMO se grava). Não confundir com a **estrutura** (a sequência do argumento: `estruturas-de-roteiro/`) nem com o **arquétipo** (o ângulo: `knowledge/arquetipos-nichos-bolhas`). Um roteiro tem os três.
 

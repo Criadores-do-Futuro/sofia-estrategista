@@ -1,6 +1,6 @@
 # Escrever um roteiro com o conector
 
-> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 03938b1a81ac). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Este guia descreve o caminho de escrita de um roteiro de vídeo curto no Criador Estrategista. O conector
 guarda o método, os dados do aluno e o que a conversa produz. O caminho funciona em português do Brasil,
@@ -12,7 +12,9 @@ o vídeo melhor e ofereça fazer junto. Nunca sugira pular por conta própria. S
 sem, siga sem insistir. Não há número mínimo de achados, comentários ou referências, nem ordem fixa
 dentro da fase. Só duas passagens dependem do que a anterior produz: o roteiro parte de um hook e um
 estilo escolhidos, e o card só entra em Lapidar com grifos. Nesses dois casos, o pacote que volta é o
-do que falta (o do hook ou o da crítica), e você faz esse passo com o aluno.
+do que falta (o do hook ou o da crítica), e você faz esse passo com o aluno. A terceira passagem é só
+sugestão: ao levar o card para Gravar sem a versão lapidada, a ferramenta volta com a sugestão de lapidar
+antes, e o aluno decide. Se ele quer gravar direto, o card segue (`semLapidar: true`).
 
 ## Começo
 
@@ -146,8 +148,8 @@ escolha com o aluno pelo passo 1 da peça `furar-bolha`: familiaridade (do que e
 dia a dia) e proximidade com o objetivo (o que conecta com o que ele vende). Crie com `criar: true`, o
 `tipo` (um dos 6 da peça) e um resumo.
 
-**A pesquisa da bolha.** Recomende sempre, em uma frase, fazer a pesquisa da bolha (os comentários mais
-curtidos, para ver como o público fala) e diga por que ela melhora o vídeo: o roteiro usa as palavras da
+**A pesquisa da bolha.** Recomende sempre, em uma frase e uma vez por conversa, fazer a pesquisa da bolha
+(os comentários mais curtidos, para ver como o público fala) e diga por que ela melhora o vídeo: o roteiro usa as palavras da
 bolha e o hook chama quem vai assistir. Sem insistir: se o aluno deixar para depois, siga. Guie o aluno,
 um passo por vez:
 1. Treinar o algoritmo. Bolha de tema: a barra de busca do TikTok (tema não tem perfil oficial), uns
@@ -384,9 +386,9 @@ diga em uma frase por que ela vale (um olhar de fora pega o que quem escreveu n�
 > Agora eu passo uma crítica neste roteiro: marco o que corta, troca ou reforça, e você aceita ou recusa
 > cada marca.
 
-Siga `instrucoes/critica` (pela `sofia_metodo`). Antes de levar o roteiro para a gravação, o caminho
-passa pelo Lapidar: se a versão escolhida ainda não passou por ele, leve o card para Lapidar e grife o
-roteiro (`sofia_grifos`). Depois:
+Siga `instrucoes/critica` (pela `sofia_metodo`). Antes de levar o roteiro para a gravação, sugira o
+Lapidar: se a versão escolhida ainda não passou por ele, diga em uma frase por que vale e, se o aluno
+topar, leve o card para Lapidar e grife o roteiro (`sofia_grifos`). Depois:
 
 1. Mostre o texto grifado na conversa, inteiro e uma vez só: em app com tela da Sofia, abra a
    `sofia_video` (a tela mostra o texto e você não o escreve de novo); sem a tela, use o texto marcado
@@ -396,7 +398,7 @@ roteiro (`sofia_grifos`). Depois:
 3. Ofereça responder pela conversa: "diga quais aceitar (por exemplo 1, 3 e 4)". Cada resposta vai com
    `sofia_grifos` (`respostas`), e só com o que o aluno disse.
 
-Se ele quiser gravar sem lapidar, respeite e siga para a gravação (`semLapidar: true` em
+Se ele preferir gravar direto, siga para a gravação, sem insistir (`semLapidar: true` em
 `planejamento_mover_card`).
 
 ## Fase 7: a versão melhorada
