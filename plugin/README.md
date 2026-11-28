@@ -25,6 +25,12 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Painel e interruptor técnico (só no Claude Code) | Desde a 2.2.0 ficam num plugin à parte, o `sofia-painel`, do mesmo marketplace: um painel ao lado da conversa com os cards de cada etapa e o uso das janelas de 5 horas e de 7 dias do Claude, e o interruptor que guarda o modo da Sofia neste computador. Veja "Versão 2.2.0" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.3.1: a sigla PCF por extenso
+
+- **O que mudou.** A referência `references/prospeccao.md` passa a explicar a sigla: PCF é Prospecção, Conexão e Fechamento, o método do bônus "O Caminho Completo da Venda", que vai do primeiro contato à recorrência. Em cada texto, a primeira menção traz a sigla por extenso e as seguintes usam só PCF.
+- **O que continua igual.** A garantia segue sem confirmação do dono, então nenhum texto cita garantia nem o "50%". O teste que proibia a sigla virou um teste que confere que ela vem explicada.
+- **Depende do site.** O site anuncia a `2.3.1` como a versão mais nova (pull request do site, que só entra depois deste).
+
 ## Versão 2.3.0: prospecção e guia de cena
 
 - **O que mudou.** A skill `sofia-estrategista` aprende as oito ferramentas novas do conector. Com a prospecção, ela lê a lista de alvos e o painel de presentes (`prospeccao_alvos`, `prospeccao_ver_alvo`), anota e completa o card de um negócio a pedido da pessoa (`prospeccao_criar_alvo`, `prospeccao_completar_alvo`, e `prospeccao_editar_alvo` só quando a pessoa pede para trocar algo) e registra e atualiza presentes (`prospeccao_registrar_presente`, `prospeccao_atualizar_presente`). Lê o painel com a referência do curso (de 5 a 10 presentes para 1 cliente) e sugere um ajuste por vez. Com o guia de cena, ela oferece, quando o roteiro vai para Gravar, o enquadramento, o B-roll, o texto na tela e o gesto ou objeto de cada parte (`planejamento_salvar_guia_de_cena`).

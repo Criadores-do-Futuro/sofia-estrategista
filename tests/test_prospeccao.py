@@ -95,10 +95,26 @@ class ProspeccaoNaSkillTest(unittest.TestCase):
         self.assertIn('não use o campo `contatos`', ler(REFERENCIAS / 'prospeccao.md'))
 
     def test_a_referencia_nao_cita_o_que_o_dono_ainda_nao_confirmou(self):
+        # A garantia continua sem confirmação do dono. A sigla PCF já foi confirmada (ver o teste abaixo).
         texto = ler(REFERENCIAS / 'prospeccao.md')
         self.assertNotIn('50%', texto)
-        self.assertNotIn('PCF', texto)
         self.assertNotIn('garantia', texto.lower())
+
+    def test_pcf_vem_explicada_na_primeira_mencao(self):
+        # PCF = Prospecção, Conexão e Fechamento (bônus "O Caminho Completo da Venda"). Em cada texto da skill,
+        # a primeira menção traz a sigla por extenso; as seguintes podem usar só "PCF".
+        extenso = 'PCF (Prospecção, Conexão e Fechamento)'
+        referencia = ler(REFERENCIAS / 'prospeccao.md')
+        self.assertIn(extenso, referencia)
+        self.assertIn('O Caminho Completo da Venda', referencia)
+        for arquivo in sorted(SKILL.rglob('*.md')):
+            texto = ler(arquivo)
+            achado = re.search(r'\bPCF\b', texto)
+            if not achado:
+                continue
+            with self.subTest(arquivo=str(arquivo.relative_to(SKILL))):
+                self.assertTrue(texto[achado.start():].startswith(extenso),
+                                'a primeira menção de PCF precisa trazer a sigla por extenso')
 
     def test_sem_conector_traz_as_sete_perguntas(self):
         texto = ler(REFERENCIAS / 'sem-conector.md')
