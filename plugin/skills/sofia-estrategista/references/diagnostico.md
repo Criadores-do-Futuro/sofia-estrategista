@@ -1,6 +1,6 @@
 # Como diagnosticar um roteiro
 
-> Cópia da peça `diagnostico` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `diagnostico`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `diagnostico` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `diagnostico`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Use para uma crítica completa, princípio por princípio. A base está na peça `principios`.
 

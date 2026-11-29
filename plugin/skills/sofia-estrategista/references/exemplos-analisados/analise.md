@@ -1,6 +1,6 @@
 # Exemplos Analisados: Análise
 
-> Cópia da peça `exemplos-analisados/analise` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/analise`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `exemplos-analisados/analise` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/analise`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Dois roteiros reais de @hanahfranklin, os mais curtidos de 13 vídeos do formato. Transcrição literal (erros de fala corrigidos entre colchetes). Entre `\[ \]`, a função da frase e por que funciona.
 

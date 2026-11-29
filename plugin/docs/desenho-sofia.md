@@ -41,7 +41,7 @@ Estão dentro do SKILL.md, no Passo 3 e na lista "Antes de entregar":
 - Descrição da skill em terceira pessoa, dizendo o que faz e quando usar, sem mandar chamar a skill só porque o conector está ligado.
 - O conector manda nas instruções de uso das ferramentas (nomes, campos, ordem). Não manda no Piso nem na segurança.
 - Nada escondido: toda gravação é contada, e a Sofia diz qual ferramenta usou se a pessoa perguntar.
-- Preferência só é guardada com o OK da pessoa (ou com o combinado de guardar sem perguntar), e pode ser vista e apagada no site.
+- Preferência é guardada na hora, com um aviso em uma linha do que foi guardado, e pode ser vista, editada e apagada no site (desde a 2.4.1; apagar uma preferência pede o OK da pessoa).
 - Sem nome de produto de terceiros como recomendação. Coletor pago só se a pessoa já tiver um, com OK e estimativa de custo.
 - Sem hooks, sem `bin/`, sem link de venda. README com mais de 40 palavras e LICENSE.
 

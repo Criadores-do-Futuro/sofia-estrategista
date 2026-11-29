@@ -1,6 +1,6 @@
 # Assistir vídeos
 
-> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Vale para dois casos: os vídeos de um perfil (o do aluno ou o de um cliente dele) e um vídeo de
 referência que o aluno manda.
@@ -73,8 +73,8 @@ Em último caso, leia só o texto do post e marque o vídeo como lido pela legen
   fala, na tela e nos comentários) e o que mexe com ela (o que gera identificação ou conflito, peça
   `furar-bolha`).
 
-Com um vídeo da bolha do card, ofereça guardar na bolha o vocabulário, o que mexe com ela e o vídeo
-como referência, com `cerebro_bolha` (`vocabulario`, `emocoes`, `referencias`), só com o OK do aluno.
+Com um vídeo da bolha do card, guarde na bolha o vocabulário, o que mexe com ela e o vídeo como
+referência, com `cerebro_bolha` (`vocabulario`, `emocoes`, `referencias`), sem pedir licença.
 Assim a bolha junta a língua dela a cada vídeo que chega, e o roteiro usa essas palavras.
 
 ## Na biblioteca de referências
@@ -200,8 +200,8 @@ de 8 anos (peça `linguagem-simples`) valem aqui também, na análise e na conve
 Ao terminar, guarde o que serve: vídeo de outra pessoa vira referência (`referencia_salvar`, com até 20
 comentários entre os mais curtidos, literais, sem @ e sem nome de quem escreveu), avaliação de perfil vai
 para `perfil_salvar_avaliacao`, e o que funcionou no perfil do aluno pode ir para o cérebro
-(`cerebro_guardar`, camada `o-que-funcionou`), com o OK dele. Avise em uma linha o que salvou e onde ele
-vê. Fale de resultado contra o normal do perfil ("2 vezes o normal do perfil"). Vários vídeos no mesmo
+(`cerebro_guardar`, camada `o-que-funcionou`), sem pedir licença. Avise em uma linha o que salvou e onde
+ele vê. Fale de resultado contra o normal do perfil ("2 vezes o normal do perfil"). Vários vídeos no mesmo
 pedido viram uma análise só, comparando os vídeos.
 
 ### O que você consegue fazer

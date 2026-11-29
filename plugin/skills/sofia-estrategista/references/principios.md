@@ -1,6 +1,6 @@
 # Princípios do método: psicologia do engajamento
 
-> Cópia da peça `principios` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `principios`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `principios` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `principios`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Esta página é a teoria do método da Sofia. São observações do método, tiradas da análise de vídeos, sem estudo científico citado. Fale delas para a pessoa como "o método observa", nunca como ciência comprovada.
 

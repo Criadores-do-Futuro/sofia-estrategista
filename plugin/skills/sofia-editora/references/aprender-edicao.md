@@ -105,7 +105,7 @@ O `HASH` é o `manual.estado.sha256` que o `mostrar` devolve. Se vários blocos 
 
 Entregue o guia como uma receita, na linguagem de 8 anos, nesta ordem: abertura, cortes e ritmo, rosto e enquadramento, zoom e movimento, legenda, lettering, imagens de apoio, cor, som, fim. Cada regra tem um exemplo com tempo ("aos 0:03, corta no respiro, antes da próxima frase") e diz se foi medida ou é hipótese. No fim, liste o que não deu para saber.
 
-Pergunte o que está errado ou faltando. Cada correção vira observação nova e versão nova do guia (passo 6). Com o OK da pessoa e o conector ligado, a referência também pode ir para o site com `referencia_salvar`.
+Pergunte o que está errado ou faltando. Cada correção vira observação nova e versão nova do guia (passo 6). Com o conector ligado, a referência também pode ir para o site com `referencia_salvar`, e você diz em uma linha que guardou.
 
 ## 8. Aplicar no bruto
 

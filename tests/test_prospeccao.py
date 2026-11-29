@@ -127,7 +127,9 @@ class ProspeccaoNaSkillTest(unittest.TestCase):
         texto = ler(SKILL / 'SKILL.md')
         gravar = texto.split('### Gravar', 1)[1].split('\n### ', 1)[0]
         self.assertIn('`planejamento_salvar_guia_de_cena`', gravar)
-        self.assertIn('só depois do OK', gravar)
+        # É uma oferta de entrega extra, não um pedido de licença: só depois que a pessoa aceita é que ela grava.
+        self.assertIn('Ofereça o guia de cena', gravar)
+        self.assertIn('Se a pessoa aceitar', gravar)
         for campo in ('enquadramento', 'B-roll', 'texto na tela', 'gesto ou objeto'):
             with self.subTest(campo=campo):
                 self.assertIn(campo, gravar)

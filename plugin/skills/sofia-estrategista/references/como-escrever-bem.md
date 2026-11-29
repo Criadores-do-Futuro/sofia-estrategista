@@ -1,6 +1,6 @@
 # Como escrever roteiros que soam naturais
 
-> Cópia da peça `como-escrever-bem` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `como-escrever-bem`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `como-escrever-bem` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `como-escrever-bem`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Duas partes. A parte 1 traz as regras que vieram das correções do dono do curso nos roteiros da Sofia. A parte 2 traz padrões tirados de roteiros virais reais. O Piso (peça `piso`) vale por cima das duas.
 

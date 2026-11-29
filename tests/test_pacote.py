@@ -136,9 +136,28 @@ class TextoDoPacoteTest(unittest.TestCase):
             texto = arquivo.read_text(encoding='utf-8', errors='ignore')
             if arquivo.parent.name == 'agents':
                 texto = re.sub(r'^disallowedTools:.*$', '', texto, flags=re.M)
+            if arquivo.relative_to(ROOT).as_posix() == 'README.md':
+                # A única exceção: a seção do README que ensina a pessoa a liberar as ferramentas no Claude Code,
+                # onde o nome com prefixo é o que ela digita na regra de permissão.
+                texto = re.sub(r'## Menos janelas de permissão.*?(?=\n## )', '', texto, flags=re.S)
             if 'mcp__' in texto:
                 achados.append(arquivo.relative_to(ROOT).as_posix())
         self.assertEqual(achados, [])
+
+    def test_readme_ensina_a_liberar_as_ferramentas_sem_mexer_nas_permissoes(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        secao = readme.split('## Menos janelas de permissão', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('mcp__plugin_sofia-estrategista_sofia-estrategista__*', secao)
+        # As seis destrutivas seguem perguntando; o resto pode ser liberado.
+        for ferramenta in ('sofia_apagar', 'referencia_apagar', 'cerebro_esquecer', 'cerebro_desfazer',
+                           'perfil_desfazer_alvo', 'planejamento_juntar_duplicado'):
+            with self.subTest(ferramenta=ferramenta):
+                self.assertIn(f'mcp__plugin_sofia-estrategista_sofia-estrategista__{ferramenta}', secao)
+        self.assertIn('O plugin não escreve em nenhum `settings.json`', secao)
+        # O plugin em si não traz regra de permissão nenhuma.
+        for manifesto in (ROOT / '.claude-plugin/plugin.json', ROOT / '.codex-plugin/plugin.json'):
+            with self.subTest(manifesto=manifesto.name):
+                self.assertNotIn('permissions', manifesto.read_text(encoding='utf-8'))
 
 
 class ManifestosTest(unittest.TestCase):

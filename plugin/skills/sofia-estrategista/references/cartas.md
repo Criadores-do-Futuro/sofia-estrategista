@@ -1,6 +1,6 @@
 # Cartas do método da Sofia
 
-> Gerado do webapp (cartas 2c7bdbf7d20c). Com o conector ligado, vale o sofia_briefing de cada papel. Não edite à mão.
+> Gerado do webapp (cartas ddd85de15550). Com o conector ligado, vale o sofia_briefing de cada papel. Não edite à mão.
 
 Cada carta é uma regra com código. O texto da carta é a pergunta de conferência: passa, falha ou não se aplica.
 Nos seletores, FM quer dizer as regras de escrita do formato do card (FM.<formato>.<n>) e FM.H o tipo de hook dele; ES, o checklist da estrutura do card (ES.<estrutura>.<n>). @formato, @estrutura, @exemplo e @dominantes são as peças do formato, da estrutura, do exemplo analisado e dos elementos dominantes do card; @hook-do-formato é a seção "Tipo de hook" da peça do formato.
@@ -516,7 +516,7 @@ Nos seletores, FM quer dizer as regras de escrita do formato do card (FM.<format
 - **PB3.** Cada comentário está marcado como identificação ou conflito.
 - **PB4.** O vocabulário, o que mexe com a bolha e as referências estão separados em listas.
 - **PB5.** Comentário tirado de print foi conferido pela pessoa contra o print antes de salvar.
-- **PB6.** Nada foi salvo sem o pedido ou o OK da pessoa.
+- **PB6.** Depois de salvar, a pessoa recebeu uma linha com o que foi salvo e onde ver.
 
 ### pesquisa-manual (pesquisa-manual.md)
 

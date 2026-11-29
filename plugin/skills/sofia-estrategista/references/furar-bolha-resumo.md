@@ -1,6 +1,6 @@
 # Furar bolha (resumo)
 
-> Cópia da peça `furar-bolha-resumo` do método (gerada do webapp, método fbd01cfba5bf). Com o conector ligado, vale a versão de `sofia_metodo` com `furar-bolha-resumo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `furar-bolha-resumo` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `furar-bolha-resumo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Todo roteiro da Sofia tenta furar uma bolha, para o vídeo ter mais chance de viralizar. A peça inteira está no sofia_metodo com furar-bolha.
 

@@ -25,12 +25,15 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Painel e interruptor técnico (só no Claude Code) | Desde a 2.2.0 ficam num plugin à parte, o `sofia-painel`, do mesmo marketplace: um painel ao lado da conversa com os cards de cada etapa e o uso das janelas de 5 horas e de 7 dias do Claude, e o interruptor que guarda o modo da Sofia neste computador. Veja "Versão 2.2.0" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
-## Versão 2.4.1: a pesquisa do brainstorm sem surpresa, e um tipo de achado para cada seção
+## Versão 2.4.1: a pesquisa do brainstorm sem surpresa, um tipo de achado para cada seção e menos pedidos de licença
 
 - **O brainstorm inclui uma pesquisa na web sobre o tema do card.** Ao abrir o brainstorm de um card com a Sofia, a pessoa está pedindo essa pesquisa: ela faz parte do brainstorm. A Sofia avisa em uma linha ("Vou pesquisar o assunto para o card.") antes de pesquisar, salva o resultado no card e conta o que salvou. Se a pessoa disser que não quer, ela para. O comportamento é o mesmo da 2.4.0 (a Sofia não pede confirmação), mas o texto agora diz que a pesquisa é parte do brainstorm que a pessoa abriu, e a Sofia avisa em vez de pesquisar em silêncio. A busca usa só as ferramentas de busca da sessão; serviço pago de coleta continua só com o OK da pessoa e uma estimativa.
 - **Cada seção da pesquisa tem o seu tipo.** O card ganhou quatro tipos de achado, `resumo`, `como-funciona`, `conceito` e `ponto-chave`, com os rótulos Resumo, Como funciona, Conceitos-chave e Pontos-chave na tela da pesquisa do card e no formulário de achado a mão. A tabela da `SKILL.md`, o `pesquisador`, o `conector.md` e o pacote do site trazem o mapa novo: resumo, contexto, como funciona, conceitos-chave, o que as pessoas pensam errado, casos reais, pontos-chave, fatos-chave e dados e descobertas, cada um no seu tipo (`resumo`, `contexto`, `como-funciona`, `conceito`, `crenca-errada`, `caso-real`, `ponto-chave`, `fato`, `descoberta`).
 - **Achado antigo continua abrindo.** O que foi salvo na 2.4.0 como `contexto` ou `fato` aparece onde estava, sem migração, e a Sofia não refaz as seções que esses achados já cobriam.
 - **Criar o card não abre o brainstorm.** A pesquisa do assunto começa quando a pessoa abre o brainstorm do card com a Sofia, nunca ao criar o card.
+- **A Sofia salva o que faz parte do pedido, sem pedir licença.** O aluno não vai ler cada pergunta, e pedir "posso salvar?" a toda hora só o treinava a dizer sim sem ler. Agora ela salva por conta própria tudo o que é parte do que a pessoa pediu: pesquisa, achados, ideia, estrutura, roteiro, versão, grifos, guia de cena, referência, preferência, voz, mover de etapa, criar o card da ideia escolhida e marcar uma etapa. Depois de salvar, ela diz em uma linha o que guardou e dá o link do site, onde dá para ver, editar e desfazer.
+- **O que continua perguntando.** Apagar e desfazer (`sofia_apagar`, `referencia_apagar`, `cerebro_esquecer`, `cerebro_desfazer`, `perfil_desfazer_alvo`), juntar cards duplicados (`planejamento_juntar_duplicado`), serviço pago (com estimativa antes), publicar ou enviar para fora, e escolha criativa ou de gosto (que é decisão da pessoa, não licença). A política do diretório não mudou: a Sofia não induz a chamar outra ferramenta fora de um brainstorm aberto, e o travamento do Gravar segue como sugestão.
+- **Anotações em todas as 66 ferramentas do conector.** Cada ferramenta declara se só lê (`readOnlyHint`), se grava sem apagar nada, se regrava o mesmo registro (`idempotentHint`) e se alcança fora do site (`openWorldHint`). São 29 de leitura, 31 que gravam sem destruir (8 idempotentes; 2 abrem para fora do site) e 6 destrutivas, que são as que ainda perguntam. Antes eram 13 marcadas como destrutivas. Isso reduz as janelas de permissão do app, mas as anotações são só dicas: cada app decide o que fazer com elas (veja "Menos janelas de permissão").
 - **Entra depois do site.** O site anuncia a `2.4.1` como a versão mais nova e aceita os quatro tipos novos em `planejamento_salvar_pesquisa`; o servidor antigo só conhece os tipos de antes e recusaria o `resumo` que esta versão salva. Por isso o pull request do site entra primeiro, e este plugin só depois (a ordem é site, depois plugin).
 
 ## Versão 2.4.0: pesquisa padrão, bolha e lapidar antes de gravar
@@ -119,7 +122,7 @@ Ideia, hook, roteiro, ajuste e crítica não são escritos e conferidos numa pas
 - **O conector** manda o plano de cada etapa, o briefing de cada papel e confere por código o que é mecânico. Quando tudo passa, devolve o selo de conferência, que vai junto ao salvar. Texto salvo sem o selo fica marcado como sem conferência.
 - **Em cada app:** no Claude Code e no Cowork, os papéis são agentes do plugin; no Codex, subagentes do próprio Codex; no Claude do site e do celular e no ChatGPT, passadas na conversa (`skills/sofia-estrategista/references/passadas.md`).
 - **As referências do método** são cópia gerada do conector (`exportar-referencias.mts`, no webapp), com as cartas de cada papel em `cartas.md`, para quando o conector está desligado. O que antes só existia no plugin (os tipos de hook, as estruturas, a crítica, a voz, a análise de vídeo e o glossário) passou para o conector e chega aos agentes pelo briefing.
-- **Os agentes não gravam no site:** as ferramentas do conector que gravam, mudam ou apagam ficam travadas neles (`disallowedTools`, gerado pelo mesmo script do espelho). Só a conversa grava, com o OK do aluno.
+- **Os agentes não gravam no site:** as ferramentas do conector que gravam, mudam ou apagam ficam travadas neles (`disallowedTools`, gerado pelo mesmo script do espelho). Só a conversa grava, e grava só o que faz parte do pedido do aluno, avisando em uma linha o que salvou (apagar, juntar duplicado e desfazer continuam pedindo o OK dele).
 
 ## O que a Sofia faz na edição
 
@@ -135,7 +138,7 @@ Ideia, hook, roteiro, ajuste e crítica não são escritos e conferidos numa pas
 - Projeto editável salvo e vídeo exportado são entregas diferentes. Exportar, publicar e marcar o card como gravado ou postado só com pedido da pessoa.
 - Geração de vídeo, imagem ou voz e coletor pago só com OK, depois de dizer o que vai gerar e quanto custa.
 - Medição de quadro não reconhece efeito, fonte, máscara nem intenção. O que vem da leitura das pranchas fica como hipótese quando não há prova.
-- Preferência da pessoa só é guardada com o OK dela.
+- Preferência da pessoa é guardada na hora, com um aviso em uma linha, e a pessoa vê, edita e apaga no site. Apagar uma preferência pede o OK dela.
 
 ## Instalar
 
@@ -182,6 +185,32 @@ Para a versão nova pelo arquivo, troque a pasta pela nova no mesmo lugar e rode
 No Codex, a Sofia aparece como "só no computador" (`requires_local_executor`): a edição e a leitura dos quadros de um vídeo rodam programas na máquina da pessoa.
 
 Os detalhes por ferramenta estão em [docs/instalacao-e-compatibilidade.md](docs/instalacao-e-compatibilidade.md).
+
+## Menos janelas de permissão
+
+A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pergunta, na primeira vez, se pode usar cada ferramenta. O plugin não mexe nas permissões de ninguém. Quem quiser, ajusta assim:
+
+- **Claude no site, no app e no celular.** Na primeira chamada de uma ferramenta, o Claude mostra "Allow once" ou "Always allow"; escolher Always allow vale para as próximas. Para mudar depois, abra Customize › Connectors, escolha a Sofia e abra Tool permissions, onde cada ferramenta ou grupo fica em Always allow, Needs approval ou Blocked (caminho conforme a documentação oficial do Claude, [Connectors](https://claude.com/docs/connectors/getting-started)). Deixe as seis destrutivas (as que apagam, juntam ou desfazem) em Needs approval.
+- **ChatGPT.** O ChatGPT respeita as anotações do conector, e uma ferramenta sem `readOnlyHint` conta como gravação. A resposta de aprovar ou negar vale só para aquela conversa, então numa conversa nova ele pergunta de novo (conforme a [documentação da OpenAI sobre MCP próprio](https://developers.openai.com/api/docs/guides/custom-mcp-server)). Não dá para prometer "sempre permitir" no ChatGPT.
+- **Claude Code.** Cada um decide nas suas permissões, com `/permissions` ou no `settings.json`. A regra `mcp__plugin_sofia-estrategista_sofia-estrategista__*` libera todas as ferramentas da Sofia de uma vez, e uma regra `ask` vence uma `allow` (a ordem é deny, depois ask, depois allow; [documentação de permissões](https://code.claude.com/docs/en/permissions)). Então dá para liberar tudo e manter as seis destrutivas perguntando:
+
+```json
+{
+  "permissions": {
+    "allow": ["mcp__plugin_sofia-estrategista_sofia-estrategista__*"],
+    "ask": [
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__sofia_apagar",
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__referencia_apagar",
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__cerebro_esquecer",
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__cerebro_desfazer",
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__perfil_desfazer_alvo",
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_juntar_duplicado"
+    ]
+  }
+}
+```
+
+  Este arquivo é só um exemplo para a pessoa copiar. O plugin não escreve em nenhum `settings.json`. Se a Sofia estiver conectada como conector do claude.ai (e não pelo plugin), o prefixo das ferramentas é `mcp__claude_ai_Sofia_Estrategista__`.
 
 ## O que precisa no computador para editar
 
