@@ -1,6 +1,6 @@
 # Estrutura Ele, Eu, Você, Futuro
 
-> Cópia da peça `estruturas-de-roteiro/ele-eu-voce-futuro` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/ele-eu-voce-futuro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `estruturas-de-roteiro/ele-eu-voce-futuro` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/ele-eu-voce-futuro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Ele → Eu → Você → Futuro**
 

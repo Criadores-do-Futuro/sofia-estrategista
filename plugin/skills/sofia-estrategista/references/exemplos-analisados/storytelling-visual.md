@@ -1,6 +1,6 @@
 # Exemplos Analisados: Storytelling Visual
 
-> Cópia da peça `exemplos-analisados/storytelling-visual` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/storytelling-visual`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `exemplos-analisados/storytelling-visual` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/storytelling-visual`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 ## Exemplo 1: Acidente (Gato Preto e Bia Miranda)
 

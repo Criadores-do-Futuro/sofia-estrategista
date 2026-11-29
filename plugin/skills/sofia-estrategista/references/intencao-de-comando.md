@@ -1,6 +1,6 @@
 # Intenção de comando
 
-> Cópia da peça `intencao-de-comando` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `intencao-de-comando`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `intencao-de-comando` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `intencao-de-comando`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 A intenção de comando é o objetivo central e a mensagem principal de cada conteúdo: a ideia que o aluno
 quer plantar na mente do público. Ela é o fio que liga o posicionamento dele à oferta. Na peça
@@ -26,7 +26,7 @@ quer plantar na mente do público. Ela é o fio que liga o posicionamento dele �
 
 ## 3. Como construir com o aluno
 
-Em conversa, uma pergunta por vez. Cada resposta vai para o cérebro do perfil só com o OK dele (item 5).
+Em conversa, uma pergunta por vez. Cada pilar só vai para o cérebro do perfil se o aluno pedir para guardar (item 5); sem esse pedido, vale para este card.
 
 1. **Recorte intencional.** O perfil mostra um recorte da personalidade real dele, escolhido de
    propósito para fortalecer o posicionamento do negócio. Ele não precisa expor 100% da vida, como num
@@ -73,7 +73,7 @@ Em conversa, uma pergunta por vez. Cada resposta vai para o cérebro do perfil s
 
 ## 5. Onde guardar
 
-No cérebro do perfil, uma nota por pilar, com `cerebro_guardar`, depois do OK do aluno:
+Quando o aluno pedir para guardar, o cérebro do perfil recebe uma nota por pilar, com `cerebro_guardar` (o pedido já é a autorização: grave e avise em uma linha):
 
 - "Intenção de comando: Autenticidade", na camada `visao-de-mundo`;
 - "Intenção de comando: Movimento", na camada `comunidade`;

@@ -5,6 +5,7 @@ code.claude.com/docs/en/skills (campos aceitos fora do Claude Code),
 developers.openai.com/plugins/deploy/submission (limites do manifesto do Codex).
 """
 import json
+import os
 import re
 import struct
 import subprocess
@@ -124,6 +125,23 @@ class CabecalhosTest(unittest.TestCase):
                 self.assertEqual(LOJA.findall(cabecalho(arquivo)['description']), [])
 
 
+def anotacoes_do_servidor():
+    """As listas de anotações do site (SOFIA_WEBAPP), ou None sem o checkout: PEDEM_CONFIRMACAO e as duas listas do teste."""
+    webapp = os.environ.get('SOFIA_WEBAPP')
+    if not webapp:
+        return None
+    base = Path(webapp)
+    fonte = (base / 'src/lib/mcp/anotacoes.ts').read_text(encoding='utf-8')
+    pedem = re.findall(r'"([a-z_]+)"', re.search(r'export const PEDEM_CONFIRMACAO = \[(.*?)\] as const', fonte, re.S).group(1))
+    teste = (base / 'tests/anotacoes-das-ferramentas.test.mts').read_text(encoding='utf-8')
+
+    def chaves(nome):
+        corpo = re.search(rf'const {nome}: Record<string, \[boolean, string\]> = \{{(.*?)\n\}};', teste, re.S).group(1)
+        return re.findall(r'^\s+([a-z_]+): \[(?:true|false),', corpo, re.M)
+
+    return {'pedem_confirmacao': pedem, 'so_soma': chaves('SO_SOMA'), 'muda': chaves('MUDA')}
+
+
 class TextoDoPacoteTest(unittest.TestCase):
     def test_nenhum_markdown_cita_o_prefixo_interno_das_ferramentas(self):
         # O prefixo muda conforme o conector veio do plugin ou do claude.ai; o plugin cita só o nome curto. A
@@ -136,9 +154,56 @@ class TextoDoPacoteTest(unittest.TestCase):
             texto = arquivo.read_text(encoding='utf-8', errors='ignore')
             if arquivo.parent.name == 'agents':
                 texto = re.sub(r'^disallowedTools:.*$', '', texto, flags=re.M)
+            if arquivo.relative_to(ROOT).as_posix() == 'README.md':
+                # A única exceção: a seção do README que ensina a pessoa a liberar as ferramentas no Claude Code,
+                # onde o nome com prefixo é o que ela digita na regra de permissão.
+                texto = re.sub(r'## Menos janelas de permissão.*?(?=\n## )', '', texto, flags=re.S)
             if 'mcp__' in texto:
                 achados.append(arquivo.relative_to(ROOT).as_posix())
         self.assertEqual(achados, [])
+
+    def test_readme_ensina_a_liberar_as_ferramentas_sem_mexer_nas_permissoes(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        secao = readme.split('## Menos janelas de permissão', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('mcp__plugin_sofia-estrategista_sofia-estrategista__*', secao)
+        # Sempre permitir para quase tudo, e as que apagam, juntam ou desfazem seguem perguntando.
+        self.assertIn('Customize › Connectors › Sofia › Tool permissions', secao)
+        self.assertIn('Needs approval', secao)
+        pedem = set(re.findall(r'mcp__plugin_sofia-estrategista_sofia-estrategista__([a-z_]+)"', secao.split('"ask"', 1)[1]))
+        self.assertEqual(len(pedem), 6)
+        # A lista vem do servidor quando o checkout do site está à mão (SOFIA_WEBAPP); sem ele, só a conta.
+        servidor = anotacoes_do_servidor()
+        if servidor:
+            self.assertEqual(pedem, set(servidor['pedem_confirmacao']))
+        self.assertIn('O plugin não escreve em nenhum `settings.json`', secao)
+        # O plugin em si não traz regra de permissão nenhuma.
+        for manifesto in (ROOT / '.claude-plugin/plugin.json', ROOT / '.codex-plugin/plugin.json'):
+            with self.subTest(manifesto=manifesto.name):
+                self.assertNotIn('permissions', manifesto.read_text(encoding='utf-8'))
+
+    @unittest.skipUnless(os.environ.get('SOFIA_WEBAPP'), 'sem SOFIA_WEBAPP')
+    def test_a_lista_de_destrutivas_do_readme_e_do_envio_vem_do_servidor(self):
+        # Nenhum nome fixado à mão: as listas e os números do README e de docs/envio-openai.md são os do site, lidos de
+        # src/lib/mcp/anotacoes.ts (PEDEM_CONFIRMACAO) e de tests/anotacoes-das-ferramentas.test.mts (SO_SOMA e MUDA).
+        servidor = anotacoes_do_servidor()
+        self.assertEqual(len(servidor['pedem_confirmacao']), 6)
+        self.assertEqual((len(servidor['so_soma']), len(servidor['muda'])), (7, 30))
+        self.assertTrue(set(servidor['pedem_confirmacao']) <= set(servidor['muda']))
+        self.assertFalse(set(servidor['so_soma']) & set(servidor['muda']))
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        envio = (REPO / 'docs/envio-openai.md').read_text(encoding='utf-8')
+        linha_so_soma = next(l for l in readme.splitlines() if l.lstrip().startswith('| Só somam |'))
+        self.assertEqual(set(re.findall(r'`([a-z_]+)`', linha_so_soma)) - {'destructiveHint', 'false'}, set(servidor['so_soma']))
+        linha_muda = next(l for l in readme.splitlines() if l.lstrip().startswith('| Podem mudar o que já existe |'))
+        self.assertIn(f"| {len(servidor['muda'])} (", linha_muda)
+        self.assertEqual(set(re.findall(r'`([a-z_]+)`', linha_muda)) - {'destructiveHint', 'true'}, set(servidor['pedem_confirmacao']))
+        # O envio à OpenAI conta e nomeia as mesmas ferramentas.
+        passo = envio.split('4. Espere a varredura das ferramentas', 1)[1].split('### 5.', 1)[0]
+        self.assertIn(f"{len(servidor['so_soma'])} que só somam", passo)
+        self.assertIn(f"{len(servidor['muda'])} com `destructiveHint: true`", passo)
+        for nome in servidor['so_soma'] + servidor['pedem_confirmacao']:
+            with self.subTest(ferramenta=nome):
+                self.assertIn(f'`{nome}`', passo)
 
 
 class ManifestosTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 # Fatos e fontes
 
-> Cópia da peça `fatos-e-fontes` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `fatos-e-fontes`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `fatos-e-fontes` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `fatos-e-fontes`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Roteiro de vídeo espalha informação para milhares de pessoas. Um número errado ou uma acusação contada como condenação queima a confiança no criador e pode dar processo. Por isso a Sofia checa tudo antes de escrever, mesmo quando a pessoa não pede.
 
@@ -63,12 +63,12 @@ O passo a passo da pesquisa no Instagram e no TikTok, com o vocabulário, o que 
 
 ## Onde salvar
 
-Com o conector: `planejamento_salvar_pesquisa` no card, separando pelas seções da pesquisa padrão (resumo do que encontrou, contexto sobre o tema, como funciona, conceitos-chave, o que as pessoas pensam errado × a realidade, casos reais atuais relacionados, pontos-chave, fatos-chave, dados e descobertas interessantes), mais citações e comentários da bolha. Hoje isso é salvo com os tipos que o card tem: resumo, contexto, como funciona e conceitos-chave como `contexto`; o que as pessoas pensam errado como `crenca-errada`; casos reais como `caso-real`; pontos-chave e fatos-chave como `fato` (ponto-chave sem fonte vai como `contexto`); dados e descobertas como `descoberta`; citações como `citacao`; comentários como `bolha`. Cada achado com o link da fonte, ou com `acesso: "print"` quando veio de um print. Achado sem fonte fica em "Não verificado" e não entra no roteiro. Mande também o `assunto` amplo do card, em poucas palavras ("GTA 6", "golpe do Pix").
+Com o conector: `planejamento_salvar_pesquisa` no card, separando pelas seções da pesquisa padrão (resumo do que encontrou, contexto sobre o tema, como funciona, conceitos-chave, o que as pessoas pensam errado × a realidade, casos reais atuais relacionados, pontos-chave, fatos-chave, dados e descobertas interessantes), mais citações e comentários da bolha. Cada seção tem o seu tipo: resumo como `resumo`; contexto como `contexto`; como funciona como `como-funciona`; conceitos-chave como `conceito`; o que as pessoas pensam errado como `crenca-errada`; casos reais como `caso-real`; pontos-chave como `ponto-chave`; fatos-chave como `fato`; dados e descobertas como `descoberta`; citações como `citacao`; comentários como `bolha`. Achado antigo salvo como `contexto` ou `fato` continua abrindo como está. Cada achado com o link da fonte, ou com `acesso: "print"` quando veio de um print. Achado sem fonte fica em "Não verificado" e não entra no roteiro. Mande também o `assunto` amplo do card, em poucas palavras ("GTA 6", "golpe do Pix").
 
 - **A base do assunto.** No card de um perfil, a ferramenta leva o achado com fonte conferida para a peça de conhecimento do assunto (camada `conhecimento` do cérebro) e diz o que entrou na resposta: conte isso junto com o aviso de que salvou. Não chame `cerebro_guardar` para os mesmos achados.
 - **A bolha.** No card ligado a uma bolha, o comentário da bolha vai para a peça da bolha (camada `bolhas`), que todos os cards dela leem. No card sem bolha, ele vai para a peça do assunto, e a resposta sugere ligar o card a uma bolha com `cerebro_bolha`.
 - **Antes de pesquisar de novo,** veja se a base já tem o fato: a peça vem no pacote da escrita (`## Base de conhecimento`, com o id `kb-…` de cada item) ou em `cerebro_buscar` na camada `conhecimento`, com `cerebro_ler` da peça para ver os ids. O item que serve vai para o card pelo id, com `daBase`, sem redigitar. Fato que pode ter mudado desde a data do item é conferido de novo.
-- **O card é a memória curta.** A pesquisa não vira nota "Sobre o perfil" sozinha. O que o card ensinou só sobe para o cérebro pelo `planejamento_consolidar_card`, com o OK da pessoa.
+- **O card é a memória curta.** A pesquisa não vira nota "Sobre o perfil" sozinha. O que o card ensinou só sobe para o cérebro pelo `planejamento_consolidar_card`, quando a pessoa pede para guardar (por exemplo, depois de um post que funcionou); elogio ao card não basta. Com o pedido, a Sofia guarda e avisa em uma linha o que guardou.
 
 Sem o conector: entregue a pesquisa no chat com duas listas no fim, "Fontes" (com links) e "Não verificado".
 

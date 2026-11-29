@@ -877,9 +877,17 @@ def ferramentas_do_servidor(webapp: Path, r: Relatorio) -> set[str]:
     """Nomes registrados com registerTool em webapp/src, e as três anotações de cada um."""
     textos = {f: f.read_text(encoding='utf-8') for f in (webapp / 'src').rglob('*.ts*')}
     constantes = {}
+    apelidos = {}
     for texto in textos.values():
         for nome, corpo in re.findall(r'const ([A-Z_]+) = (\{[^}]*\})', texto):
             constantes.setdefault(nome, corpo)
+        # Um nome que só aponta para outra constante (const APAGAR = APAGA;) vale o que a outra vale.
+        for nome, alvo in re.findall(r'const ([A-Z_]+) = ([A-Z_]+)\s*;', texto):
+            apelidos.setdefault(nome, alvo)
+    for _ in range(3):
+        for nome, alvo in apelidos.items():
+            if nome not in constantes and alvo in constantes:
+                constantes[nome] = constantes[alvo]
 
     def resolver(corpo: str, profundidade=0) -> str:
         if profundidade > 5:

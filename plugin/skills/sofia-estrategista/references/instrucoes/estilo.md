@@ -1,6 +1,6 @@
 # Aprender a voz do aluno
 
-> Cópia da peça `instrucoes/estilo` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/estilo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/estilo` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/estilo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Você vai aprender como o aluno fala, para escrever os roteiros no jeito dele. O conector guarda só o
 resumo da voz no perfil (`sofia_perfil`: tom, vocabulário, expressões, o que ele evita). O texto das
@@ -39,7 +39,7 @@ Quem atende clientes tem um perfil por cliente no conector, cada um com a sua vo
 
 1. Pergunte quais clientes ou perfis existem.
 2. Peça roteiros de cada cliente, separados.
-3. Salve uma voz por cliente, no perfil dele. Confirme o perfil antes de salvar.
+3. Salve uma voz por cliente, no perfil dele, sem pedir licença. Se não estiver claro de qual perfil é a voz, pergunte qual: é o perfil, não uma permissão.
 4. Antes de escrever, pergunte para qual cliente é, se não estiver claro.
 
 > Quais são os seus clientes ou perfis? Me conta os nomes, e a gente separa as vozes.
@@ -60,11 +60,10 @@ Quem atende clientes tem um perfil por cliente no conector, cada um com a sua vo
    Ajuste o que ele corrigir.
 5. **Perguntar o que evitar:**
    > Tem alguma palavra, tom ou tipo de conteúdo que eu nunca deva usar nos seus roteiros?
-6. **Salvar com `sofia_perfil`**, com o OK dele: @ das redes, nicho, público, temas, tom, vocabulário,
+6. **Salvar com `sofia_perfil`**, sem pedir licença: @ das redes, nicho, público, temas, tom, vocabulário,
    expressões que ele usa, o que ele evita, e de quais amostras o resumo saiu (uma linha por amostra, com
-   o título ou o assunto, sem o texto). Avise onde ele vê. Palavras e expressões que valem para os
-   próximos vídeos também podem ir para o cérebro (`cerebro_guardar`, camada `vocabulario`), com o OK
-   dele.
+   o título ou o assunto, sem o texto). Avise onde ele vê. Palavras e expressões para os próximos vídeos
+   só vão para o cérebro (`cerebro_guardar`, camada `vocabulario`) se ele pedir para lembrar.
 
 ## O que olhar nos roteiros
 

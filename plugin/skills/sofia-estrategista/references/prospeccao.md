@@ -49,7 +49,7 @@ O card guarda ainda o `resumo` (o que vende, para quem e como posta hoje), o `st
 
 **Detalhes do `prospeccao_completar_alvo`:** campo que já tem texto fica como está, e a resposta diz quais ficaram. Para trocar um campo, só o `prospeccao_editar_alvo`.
 
-**Detalhes do `prospeccao_editar_alvo`:** ela sobrescreve. Antes de chamar, mostre o que muda ("de" e "para") e espere o sim. Trocar o `status` sem mandar o `proximoPasso` troca também o próximo passo para o sugerido do novo status, a menos que o de agora tenha sido escrito pela pessoa, então inclua o próximo passo no "de" e "para". Texto vazio apaga o campo. As listas `dores` e `ideiasDePresente` substituem a lista inteira, então mande a lista completa, com o que fica e o que entra.
+**Detalhes do `prospeccao_editar_alvo`:** ela sobrescreve, só no que a pessoa pediu para trocar. Depois de chamar, diga em uma linha o que mudou ("de" e "para"). Trocar o `status` sem mandar o `proximoPasso` troca também o próximo passo para o sugerido do novo status, a menos que o de agora tenha sido escrito pela pessoa, então inclua o próximo passo no "de" e "para". Texto vazio apaga o campo. As listas `dores` e `ideiasDePresente` substituem a lista inteira, então mande a lista completa, com o que fica e o que entra.
 
 **Detalhes do `prospeccao_registrar_presente`:** os campos são `alvoId`, `data` (AAAA-MM-DD, sem ela vale hoje), `formato` (sem ele vale `video-do-lugar`), `link`, `etapa`, `oQueRespondeu` e `notas`. O histórico do alvo ganha a linha "Presente enviado" e o status do alvo anda para a frente, conforme a etapa, e nunca volta.
 

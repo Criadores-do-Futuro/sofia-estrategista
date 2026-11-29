@@ -1,6 +1,6 @@
 # Formato: Caixinha Polêmica
 
-> Cópia da peça `formatos/caixinha-de-perguntas` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/caixinha-de-perguntas`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `formatos/caixinha-de-perguntas` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/caixinha-de-perguntas`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **ID oficial:** `caixinha-de-perguntas`
 

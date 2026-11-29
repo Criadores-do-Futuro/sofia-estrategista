@@ -6,7 +6,7 @@ tags: [sofia, hooks, knowledge]
 
 # Hooks que Funcionam
 
-> Cópia da peça `knowledge/hooks-que-funcionam` do método (gerada do webapp, método 3e6cb61aad99). Com o conector ligado, vale a versão de `sofia_metodo` com `knowledge/hooks-que-funcionam`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `knowledge/hooks-que-funcionam` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `knowledge/hooks-que-funcionam`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Base evolutiva de hooks coletados de vídeos virais analisados, com os tipos de hook, os padrões e o jeito de mostrar as opções. O hook é o primeiro segundo do vídeo: a fala, o texto na tela e o que aparece, para a pessoa parar de rolar. A base de todo hook está na peça `fazer-hook`: em 2 segundos, quem assiste sabe sobre o que é o vídeo e o que ganha se continuar, com imagem, texto e fala contando a mesma coisa. Esta peça traz os tipos de hook. Quando há card, o método do hook vem no pacote do `sofia_preparar_escrita` com `tipo: "hook"`, ou em `sofia_metodo` com `hook/<formato>` quando ainda não há card.
 
@@ -96,7 +96,7 @@ O hook 3 foi coletado como pergunta. Para escrever um hook novo nesse molde, val
 
 Antes de escrever, junte tudo o que você sabe: o método do hook, o formato e a estrutura do card, a bolha (o vocabulário, o que mexe com ela, os comentários bem curtidos) e o que o cérebro diz desta pessoa (os hooks que funcionaram e os ajustes que ela já fez em hooks seus).
 
-Mostre de 3 a 5 hooks de tipos diferentes. O número segue a preferência da pessoa guardada em `como-trabalhar` ou o que o pacote do conector pedir. Sem preferência guardada, mostre 3 e pergunte se ela prefere ver mais (até 5); com o OK dela, guarde a resposta com `cerebro_preferencia`. Cada hook segue o bloco da peça `fazer-hook` (item 7), com o tipo e o bloco em que o vídeo paga na última linha:
+Mostre de 3 a 5 hooks de tipos diferentes. O número segue a preferência da pessoa guardada em `como-trabalhar` ou o que o pacote do conector pedir. Sem preferência guardada, mostre 3 e pergunte se ela prefere ver mais (até 5), porque é gosto dela; a resposta vale para este card e esta conversa, e só vira preferência (`cerebro_preferencia`) se ela pedir para lembrar. Cada hook segue o bloco da peça `fazer-hook` (item 7), com o tipo e o bloco em que o vídeo paga na última linha:
 
 ```
 Hook 1: {a fala, de 1 a 3 frases curtas}
@@ -136,7 +136,7 @@ A ponte é a frase logo depois do hook, que liga a abertura ao resto. Ela é cur
 
 ## Como medir
 
-Quando der, grave o hook atual e o novo com o mesmo corpo. Compare quanto da audiência fica nos três primeiros segundos e as views em 48 horas. Guarde o resultado no cérebro do perfil (`o-que-funcionou` ou `o-que-nao-funcionou`). No teste do choque de crença, o hook atual é o A e o de choque é o B; anote o resultado aqui na tabela de hooks coletados, com os números.
+Quando der, grave o hook atual e o novo com o mesmo corpo. Compare quanto da audiência fica nos três primeiros segundos e as views em 48 horas. O resultado só vai para o cérebro do perfil (`o-que-funcionou` ou `o-que-nao-funcionou`) se o aluno pedir para guardar. No teste do choque de crença, o hook atual é o A e o de choque é o B; anote o resultado aqui na tabela de hooks coletados, com os números.
 
 ## Antes de mostrar
 
