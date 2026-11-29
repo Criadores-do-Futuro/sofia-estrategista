@@ -284,9 +284,10 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
     em uma linha e que para se a pessoa não quiser. Estas frases não podem voltar."""
 
     # "Sem perguntar" e "sem pedir" existem em outros assuntos (a bolha, o corte do roteiro): só contam perto da pesquisa.
-    SEM_PEDIDO = r'sem perguntar|sem o aluno pedir|sem a pessoa pedir|sem ela pedir|sem você pedir|sem esperar pedido'
+    SEM_PEDIDO = (r'sem perguntar|sem o aluno pedir|sem a pessoa pedir|sem ela pedir|sem você pedir|sem esperar pedido|'
+                  r'sem pedir|sem confirmar|automaticamente')
     PROIBIDAS = re.compile(
-        rf'pesquisa[^.\n]{{0,160}}({SEM_PEDIDO})|({SEM_PEDIDO})[^.\n]{{0,160}}pesquisa|'
+        rf'pesquis[^.\n]{{0,160}}({SEM_PEDIDO})|({SEM_PEDIDO})[^.\n]{{0,160}}pesquis|'
         r'roda sozinha|pesquisa o assunto sozinha|rode-a sem|rode sem', re.IGNORECASE)
     ARQUIVOS = (
         SKILL / 'SKILL.md', REFERENCIAS / 'conector.md', REFERENCIAS / 'sem-conector.md',
@@ -307,10 +308,12 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
     def test_o_teste_acusa_as_frases_que_nao_podem_voltar(self):
         for frase in ('A pesquisa padrão roda sozinha no brainstorm.', 'rode a pesquisa, sem perguntar e sem esperar',
                       'a Sofia pesquisa o assunto sem a pessoa pedir', 'faça a pesquisa padrão sem esperar pedido',
-                      'rode-a sem perguntar e salve no card'):
+                      'rode-a sem perguntar e salve no card', 'A pesquisa do assunto roda automaticamente no card novo.',
+                      'Faça a pesquisa sem pedir nada à pessoa.', 'Sem confirmar, pesquise o assunto do card.'):
             with self.subTest(frase=frase):
                 self.assertIsNotNone(self.PROIBIDAS.search(frase))
-        for frase in ('Com certeza de qual é, siga sem perguntar.', 'Nunca encurte nem resuma sem ela pedir.'):
+        for frase in ('Com certeza de qual é, siga sem perguntar.', 'Nunca encurte nem resuma sem ela pedir.',
+                      'Salve sem pedir nada o que a pessoa já disse.', 'O link abre automaticamente no navegador.'):
             with self.subTest(frase=frase):
                 self.assertIsNone(self.PROIBIDAS.search(frase))
 
@@ -319,6 +322,24 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
         self.assertIn('abrir o brainstorm de um card com você é o pedido dela', skill)
         self.assertIn('avise em uma linha ("Vou pesquisar o assunto para o card.")', skill)
         self.assertIn('se a pessoa disser que não quer, pare', skill)
+
+    def test_criar_o_card_nao_abre_o_brainstorm(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        item = skill.split('8. **Criar o card não abre o brainstorm.**', 1)[1].split('\n', 1)[0]
+        self.assertIn('a pesquisa do assunto não começa por isso', item)
+        self.assertIn('quando a pessoa abre o brainstorm do card com você', item)
+        self.assertNotIn('Card novo em Brainstorming, pesquisa na hora', skill)
+        self.assertNotIn('Assim que o card existe', skill)
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        secao = readme.split('## Versão 2.4.1', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('Criar o card não abre o brainstorm.', secao)
+
+    def test_o_plugin_entra_depois_do_site(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        secao = readme.split('## Versão 2.4.1', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('Entra depois do site.', secao)
+        self.assertIn('o pull request do site entra primeiro, e este plugin só depois', secao)
+        self.assertNotIn('O pull request do site só entra depois deste', secao)
 
     def test_readme_diz_em_uma_frase_que_o_brainstorm_inclui_a_pesquisa_na_web(self):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
