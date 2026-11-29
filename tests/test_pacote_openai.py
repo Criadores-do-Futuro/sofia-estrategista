@@ -203,6 +203,40 @@ class Validador(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which('zip') and shutil.which('unzip'), 'zip e unzip não instalados')
+class AnotacoesDoServidor(unittest.TestCase):
+    """O validador lê as anotações no código do site, também quando a constante é um apelido de outra."""
+
+    def servidor_falso(self, destino: Path, extra: str) -> Path:
+        src = destino / 'src'
+        src.mkdir()
+        (src / 'anotacoes.ts').write_text(
+            'export const ESCRITA = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false } as const;\n'
+            'export const MUDA = { ...ESCRITA, destructiveHint: true } as const;\n'
+            'export const APAGA = { ...MUDA, idempotentHint: true } as const;\n'
+            'export const DESFAZ = MUDA;\n', encoding='utf-8')
+        (src / 'ferramentas.ts').write_text(
+            'const APAGAR = APAGA;\n'
+            'server.registerTool("a_apagar", { annotations: APAGAR }, f);\n'
+            'server.registerTool("a_desfazer", { annotations: DESFAZ }, f);\n' + extra, encoding='utf-8')
+        return destino
+
+    def test_apelido_de_constante_conta_como_anotacao(self):
+        with tempfile.TemporaryDirectory() as t:
+            webapp = self.servidor_falso(Path(t), '')
+            r = validar.Relatorio()
+            nomes = validar.ferramentas_do_servidor(webapp, r)
+            self.assertEqual(nomes, {'a_apagar', 'a_desfazer'})
+            self.assertEqual(r.erros, [])
+
+    def test_ferramenta_sem_anotacao_continua_sendo_erro(self):
+        with tempfile.TemporaryDirectory() as t:
+            webapp = self.servidor_falso(Path(t), 'server.registerTool("sem_nada", { description: "x" }, f);\n')
+            r = validar.Relatorio()
+            validar.ferramentas_do_servidor(webapp, r)
+            self.assertEqual([c for c, _ in r.erros], ['annotations_required'])
+            self.assertIn('sem_nada', r.erros[0][1])
+
+
 class Empacotar(unittest.TestCase):
     def test_script_monta_um_zip_que_passa_e_so_tem_o_formato_portatil(self):
         with tempfile.TemporaryDirectory() as saida:

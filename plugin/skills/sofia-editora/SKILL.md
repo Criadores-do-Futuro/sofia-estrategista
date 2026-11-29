@@ -77,7 +77,7 @@ Siga [references/motion.md](references/motion.md) e `motion/README.md` na raiz: 
 
 ## Aprender com a pessoa
 
-Gosto de edição também se aprende. Quando a pessoa aprovar ou recusar um corte, uma legenda, um zoom ou uma trilha, guarde para as próximas na hora, sem pedir licença, e avise em uma linha o que anotou (com o conector, o link do site para ver, editar e apagar):
+Gosto de edição também se aprende, e só vira regra para as próximas edições quando a pessoa pede para lembrar ou dá uma instrução explícita ("lembra que...", "sempre faça...", "guarda isso"). Aprovar ou recusar um corte, uma legenda, um zoom ou uma trilha, solto, vale só para esta edição: no máximo uma vez por conversa, pergunte "Quer que eu lembre disso nas próximas?". Quando ela pedir, guarde na hora e avise em uma linha o que anotou (com o conector, o link do site para ver, editar e apagar):
 
 - se é um gosto dela (por exemplo, "legenda discreta, sem música no dinamismo"), grave com `cerebro_preferencia`, como na skill `sofia-estrategista`;
 - se é uma correção de um estilo da biblioteca, grave numa versão nova do guia.

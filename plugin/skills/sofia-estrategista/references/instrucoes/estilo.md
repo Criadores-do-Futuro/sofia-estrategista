@@ -1,6 +1,6 @@
 # Aprender a voz do aluno
 
-> Cópia da peça `instrucoes/estilo` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/estilo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/estilo` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/estilo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Você vai aprender como o aluno fala, para escrever os roteiros no jeito dele. O conector guarda só o
 resumo da voz no perfil (`sofia_perfil`: tom, vocabulário, expressões, o que ele evita). O texto das
@@ -62,9 +62,8 @@ Quem atende clientes tem um perfil por cliente no conector, cada um com a sua vo
    > Tem alguma palavra, tom ou tipo de conteúdo que eu nunca deva usar nos seus roteiros?
 6. **Salvar com `sofia_perfil`**, sem pedir licença: @ das redes, nicho, público, temas, tom, vocabulário,
    expressões que ele usa, o que ele evita, e de quais amostras o resumo saiu (uma linha por amostra, com
-   o título ou o assunto, sem o texto). Avise onde ele vê. Palavras e expressões que valem para os
-   próximos vídeos também vão para o cérebro (`cerebro_guardar`, camada `vocabulario`), sem pedir
-   licença.
+   o título ou o assunto, sem o texto). Avise onde ele vê. Palavras e expressões para os próximos vídeos
+   só vão para o cérebro (`cerebro_guardar`, camada `vocabulario`) se ele pedir para lembrar.
 
 ## O que olhar nos roteiros
 

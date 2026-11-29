@@ -1,6 +1,6 @@
 # Linguagem Familiar e Imagem Mental
 
-> Cópia da peça `elementos-viciantes/linguagem-familiar` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/linguagem-familiar`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `elementos-viciantes/linguagem-familiar` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/linguagem-familiar`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **A mente é preguiçosa: não gosta de gastar energia. Fale do jeito que seu público fala.**
 

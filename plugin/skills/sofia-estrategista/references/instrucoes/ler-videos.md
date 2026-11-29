@@ -1,6 +1,6 @@
 # Assistir vídeos
 
-> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Vale para dois casos: os vídeos de um perfil (o do aluno ou o de um cliente dele) e um vídeo de
 referência que o aluno manda.
@@ -187,8 +187,8 @@ Em `perfil_salvar_avaliacao`, cada vídeo leva `leitura`, conforme o que você c
 
 ### Passo 5: guardar na biblioteca
 
-Depois de gravar a avaliação, salve cada vídeo assistido na biblioteca do perfil com `referencia_salvar`,
-tipo `do-perfil` e o `videoId` da avaliação, de 10 em 10. O hook e o corpo vão literais e com
+Depois de gravar a avaliação, guardar cada vídeo assistido na biblioteca do perfil é uma opção, e só acontece
+se o aluno pedir. Se pedir, é com `referencia_salvar`, tipo `do-perfil` e o `videoId` da avaliação, de 10 em 10. O hook e o corpo vão literais e com
 {keywords}, como em "Na biblioteca de referências". Fora do YouTube, mande um quadro de cada vídeo como
 capa, tirado antes de apagar o vídeo. Vídeo lido só pelos números fica de fora.
 
@@ -197,12 +197,12 @@ capa, tirado antes de apagar o vídeo. Vídeo lido só pelos números fica de fo
 Quando o aluno pede a análise de um vídeo (dele ou de outra pessoa). O Piso (peça `piso`) e a linguagem
 de 8 anos (peça `linguagem-simples`) valem aqui também, na análise e na conversa.
 
-Ao terminar, guarde o que serve: vídeo de outra pessoa vira referência (`referencia_salvar`, com até 20
-comentários entre os mais curtidos, literais, sem @ e sem nome de quem escreveu), avaliação de perfil vai
-para `perfil_salvar_avaliacao`, e o que funcionou no perfil do aluno pode ir para o cérebro
-(`cerebro_guardar`, camada `o-que-funcionou`), sem pedir licença. Avise em uma linha o que salvou e onde
-ele vê. Fale de resultado contra o normal do perfil ("2 vezes o normal do perfil"). Vários vídeos no mesmo
-pedido viram uma análise só, comparando os vídeos.
+Ao terminar, dá para guardar o que serve, se o aluno quiser: vídeo de outra pessoa como referência
+(`referencia_salvar`, com até 20 comentários entre os mais curtidos, literais, sem @ e sem nome de quem
+escreveu), a avaliação de um perfil em `perfil_salvar_avaliacao` e o que funcionou no perfil do aluno no
+cérebro (`cerebro_guardar`, camada `o-que-funcionou`). Quando ele pedir, o pedido já é a autorização: grave e avise em uma linha o que salvou e onde ele vê. Fale de resultado contra o normal do
+perfil ("2 vezes o normal do perfil"). Vários vídeos no mesmo pedido viram uma análise só, comparando os
+vídeos.
 
 ### O que você consegue fazer
 

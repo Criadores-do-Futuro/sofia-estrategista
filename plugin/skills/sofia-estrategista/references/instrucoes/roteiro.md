@@ -1,6 +1,6 @@
 # Escrever um roteiro com o conector
 
-> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 37a7a37b67fb). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Este guia descreve o caminho de escrita de um roteiro de vídeo curto no Criador Estrategista. O conector
 guarda o método, os dados do aluno e o que a conversa produz. O caminho funciona em português do Brasil,
@@ -78,7 +78,8 @@ interessa e prender quem assiste) e ofereça fazer junto. Se o aluno quiser segu
 2. Qual seu nicho, e quem você quer como cliente (o Para quem)?
 3. Que ideia você quer que o público saia acreditando (a intenção de comando)? Se o perfil já tem as
    notas da intenção de comando no cérebro, parta delas. Se não tem, ofereça montar com ele pela peça
-   `intencao-de-comando`, uma pergunta por vez, e guarde assim que ele responder, sem pedir licença.
+   `intencao-de-comando`, uma pergunta por vez. Cada pilar só vai para o cérebro (`cerebro_guardar`) se ele
+   pedir para guardar; sem esse pedido, vale para este card.
 
 **Bloco 2, a bolha e a emoção:**
 4. Que bolha esse tema chama? O que ela está comentando sobre ele agora? Tem polêmica ou opinião dividida?
@@ -294,9 +295,12 @@ Pergunte qual chamou mais atenção. Ele pode escolher, combinar ou escrever uma
 o estilo escolhidos vão com `planejamento_mover_card` para Revisar, com o selo do pacote. Hook e estilo recusados vão em
 `recusou` no `sofia_preparar_escrita`.
 
-Aprenda com a escolha. Se o aluno pedir mais hooks, pergunte se ele quer ver esse número sempre (é gosto
-dele, não permissão) e guarde a resposta com `cerebro_preferencia`, sem pedir licença. Se ele ajustar o hook
-escolhido, guarde o ajuste como jeito dele, com `cerebro_preferencia`, e avise em uma linha.
+Aprenda com a escolha, para este card e esta conversa. Quantos hooks ele quer ver e o ajuste que ele fizer
+no hook escolhido valem agora. Só viram preferência para os próximos (`cerebro_preferencia`, com a frase dele)
+se ele pedir para lembrar ("lembra que...", "sempre faça..."): o pedido já é a autorização, então grave sem
+perguntar de novo e avise em uma linha. Sem esse pedido, no máximo uma vez por conversa, pergunte "Quer que
+eu lembre disso nas próximas?". Se ainda não souber quantos hooks ele quer ver, pode perguntar depois se
+prefere ver mais (até 5): é gosto dele, não permissão.
 
 ## Fase 4: o roteiro
 
@@ -360,14 +364,16 @@ com o tipo `ajuste`, aplique só o que ele pediu e salve como versão nova, com 
 pacote. Nenhuma versão é apagada. Corte grande só com `pediuCorte: true`, quando ele pediu o corte. Mostre
 a versão nova inteira no chat, como foi salva, com o link do card no fim.
 
-Quando o aluno ajustar o roteiro do jeito dele (trocar uma palavra, encurtar uma fala, mudar o tom),
-guarde esse jeito para os próximos roteiros com `cerebro_preferencia`, em "Como trabalhar com você", com a
-frase dele, sem pedir licença, e avise em uma linha o que guardou. Assim os próximos já vêm no jeito dele.
-Se o ajuste contraria uma regra antiga do perfil, mostre o conflito e pergunte qual vale.
+Quando o aluno ajustar o roteiro do jeito dele (trocar uma palavra, encurtar uma fala, mudar o tom), o
+ajuste vale para este roteiro e esta conversa. Só vira preferência para os próximos roteiros
+(`cerebro_preferencia`, em "Como trabalhar com você", com a frase dele) se ele pedir para lembrar: o pedido já
+é a autorização, então grave e avise em uma linha o que guardou. Sem esse pedido, no
+máximo uma vez por conversa, pergunte "Quer que eu lembre disso nas próximas?". Se o ajuste contraria uma
+regra antiga do perfil, mostre o conflito e pergunte qual vale.
 
-Quando o aluno elogiar o card ou o roteiro, guarde no cérebro o que ele ensinou:
-`planejamento_consolidar_card` sem itens mostra a proposta, e com itens grava. Diga em uma linha o que
-guardou, com o link.
+Elogio ao card ou ao roteiro não manda guardar nada. Se o aluno pedir para guardar no cérebro o que o card
+ensinou, `planejamento_consolidar_card` sem itens mostra a proposta, e com itens grava. Diga em uma linha o
+que guardou, com o link.
 
 O aluno também mexe no roteiro pelo site:
 
