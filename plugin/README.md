@@ -25,6 +25,12 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Painel e interruptor técnico (só no Claude Code) | Desde a 2.2.0 ficam num plugin à parte, o `sofia-painel`, do mesmo marketplace: um painel ao lado da conversa com os cards de cada etapa e o uso das janelas de 5 horas e de 7 dias do Claude, e o interruptor que guarda o modo da Sofia neste computador. Veja "Versão 2.2.0" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.4.2: a skill mais leve
+
+- **O que mudou.** O SKILL.md da `sofia-estrategista` caiu de 68 KB para 32 KB. O detalhe de cada caminho foi para arquivos em `references/` (`caminho-ideias`, `caminho-roteiro`, `caminho-gravar`, `caminho-perfil-e-clientes`, `aprender-com-a-pessoa`, `comentarios-de-video` e `indice`), que a Sofia lê antes de começar o caminho.
+- **Por quê.** O SKILL.md entra inteiro no contexto toda vez que a Sofia é chamada. Agora entra só o que vale para todo texto, e o caminho do pedido entra quando é usado.
+- **Nenhuma regra mudou.** Cada linha da 2.4.1 está no SKILL.md ou numa referência nova, com o mesmo texto.
+
 ## Versão 2.4.1: a pesquisa do brainstorm sem surpresa, um tipo de achado para cada seção e menos pedidos de licença
 
 - **O brainstorm inclui uma pesquisa na web sobre o tema do card.** Ao abrir o brainstorm de um card com a Sofia, a pessoa está pedindo essa pesquisa: ela faz parte do brainstorm. A Sofia avisa em uma linha ("Vou pesquisar o assunto para o card.") antes de pesquisar, salva o resultado no card e conta o que salvou. Se a pessoa disser que não quer, ela para. O comportamento é o mesmo da 2.4.0 (a Sofia não pede confirmação), mas o texto agora diz que a pesquisa é parte do brainstorm que a pessoa abriu, e a Sofia avisa em vez de pesquisar em silêncio. A busca usa só as ferramentas de busca da sessão; serviço pago de coleta continua só com o OK da pessoa e uma estimativa.
