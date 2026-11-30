@@ -59,6 +59,11 @@ TEXTOS_NOVOS = [
     REFERENCIAS / 'prospeccao.md',
     SKILL / 'agents/openai.yaml',
 ]
+# O detalhe que saiu do SKILL.md para ele entrar leve no contexto: o texto de antes, movido sem reescrever, em
+# arquivos escritos à mão (fora do espelho). Os links destes arquivos são relativos à pasta references/.
+DETALHE_DA_SKILL = [REFERENCIAS / f'{n}.md' for n in (
+    'caminho-ideias', 'caminho-roteiro', 'caminho-gravar', 'caminho-perfil-e-clientes', 'aprender-com-a-pessoa',
+    'comentarios-de-video', 'indice')]
 LOJA = re.compile(
     r'você é a sofia|comece por|prefira|pergunte ao aluno|diga ao aluno|não mostre|hotmart|checkout|\bcompre\b'
     r'|zernio|metricool|apify|mcp__|—|mediana', re.I)
@@ -126,6 +131,52 @@ class EspelhoTest(unittest.TestCase):
                 with self.subTest(arquivo=arquivo.name, citada=citada):
                     self.assertTrue((SKILL / citada).exists())
 
+    def test_links_do_detalhe_da_skill_existem(self):
+        for arquivo in DETALHE_DA_SKILL:
+            texto = arquivo.read_text(encoding='utf-8')
+            citadas = {arquivo.parent / c for c in re.findall(r'\]\(([^)#:]+)\)', texto)}
+            citadas |= {REFERENCIAS / c for c in re.findall(r'`((?:[a-z-]+/)?[a-z-]+\.md)`', texto)}
+            self.assertTrue(citadas)
+            for citada in citadas:
+                with self.subTest(arquivo=arquivo.name, citada=citada.relative_to(SKILL).as_posix()):
+                    self.assertTrue(citada.exists())
+
+    def test_detalhe_da_skill_fica_fora_do_espelho(self):
+        # O exportar-referencias.mts só escreve os arquivos do espelho: o detalhe da skill não pode estar lá.
+        espelho = json.loads((REFERENCIAS / '.espelho.json').read_text(encoding='utf-8'))
+        for arquivo in DETALHE_DA_SKILL:
+            with self.subTest(arquivo=arquivo.name):
+                self.assertNotIn(arquivo.relative_to(REFERENCIAS).as_posix(), espelho['arquivos'])
+                self.assertNotIn('Cópia da peça', arquivo.read_text(encoding='utf-8'))
+
+
+class CaminhosTest(unittest.TestCase):
+    """O SKILL.md guarda o resumo de cada caminho e manda ler o arquivo com o passo a passo inteiro."""
+
+    LEIA = re.compile(r'Antes de começar este caminho, leia \[[^\]]+\]\(references/([a-z-]+\.md)\) inteiro\.')
+
+    def test_cada_caminho_resumido_aponta_para_o_arquivo_que_tem_o_caminho(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        passo3 = skill.split('## Passo 3', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('ler o arquivo de cada um é obrigatório', passo3)
+        resumidos = 0
+        for nome, corpo in re.findall(r'^### ([^\n]+)\n(.*?)(?=^### |\Z)', passo3, re.M | re.S):
+            leia = self.LEIA.findall(corpo)
+            if not leia:
+                continue
+            resumidos += 1
+            with self.subTest(caminho=nome):
+                self.assertEqual(len(leia), 1)
+                self.assertIn(f'\n### {nome}\n', (REFERENCIAS / leia[0]).read_text(encoding='utf-8'))
+        self.assertEqual(resumidos, 14)
+
+    def test_skill_cita_todo_arquivo_do_detalhe(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        onde = skill.split('## Onde está o resto', 1)[1]
+        for arquivo in DETALHE_DA_SKILL:
+            with self.subTest(arquivo=arquivo.name):
+                self.assertIn(arquivo.name, onde)
+
 
 @unittest.skipIf(yaml is None, 'PyYAML não instalado')
 class EquipeTest(unittest.TestCase):
@@ -181,7 +232,7 @@ class FerramentasTest(unittest.TestCase):
 
     def test_agentes_comandos_e_skill_so_citam_ferramentas_do_conector(self):
         arquivos = [*(ROOT / 'agents').glob('*.md'), *(ROOT / 'commands').glob('*.md'), SKILL / 'SKILL.md',
-                    REFERENCIAS / 'passadas.md', REFERENCIAS / 'conector.md']
+                    REFERENCIAS / 'passadas.md', REFERENCIAS / 'conector.md', *DETALHE_DA_SKILL]
         for arquivo in arquivos:
             with self.subTest(arquivo=arquivo.relative_to(ROOT).as_posix()):
                 self.assertEqual(self.citadas(arquivo) - FERRAMENTAS_DO_CONECTOR, set())
@@ -293,7 +344,7 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
         SKILL / 'SKILL.md', REFERENCIAS / 'conector.md', REFERENCIAS / 'sem-conector.md',
         REFERENCIAS / 'passadas.md', REFERENCIAS / 'instrucoes/roteiro.md', REFERENCIAS / 'fatos-e-fontes.md',
         ROOT / 'agents/pesquisador.md', ROOT / 'agents/estrategista-de-ideias.md', ROOT / 'commands/ideias.md',
-        ROOT / 'commands/pesquisa.md', ROOT / 'README.md',
+        ROOT / 'commands/pesquisa.md', ROOT / 'README.md', *DETALHE_DA_SKILL,
     )
 
     def test_nenhum_texto_da_pesquisa_diz_que_ela_roda_sem_pedido(self):
@@ -348,8 +399,13 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
         self.assertIn('Se a pessoa disser que não quer, ela para.', secao)
 
     def test_cada_secao_da_pesquisa_tem_o_seu_tipo(self):
+        # A tabela saiu do SKILL.md para o passo a passo da pesquisa; o SKILL.md manda ler esse arquivo.
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        tabela = skill.split('| # | Seção |', 1)[1].split('\n\n', 1)[0]
+        pesquisa = skill.split('### Pesquisa\n', 1)[1].split('\n### ', 1)[0]
+        self.assertIn('leia [caminho-ideias](references/caminho-ideias.md) inteiro', pesquisa)
+        caminho = (REFERENCIAS / 'caminho-ideias.md').read_text(encoding='utf-8')
+        self.assertIn('### Pesquisa\n', caminho)
+        tabela = caminho.split('### Pesquisa\n', 1)[1].split('| # | Seção |', 1)[1].split('\n\n', 1)[0]
         tipos = re.findall(r'^\| \d \| [^|]+ \| [^|]+ \| `([a-z-]+)`', tabela, re.MULTILINE)
         self.assertEqual(tipos, ['resumo', 'contexto', 'como-funciona', 'conceito', 'crenca-errada', 'caso-real',
                                  'ponto-chave', 'fato', 'descoberta'])

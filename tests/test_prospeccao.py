@@ -124,8 +124,12 @@ class ProspeccaoNaSkillTest(unittest.TestCase):
         self.assertIn('Só o nome é obrigatório', secao)
 
     def test_guia_de_cena_no_gravar(self):
-        texto = ler(SKILL / 'SKILL.md')
-        gravar = texto.split('### Gravar', 1)[1].split('\n### ', 1)[0]
+        # O passo a passo do Gravar saiu do SKILL.md para references/caminho-gravar.md. O resumo no SKILL.md cita a
+        # ferramenta e manda ler o arquivo; o detalhe do guia de cena é conferido no arquivo.
+        resumo = ler(SKILL / 'SKILL.md').split('### Gravar\n', 1)[1].split('\n### ', 1)[0]
+        self.assertIn('`planejamento_salvar_guia_de_cena`', resumo)
+        self.assertIn('leia [caminho-gravar](references/caminho-gravar.md) inteiro', resumo)
+        gravar = ler(REFERENCIAS / 'caminho-gravar.md').split('### Gravar\n', 1)[1].split('\n### ', 1)[0]
         self.assertIn('`planejamento_salvar_guia_de_cena`', gravar)
         # É uma oferta de entrega extra, não um pedido de licença: só depois que a pessoa aceita é que ela grava.
         self.assertIn('Ofereça o guia de cena', gravar)
