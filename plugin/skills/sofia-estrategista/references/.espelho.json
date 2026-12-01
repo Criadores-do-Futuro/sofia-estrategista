@@ -2,6 +2,8 @@
   "metodo": "0217bdb29e86",
   "cartas": "ddd85de15550",
   "ferramentasQueGravam": [
+    "agenda_criar_evento",
+    "agenda_editar_evento",
     "cerebro_bolha",
     "cerebro_desfazer",
     "cerebro_esquecer",

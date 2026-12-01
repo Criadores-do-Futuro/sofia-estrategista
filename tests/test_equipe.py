@@ -28,8 +28,9 @@ except ImportError:  # pragma: no cover - sem o PyYAML (pip install pyyaml), os 
     yaml = None
 
 # As ferramentas do conector na branch da equipe (registerTool em src/). Ao mudar o conector, atualize a lista
-# e rode scripts/conferir-ferramentas.mjs.
+# e rode scripts/conferir-ferramentas.mjs. As três agenda_ só aparecem para os administradores do site.
 FERRAMENTAS_DO_CONECTOR = set('''
+agenda_criar_evento agenda_editar_evento agenda_listar_eventos
 buscar_no_curso cerebro_bolha cerebro_buscar cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_indice
 cerebro_ler cerebro_preferencia destravar escrever_abordagem glossario kit marcar_etapa onde_estou
 perfil_definir_alvo perfil_desfazer_alvo perfil_evolucao perfil_ler_da_rede perfil_listar perfil_salvar_avaliacao
@@ -290,7 +291,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.4.2')
+        self.assertEqual(versao, '2.4.3')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):
