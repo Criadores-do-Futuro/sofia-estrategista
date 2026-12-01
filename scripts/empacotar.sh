@@ -81,10 +81,10 @@ cat > "$MONTAGEM/$PASTA/.agents/plugins/marketplace.json" <<'JSON'
 JSON
 
 # 2. Confere a pasta exatamente como ela vai dentro do .zip.
-# Desde a 2.2.0 o pacote não leva mod nem hook: o Cowork recusa o plugin inteiro quando há mod, e o painel
+# Desde a 2.2.0 o pacote não leva mod nem hook: o Cowork recusa o plugin inteiro quando há mod, e o interruptor
 # do Claude Code é o plugin sofia-painel (painel-plugin/), que não entra neste pacote.
 if [ -e "$MONTAGEM/$PASTA/hooks" ] || [ -e "$MONTAGEM/$PASTA/types" ]; then
-  echo "O pacote não pode levar hooks/ nem types/: o painel é o plugin sofia-painel." >&2
+  echo "O pacote não pode levar hooks/ nem types/: o interruptor é o plugin sofia-painel." >&2
   exit 1
 fi
 # O envio de plugin do Claude recusa o .zip inteiro quando um caminho tem caractere fora de

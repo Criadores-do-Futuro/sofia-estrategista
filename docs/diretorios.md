@@ -1,6 +1,6 @@
 # Enviar aos diretórios da Anthropic e da OpenAI
 
-O que o repositório já cumpre e o que só o dono da conta pode fazer. Conferido em 16/11/2026 contra a documentação oficial (links no fim) e atualizado para a Sofia 2.2.0 em 26/11/2026: o mod do painel saiu do plugin e virou o plugin `sofia-painel` (`painel-plugin/`), que não vai a diretório nenhum. A 2.1.1 fez a descrição caber nos 500 caracteres do envio pelo app; a 2.1.0 trouxe o interruptor. O plugin é a pasta `plugin/`; os caminhos abaixo são relativos a ela, menos os de `tests/` e `scripts/`, que ficam na raiz do repositório.
+O que o repositório já cumpre e o que só o dono da conta pode fazer. Conferido em 16/11/2026 contra a documentação oficial (links no fim) e atualizado para a Sofia 2.2.0 em 26/11/2026: o mod do interruptor saiu do plugin e virou o plugin `sofia-painel` (`painel-plugin/`), que não vai a diretório nenhum. A 2.1.1 fez a descrição caber nos 500 caracteres do envio pelo app; a 2.1.0 trouxe o interruptor. O plugin é a pasta `plugin/`; os caminhos abaixo são relativos a ela, menos os de `tests/` e `scripts/`, que ficam na raiz do repositório.
 
 ## Diretório de plugins da Anthropic
 
@@ -10,7 +10,7 @@ O que o repositório já cumpre e o que só o dono da conta pode fazer. Conferid
 |---|---|
 | `plugin.json` válido, nome em minúsculas com hífen | `sofia-estrategista`, versão `2.4.1`; `claude plugin validate --strict --profile directory` passa na pasta do `.zip` |
 | Cabeçalhos de skills, comandos e agentes | YAML válido; skills e comandos só com os campos aceitos no envio, e agentes só com os campos que o Claude Code lê (`tests/test_pacote.py`) |
-| Agentes da equipe da Sofia | sem `tools`, com `disallowedTools` (as ferramentas que gravam ficam fora), para alcançar o conector com qualquer prefixo de nome. Nenhum relato de regra "Verified only" sobre esses campos até 23/11 (issue 7024); o plugin já não é elegível ao Verified pelos scripts. Desde a 2.2.0 o mod do painel mora no `sofia-painel`, que não vai a diretório |
+| Agentes da equipe da Sofia | sem `tools`, com `disallowedTools` (as ferramentas que gravam ficam fora), para alcançar o conector com qualquer prefixo de nome. Nenhum relato de regra "Verified only" sobre esses campos até 23/11 (issue 7024); o plugin já não é elegível ao Verified pelos scripts. Desde a 2.2.0 o mod do interruptor mora no `sofia-painel`, que não vai a diretório |
 | Espelho do método | as peças marcadas como "Cópia da peça" e o `cartas.md` são gerados do conector; `tests/test_equipe.py` confere o sha256 de cada um |
 | Ícone | `assets/icon.png` e `.claude-plugin/icon.png`, 512 × 512, em `icon` (Claude) e em `composerIcon` e `logo` (Codex) |
 | README com 40 palavras ou mais, fora de bloco de código | `plugin/README.md` |

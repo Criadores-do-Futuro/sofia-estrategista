@@ -90,10 +90,21 @@ class SemModNoPluginPrincipalTest(unittest.TestCase):
 
     def test_o_mod_nao_liga_nem_chama_o_conector(self):
         # A referência dos mods: `$.mcp.connect` liga só um servidor do manifesto do próprio plugin, e o
-        # sofia-painel não declara conector. O painel aprende o quadro pelo hook tool.call.
+        # sofia-painel não declara conector.
         fonte = (PAINEL / 'hooks' / 'register.tsx').read_text(encoding='utf-8')
         self.assertNotIn('$.mcp.', fonte)
-        self.assertIn("on('tool.call', { tool: FERRAMENTAS_DO_PLANEJAMENTO }", fonte)
+
+    def test_o_mod_nao_tem_painel_visual(self):
+        # Desde a 2.4.4 o sofia-painel é só o interruptor: sem tela, sem barra de status, sem leitura do
+        # quadro e sem o uso das janelas.
+        fonte = (PAINEL / 'hooks' / 'register.tsx').read_text(encoding='utf-8')
+        for trecho in ('$.ui.', "on('ui.", 'planejamento_quadro', 'FERRAMENTAS_DO_PLANEJAMENTO',
+                       'session.usage', 'session.measure', 'rateLimits', 'atom('):
+            self.assertNotIn(trecho, fonte, trecho)
+        self.assertNotIn("name: 'sofia-painel'", fonte)
+        tipos = (PAINEL / 'types' / 'index.d.ts').read_text(encoding='utf-8')
+        for trecho in ('Quadro', 'Janela', 'Etapa', 'quadro:', 'janelas:'):
+            self.assertNotIn(trecho, tipos, trecho)
         self.assertFalse((PAINEL / '.mcp.json').exists())
 
     def test_o_estado_do_mod_e_do_proprio_sofia_painel(self):
