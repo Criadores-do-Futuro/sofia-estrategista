@@ -25,6 +25,12 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Painel e interruptor técnico (só no Claude Code) | Desde a 2.2.0 ficam num plugin à parte, o `sofia-painel`, do mesmo marketplace: um painel ao lado da conversa com os cards de cada etapa e o uso das janelas de 5 horas e de 7 dias do Claude, e o interruptor que guarda o modo da Sofia neste computador. Veja "Versão 2.2.0" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.4.3: a equipe não mexe na agenda
+
+- **O que mudou.** O conector ganhou, só para os administradores, as ferramentas `agenda_listar_eventos`, `agenda_criar_evento` e `agenda_editar_evento`. Criar e editar entraram no `disallowedTools` dos 11 agentes da equipe, com os dois prefixos do conector.
+- **Por quê.** Só a conversa principal grava. Um agente da equipe, mesmo numa conversa de admin, não cria nem muda evento da agenda.
+- **Nada mais mudou.** O espelho do método em `references/` é o mesmo da 2.4.2; só a lista das ferramentas que gravam, em `.espelho.json`, ganhou as duas da agenda.
+
 ## Versão 2.4.2: a skill mais leve
 
 - **O que mudou.** O SKILL.md da `sofia-estrategista` caiu de 68 KB para 32 KB. O detalhe de cada caminho foi para arquivos em `references/` (`caminho-ideias`, `caminho-roteiro`, `caminho-gravar`, `caminho-perfil-e-clientes`, `aprender-com-a-pessoa`, `comentarios-de-video` e `indice`), que a Sofia lê antes de começar o caminho.
