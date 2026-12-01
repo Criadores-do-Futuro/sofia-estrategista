@@ -1,7 +1,5 @@
-import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register, ToolCallResult } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 
-import type { Etapa, Janela, ModoDoInterruptor, Quadro } from '../types'
 import {
   AVISO_DESLIGADA,
   AVISO_SO_QUANDO_CHAMADA,
@@ -16,24 +14,12 @@ import {
 } from './interruptor'
 import type { Estado, Modo } from './interruptor'
 
-// Plugin sofia-painel: o painel da Sofia Estrategista no Claude Code. Mostra quantos cards há em cada etapa
-// do planejamento, pela última leitura que a Sofia fez com planejamento_quadro, e quanto já foi usado das
-// janelas de 5 horas e de 7 dias do Claude, com quanto falta para cada uma zerar.
-// Também é o interruptor da Sofia neste computador: lê e grava estado.json na pasta de dados deste plugin,
-// nega as ferramentas da Sofia quando o modo manda (a regra está em interruptor.ts) e avisa o modelo do modo.
+// Plugin sofia-painel: o interruptor da Sofia Estrategista no Claude Code. Lê e grava estado.json na pasta
+// de dados deste plugin, nega as ferramentas da Sofia quando o modo manda (a regra está em interruptor.ts) e
+// avisa o modelo do modo. Não desenha nada na tela: o modo se vê com /sofia-modo.
 // As skills, os comandos e o conector são do plugin sofia-estrategista (dependência deste): por isso os
-// nomes conferidos aqui levam o prefixo `sofia-estrategista:`. Este mod não liga o conector nem o chama:
-// ele só observa o resultado das chamadas que a Sofia já faz (hook tool.call) e devolve o resultado igual.
+// nomes conferidos aqui levam o prefixo `sofia-estrategista:`. Este mod não liga o conector nem o chama.
 // Mods só rodam no Claude Code (terminal, aba Code do app, extensões de IDE).
-
-const PAINEL = 'sofia-painel'
-const TITULO = 'Sofia Estrategista'
-// Troque a marca quando o formato guardado mudar: um reload mantém o que a versão anterior guardou.
-const quadro = atom({ plugin: 'sofia-painel', key: 'quadro' } as const, null, { shape: 'quadro-2' })
-const janelas = atom({ plugin: 'sofia-painel', key: 'janelas' } as const, [], { shape: 'janelas-1' })
-const modoNoPainel = atom({ plugin: 'sofia-painel', key: 'modo' } as const, 'ligada' as ModoDoInterruptor, {
-  shape: 'modo-1',
-})
 
 // ---------- interruptor ----------
 
@@ -96,18 +82,6 @@ async function pastaDeDados($: EngineInterface): Promise<string | null> {
   }
 }
 
-/** Põe o modo no painel quando ele mudou. Falhar aqui não muda nada do interruptor. */
-async function mostrarModo($: EngineInterface, modo: Modo) {
-  try {
-    if ((await read($, modoNoPainel)) !== modo) {
-      await update($, modoNoPainel, () => modo)
-      await atualizarStatus($)
-    }
-  } catch {
-    // o painel fica com o modo antigo até a próxima leitura
-  }
-}
-
 /** O estado de estado.json. Sem pasta, sem arquivo ou com o arquivo torto: ligada. Nunca lança. */
 async function lerInterruptor($: EngineInterface): Promise<Estado> {
   const pasta = await pastaDeDados($)
@@ -119,9 +93,7 @@ async function lerInterruptor($: EngineInterface): Promise<Estado> {
       texto = null
     }
   }
-  const estado = lerEstado(texto)
-  await mostrarModo($, estado.modo)
-  return estado
+  return lerEstado(texto)
 }
 
 /** Grava o modo e devolve o estado que vale agora: o antigo quando não deu para gravar. */
@@ -132,7 +104,6 @@ async function gravarModo($: EngineInterface, modo: Modo): Promise<Estado> {
   try {
     const depois: Estado = { modo, apresentada: antes.apresentada, mudouEm: new Date(await $.clock.now()).toISOString() }
     await $.fs.write(`${pasta}/${ESTADO}`, JSON.stringify(depois, null, 2) + '\n')
-    await mostrarModo($, modo)
     return depois
   } catch {
     return antes
@@ -332,167 +303,8 @@ async function rodarComandoDeModo($: EngineInterface, modo: Modo): Promise<{ tex
   return { text: textos[modo], context: [linhaDoModo(modo)] }
 }
 
-// As ferramentas do planejamento no conector Sofia Estrategista, pelos dois nomes com que chegam: o do
-// conector do plugin sofia-estrategista (.mcp.json dele) e o do conector ligado pelo site do Claude.
-// planejamento_quadro traz o quadro inteiro; as outras podem mudá-lo (referencia_salvar também mexe no card).
-const FERRAMENTAS_DO_PLANEJAMENTO =
-  /^mcp__(?:plugin_sofia-estrategista_sofia-estrategista|claude_ai_Sofia_Estrategista)__(?:planejamento_[a-z_]+|referencia_salvar)$/
-const LEITURA_DO_QUADRO = /__planejamento_quadro$/
-const SEM_LEITURA = 'Os cards aparecem aqui quando a Sofia ler o seu planejamento.'
-const ETAPAS = ['Brainstorming', 'Estruturar', 'Revisar', 'Lapidar', 'Gravar']
-const CORES_DAS_ETAPAS = ['magenta', 'blue', 'cyan', 'yellow', 'green']
-const NOME_DA_JANELA: Record<string, string> = { five_hour: 'Sessão de 5 horas', seven_day: 'Semana (7 dias)' }
-
-// ---------- leitura ----------
-
-/** As etapas a partir da resposta de planejamento_quadro: os dados estruturados, ou o texto "### Etapa (n)". */
-export function etapasDaResposta(estruturado: unknown, texto: string): { perfil?: string; etapas: Etapa[] } {
-  const dados = estruturado as
-    | {
-        perfilId?: string
-        colunas?: { rotulo?: string; cards?: unknown[] }[]
-        perfis?: { id?: string; arroba?: string; rede?: string }[]
-      }
-    | undefined
-  if (dados && Array.isArray(dados.colunas)) {
-    const p = Array.isArray(dados.perfis) ? dados.perfis.find((x) => x.id === dados.perfilId) : undefined
-    return {
-      perfil: p?.arroba ? comArroba(p.arroba, p.rede) : dados.perfilId,
-      etapas: dados.colunas.map((c) => ({ rotulo: c.rotulo ?? '?', total: Array.isArray(c.cards) ? c.cards.length : 0 })),
-    }
-  }
-  const etapas: Etapa[] = []
-  for (const linha of texto.split('\n')) {
-    const m = /^###\s+(.+?)\s+\((\d+)\)\s*$/.exec(linha.trim())
-    const rotulo = m?.[1]
-    if (rotulo && ETAPAS.includes(rotulo)) etapas.push({ rotulo, total: Number(m?.[2] ?? 0) })
-  }
-  const id = /^##\s+Quadro do perfil\s+(.+)$/m.exec(texto)?.[1]?.trim()
-  // Na lista do fim do texto: "- `id`: nome (@arroba, rede)".
-  const linha = id ? new RegExp('^- `' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '`: .*\\(([^,()]+), ([^()]+)\\)\\s*$', 'm').exec(texto) : null
-  const perfil = linha?.[1] ? comArroba(linha[1], linha[2]) : id
-  return { perfil, etapas }
-}
-
-/** "@mechamedebento · Instagram", com o @ na frente mesmo que o site tenha guardado sem. */
-export function comArroba(arroba: string, rede?: string): string {
-  const a = arroba.trim()
-  const comAt = a.startsWith('@') ? a : `@${a}`
-  return rede?.trim() ? `${comAt} · ${rede.trim()}` : comAt
-}
-
-/** As janelas do Claude que o painel mostra, na ordem 5 horas e 7 dias. */
-export function janelasDoUso(limites: readonly { kind: string; percentUsed: number; resetsAt?: string }[]): Janela[] {
-  return limites
-    .filter((l) => l.kind in NOME_DA_JANELA)
-    .sort((a, b) => (a.kind === 'five_hour' ? -1 : b.kind === 'five_hour' ? 1 : 0))
-    .map((l) => {
-      const zera = l.resetsAt ? Date.parse(l.resetsAt) : NaN
-      return { tipo: l.kind, usado: l.percentUsed, ...(Number.isFinite(zera) ? { zeraEm: zera } : {}) }
-    })
-}
-
-// ---------- desenho ----------
-
-/** Uma barra de `largura` blocos com `fracao` (0 a 1) preenchida. */
-export function barra(fracao: number, largura: number): [string, string] {
-  const cheios = Math.max(0, Math.min(largura, Math.round(fracao * largura)))
-  return ['█'.repeat(cheios), '░'.repeat(largura - cheios)]
-}
-
-/** Quanto falta para a janela zerar: "1h 48min", "3d 4h", "12min". */
-export function quantoFalta(ms: number): string {
-  if (ms <= 0) return 'agora'
-  const min = Math.ceil(ms / 60000)
-  const dias = Math.floor(min / 1440)
-  const horas = Math.floor((min % 1440) / 60)
-  const minutos = min % 60
-  if (dias > 0) return `${dias}d ${horas}h`
-  if (horas > 0) return `${horas}h ${String(minutos).padStart(2, '0')}min`
-  return `${minutos}min`
-}
-
-const corDoUso = (p: number) => (p >= 85 ? 'red' : p >= 60 ? 'yellow' : 'green')
-const hora = (ms: number) => {
-  const d = new Date(ms)
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-}
-
-/**
- * O texto do resultado como o modelo leu: `text`, que o Claude Code põe em todo resultado. Se faltar, os
- * blocos de texto do resultado do MCP (`content`).
- */
-export function textoDoResultado(r: { text?: string; result?: unknown }): string {
-  if (typeof r.text === 'string') return r.text
-  const bruto = r.result as { content?: unknown } | unknown[] | string | undefined
-  if (typeof bruto === 'string') return bruto
-  const blocos = Array.isArray(bruto) ? bruto : Array.isArray((bruto as { content?: unknown })?.content) ? ((bruto as { content: unknown[] }).content) : []
-  return blocos
-    .map((b) => {
-      const bloco = b as { type?: unknown; text?: unknown }
-      return bloco?.type === 'text' && typeof bloco.text === 'string' ? bloco.text : ''
-    })
-    .join('\n')
-}
-
-/** Os dados estruturados do resultado do MCP (`structuredContent`), quando vierem no registro da ferramenta. */
-export function estruturadoDoResultado(resultado: unknown): unknown {
-  if (typeof resultado !== 'object' || resultado === null) return undefined
-  const r = resultado as { structuredContent?: unknown; colunas?: unknown }
-  if (r.structuredContent !== undefined) return r.structuredContent
-  return Array.isArray(r.colunas) ? r : undefined
-}
-
-/**
- * Guarda o que a chamada da Sofia ao conector diz do quadro. Só lê o resultado: nunca muda o que o modelo
- * recebe. Negada (a Sofia desligada), nada muda.
- * - planejamento_quadro com sucesso: as contagens por etapa;
- * - planejamento_quadro com erro: o motivo, se ainda não há quadro lido (um quadro lido antes fica);
- * - outra ferramenta do planejamento que grava (não somente leitura) e deu certo: o quadro lido pode ter
- *   mudado, e o painel avisa até a próxima leitura.
- */
-async function guardarDoResultado($: EngineInterface, ferramenta: string, r: ToolCallResult) {
-  if (r.deny !== undefined) return
-  if (LEITURA_DO_QUADRO.test(ferramenta)) {
-    const agora = await $.clock.now()
-    const texto = textoDoResultado(r)
-    if (r.isError) {
-      const atual = await read($, quadro)
-      if (atual?.situacao === 'ok') return
-      const motivo = texto.trim().slice(0, 160) || 'O conector não devolveu o quadro.'
-      const semLeitura: Quadro = { situacao: 'sem-leitura', motivo, lidoEm: agora }
-      await update($, quadro, () => semLeitura)
-      return
-    }
-    const { perfil, etapas } = etapasDaResposta(estruturadoDoResultado(r.result), texto)
-    // Sem etapas e sem perfil, a resposta não deu para ler: o painel fica como estava. Com o perfil, o quadro
-    // está vazio de verdade e o painel mostra 0 cards.
-    if (etapas.length === 0 && !perfil) return
-    const lido: Quadro = { situacao: 'ok', perfil: perfil ?? 'sem perfil', etapas, lidoEm: agora, mudouDepois: false }
-    await update($, quadro, () => lido)
-    // A barra de status é enfeite: uma falha nela (inclusive com a sessão já fechada) não vira erro solto.
-    atualizarStatus($).catch(() => undefined)
-    return
-  }
-  if (r.isError || r.isReadOnly) return
-  await update($, quadro, (q) => (q?.situacao === 'ok' && !q.mudouDepois ? { ...q, mudouDepois: true } : q))
-}
-
-/** A linha curta da barra de status, para quando o painel não cabe na tela. */
-async function atualizarStatus($: EngineInterface) {
-    const q = await read($, quadro)
-    const js = await read($, janelas)
-    const modo = await read($, modoNoPainel)
-    const partes: string[] = []
-    if (modo === 'desligada') partes.push('desligada')
-    else if (q?.situacao === 'ok') partes.push(`${q.etapas.reduce((s, e) => s + e.total, 0)} cards`)
-    for (const j of js) partes.push(`${j.tipo === 'five_hour' ? '5h' : '7d'} ${Math.round(j.usado)}%`)
-    $.ui.status(partes.length ? `Sofia · ${partes.join(' · ')}` : undefined)
-}
-
 export const register: Register = (on) => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'sofia-painel', description: 'Abre o painel da Sofia: cards por etapa e uso do Claude' })
     await $.command.register({ name: 'sofia-ligar', description: 'Liga a Sofia neste computador' })
     await $.command.register({ name: 'sofia-desligar', description: 'Desliga a Sofia neste computador' })
     await $.command.register({
@@ -501,24 +313,6 @@ export const register: Register = (on) => {
       argumentHint: '[ligada|so-quando-chamada|desligada]',
     })
     await $.command.register({ name: 'sofia-ensinar', description: 'A Sofia mostra como funciona' })
-    await lerInterruptor($)
-    const uso = await $.session.usage()
-    await update($, janelas, () => janelasDoUso(uso.rateLimits))
-    $.ui.open({ id: PAINEL, title: TITULO }).catch(() => undefined)
-    return next(e)
-  })
-
-  on('command.run', { command: 'sofia-painel' }, async ($) => {
-    await $.ui.open({ id: PAINEL, title: TITULO })
-    return { text: 'Painel da Sofia aberto.' }
-  })
-
-  // O uso muda a cada resposta: o engine avisa quando uma janela anda um ponto inteiro.
-  on('session.measure', async ($, e, next) => {
-    if (e.changed.includes('rateLimits')) {
-      await update($, janelas, () => janelasDoUso(e.rateLimits))
-      await atualizarStatus($)
-    }
     return next(e)
   })
 
@@ -541,18 +335,6 @@ export const register: Register = (on) => {
       // sem a marca, a linha do primeiro uso volta no próximo prompt
     }
     return next(e)
-  }).catch(($, e, next) => next(e))
-
-  // O painel aprende o quadro com as chamadas que a Sofia já faz ao conector: espera a ferramenta rodar, lê o
-  // resultado e o devolve sem mudar nada. Uma falha ao guardar nunca chega ao modelo.
-  on('tool.call', { tool: FERRAMENTAS_DO_PLANEJAMENTO }, async ($, e, next) => {
-    const r = await next(e)
-    try {
-      await guardarDoResultado($, e.tool, r)
-    } catch {
-      // o painel fica com a leitura anterior
-    }
-    return r
   }).catch(($, e, next) => next(e))
 
   // O que a pessoa digitou: muda o modo quando a frase ou o comando pede, marca o chamado da sessão e põe
@@ -592,78 +374,5 @@ export const register: Register = (on) => {
     }
     // O comando só põe a linha no contexto: o tutorial vem na próxima resposta, não agora.
     return { text: 'Diga qualquer coisa e a Sofia mostra como funciona.', context: [LINHA_ENSINAR] }
-  })
-
-  on('ui.render', { component: 'Pane', requestId: PAINEL }, async ($, e) => {
-    const { Box, Text } = $.ui.resolve(e)
-    const desligada = (await read($, modoNoPainel)) === 'desligada'
-    // Desligada, o quadro não aparece (nem o lido antes): o painel mostra o aviso e o uso do Claude.
-    const q = desligada ? undefined : await read($, quadro)
-    const js = await read($, janelas)
-    const agora = await $.clock.now()
-    const colunas = e.viewport?.columns ?? 60
-    const larguraDaBarra = Math.max(8, Math.min(30, colunas - 30))
-
-    const maior = q?.situacao === 'ok' ? Math.max(1, ...q.etapas.map((x) => x.total)) : 1
-    const total = q?.situacao === 'ok' ? q.etapas.reduce((s, x) => s + x.total, 0) : 0
-
-    return (
-      <Box flexDirection="column" paddingX={1}>
-        <Box justifyContent="space-between">
-          <Text bold color="magenta">✦ Sofia Estrategista</Text>
-          {q && <Text dimColor>lido às {hora(q.lidoEm)}</Text>}
-        </Box>
-
-        <Box marginTop={1} flexDirection="column">
-          <Box>
-            <Text bold>Planejamento</Text>
-            {q?.situacao === 'ok' && <Text color="magenta">{`  ${q.perfil}`}</Text>}
-          </Box>
-          {desligada && <Text color="yellow">Sofia desligada</Text>}
-          {desligada && <Text dimColor>Para ligar: /sofia-ligar, ou diga "liga a Sofia".</Text>}
-          {!desligada && (q === null || q === undefined) && <Text dimColor>{SEM_LEITURA}</Text>}
-          {q?.situacao === 'sem-leitura' && <Text color="yellow">{q.motivo}</Text>}
-          {q?.situacao === 'ok' &&
-            q.etapas.map((etapa, i) => {
-              const [cheio, vazio] = barra(etapa.total / maior, larguraDaBarra)
-              return (
-                <Box key={etapa.rotulo}>
-                  <Text>{etapa.rotulo.padEnd(14)}</Text>
-                  <Text color={CORES_DAS_ETAPAS[i % CORES_DAS_ETAPAS.length]}>{cheio}</Text>
-                  <Text dimColor>{vazio}</Text>
-                  <Text bold> {String(etapa.total).padStart(3)}</Text>
-                </Box>
-              )
-            })}
-          {q?.situacao === 'ok' && <Text dimColor>{total === 1 ? '1 card no quadro' : `${total} cards no quadro`}</Text>}
-          {q?.situacao === 'ok' && q.mudouDepois && (
-            <Text dimColor>O quadro mudou depois desta leitura. Atualiza quando a Sofia ler o planejamento de novo.</Text>
-          )}
-        </Box>
-
-        <Box marginTop={1} flexDirection="column">
-          <Text bold>Uso do Claude</Text>
-          {js.length === 0 && <Text dimColor>Aparece depois da primeira resposta, em planos com limite de uso.</Text>}
-          {js.map((j) => {
-            const [cheio, vazio] = barra(j.usado / 100, larguraDaBarra)
-            return (
-              <Box key={j.tipo} flexDirection="column">
-                <Box>
-                  <Text>{(NOME_DA_JANELA[j.tipo] ?? j.tipo).padEnd(18)}</Text>
-                  <Text color={corDoUso(j.usado)}>{cheio}</Text>
-                  <Text dimColor>{vazio}</Text>
-                  <Text bold color={corDoUso(j.usado)}> {String(Math.round(j.usado)).padStart(3)}%</Text>
-                </Box>
-                <Text dimColor>
-                  {'  '}
-                  {j.zeraEm ? `zera em ${quantoFalta(j.zeraEm - agora)} (às ${hora(j.zeraEm)})` : 'sem horário de reinício'}
-                  {` · faltam ${Math.max(0, 100 - Math.round(j.usado))}%`}
-                </Text>
-              </Box>
-            )
-          })}
-        </Box>
-      </Box>
-    )
   })
 }

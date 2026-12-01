@@ -15,7 +15,7 @@ class MarketplaceTest(unittest.TestCase):
         manifests = [json.loads((ROOT / '.claude-plugin/plugin.json').read_text()),
                      json.loads((ROOT / '.codex-plugin/plugin.json').read_text())]
         self.assertEqual(manifests[0]['name'], 'sofia-estrategista')
-        self.assertEqual(manifests[0]['version'], '2.4.3')
+        self.assertEqual(manifests[0]['version'], '2.4.4')
         for campo in ('name', 'version', 'description', 'author'):
             self.assertEqual(manifests[0][campo], manifests[1][campo], campo)
         # O upload de plugin no app (Customize › Plugins › Upload) recusa descrição com mais de 500
@@ -46,7 +46,7 @@ class MarketplaceTest(unittest.TestCase):
         self.assertEqual(entrada['source'], './painel-plugin')
         self.assertEqual((REPO / entrada['source']).resolve(), PAINEL)
         self.assertEqual(manifesto['name'], 'sofia-painel')
-        self.assertEqual(manifesto['version'], '1.0.0')
+        self.assertEqual(manifesto['version'], '1.1.0')
         self.assertEqual(entrada['version'], manifesto['version'])
         # Sem faixa de versão: faixa exige tags git do plugin de que ele depende.
         self.assertEqual(manifesto['dependencies'], ['sofia-estrategista'])

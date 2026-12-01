@@ -1,8 +1,8 @@
 {
   "name": "sofia-painel",
   "displayName": "Sofia Painel",
-  "version": "1.0.0",
-  "description": "O painel e o interruptor da Sofia Estrategista no Claude Code: os cards por etapa do planejamento, o uso das janelas de 5 horas e de 7 dias, e os comandos para ligar, desligar ou deixar a Sofia só quando chamada neste computador. Só roda no Claude Code (terminal, aba Code do app e extensões de IDE).",
+  "version": "1.1.0",
+  "description": "O interruptor da Sofia Estrategista no Claude Code: ligar, desligar e o modo neste computador. Precisa da sofia-estrategista. Só roda no Claude Code (terminal, aba Code do app e extensões de IDE).",
   "author": {
     "name": "Criadores do Futuro",
     "email": "co.criadoresdofuturo@gmail.com",
@@ -14,5 +14,5 @@
   "license": "LicenseRef-Proprietary",
   "types": "./types/index.d.ts",
   "dependencies": ["sofia-estrategista"],
-  "keywords": ["sofia estrategista", "painel", "planejamento", "criador estrategista"]
+  "keywords": ["sofia estrategista", "interruptor", "criador estrategista"]
 }

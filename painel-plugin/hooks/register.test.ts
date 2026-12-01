@@ -3,7 +3,7 @@ import type { CommandRunInput, On, PromptOrigin, PromptSubmitInput } from 'claud
 
 import { AVISO_DESLIGADA, AVISO_SO_QUANDO_CHAMADA } from './interruptor'
 
-// O mod do painel com o interruptor. Cada hook do teste faz o papel do engine: a pasta de dados, o id da
+// O mod do interruptor. Cada hook do teste faz o papel do engine: a pasta de dados, o id da
 // sessão, os arquivos (em memória) e a ferramenta que roda de fato (inclusive as do conector).
 
 const PASTA = '/dados/sofia-painel'
@@ -64,9 +64,6 @@ function mundo(on: On, estado?: string): Mundo {
     return { value: { command: e.name } } as never
   })
   on('prompt.submit', (_, e) => ({ text: e.text, context: e.context }) as never)
-  on('ui.open', () => ({ value: { isPlaced: true } }) as never)
-  on('ui.status', () => ({ value: undefined }) as never)
-  on('session.usage', () => ({ value: { startedAt: 0, context: { tokens: 0, window: 1 }, rateLimits: [] } }) as never)
   on('session.start', (_, e) => ({ cwd: e.cwd }) as never)
   const relogio = mock.clock(on, { now: Date.parse('2026-11-25T12:00:00Z') })
 
@@ -103,20 +100,6 @@ function comando(nome: string, args: string): CommandRunInput {
 
 const DESLIGADA = JSON.stringify({ modo: 'desligada', apresentada: true, mudouEm: '2026-11-20T10:00:00.000Z' })
 const SO_QUANDO = JSON.stringify({ modo: 'so-quando-chamada', apresentada: true, mudouEm: '2026-11-20T10:00:00.000Z' })
-
-const PAINEL = {
-  plugin: 'sofia-painel',
-  component: 'Pane',
-  requestId: 'sofia-painel',
-  props: {
-    title: 'Sofia Estrategista',
-    isFocused: false,
-    bodyColumns: 60,
-    placement: 'dock',
-    scroll: { offset: 0, bodyRows: 30 },
-    view: {},
-  },
-} as const
 
 describe('desligada: o que nega e o que passa', () => {
   test('a skill da Sofia é negada com a linha de desligada', async ($, on) => {
@@ -364,56 +347,18 @@ describe('comandos do mod', () => {
     expect(r.text).toBe('Diga qualquer coisa e a Sofia mostra como funciona.')
   })
 
-  test('session.start registra os quatro comandos', async ($, on) => {
+  test('session.start registra os quatro comandos do interruptor, e nenhum de painel', async ($, on) => {
     const { comandos: nomes } = mundo(on)
     await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true } as never)
-    for (const n of ['sofia-painel', 'sofia-ligar', 'sofia-desligar', 'sofia-modo', 'sofia-ensinar']) {
-      expect(nomes).toContain(n)
-    }
+    expect(nomes.sort()).toEqual(['sofia-desligar', 'sofia-ensinar', 'sofia-ligar', 'sofia-modo'])
   })
 })
 
-describe('painel', () => {
+describe('sem painel: o mod só decide o interruptor', () => {
   const QUADRO_NO_PLUGIN = 'mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_quadro'
-  const QUADRO_NO_SITE = 'mcp__claude_ai_Sofia_Estrategista__planejamento_quadro'
-  const CRIAR_CARD = 'mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_criar_card'
-  const TEXTO_DO_QUADRO = [
-    '## Quadro do perfil p1',
-    '### Brainstorming (2)',
-    '### Estruturar (0)',
-    '### Gravar (1)',
-    '- `p1`: Bento (@mechamedebento, Instagram)',
-  ].join('\n')
+  const TEXTO_DO_QUADRO = ['## Quadro do perfil p1', '### Brainstorming (2)', '### Gravar (1)'].join('\n')
 
-  test('desligada: mostra Sofia desligada, com o uso do Claude, e nunca chama o MCP', async ($, on) => {
-    const m = mundo(on, DESLIGADA)
-    await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true } as never)
-    await $.command.run(comando('sofia-painel', ''))
-    await m.relogio.settle()
-    expect(m.chamadasAoMcp()).toBe(0)
-    for (const surface of ['terminal', 'desktop'] as const) {
-      const ui = await $.ui.mount({ ...PAINEL, surface })
-      expect((await ui.find({ type: 'Text', text: /Sofia desligada/ }))?.text).toContain('Sofia desligada')
-      expect(await ui.find({ type: 'Text', text: /Uso do Claude/ })).toBeTruthy()
-      expect(await ui.find({ type: 'Text', text: /quando a Sofia ler/ })).toBeFalsy()
-      await ui.unmount()
-    }
-  })
-
-  test('ligada, sem leitura ainda: a linha curta, e o mod não liga nem chama o conector', async ($, on) => {
-    const m = mundo(on)
-    await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true } as never)
-    await $.command.run(comando('sofia-painel', ''))
-    await m.relogio.settle()
-    expect(m.chamadasAoMcp()).toBe(0)
-    const ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect((await ui.find({ type: 'Text', text: /quando a Sofia ler/ }))?.text).toBe(
-      'Os cards aparecem aqui quando a Sofia ler o seu planejamento.',
-    )
-    await ui.unmount()
-  })
-
-  test('a chamada da Sofia a planejamento_quadro enche o painel, e o resultado volta igual', async ($, on) => {
+  test('ligada: a chamada ao conector passa, o resultado volta igual e o mod não chama o conector', async ($, on) => {
     const m = mundo(on)
     const resposta = { result: { content: [{ type: 'text', text: TEXTO_DO_QUADRO }] }, text: TEXTO_DO_QUADRO }
     m.respostas.set(QUADRO_NO_PLUGIN, resposta)
@@ -423,109 +368,21 @@ describe('painel', () => {
     expect(r.result).toEqual(resposta.result)
     expect(m.execucoes()).toBe(1)
     expect(m.chamadasAoMcp()).toBe(0)
-    const ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /@mechamedebento · Instagram/ })).toBeTruthy()
-    expect(await ui.find({ type: 'Text', text: /3 cards no quadro/ })).toBeTruthy()
-    expect(await ui.find({ type: 'Text', text: /quando a Sofia ler/ })).toBeFalsy()
-    await ui.unmount()
   })
 
-  test('o conector ligado pelo site também conta, e os dados estruturados valem mais que o texto', async ($, on) => {
-    const m = mundo(on)
-    const estruturado = {
-      perfilId: 'p1',
-      perfis: [{ id: 'p1', arroba: 'outro', rede: 'TikTok' }],
-      colunas: [
-        { rotulo: 'Brainstorming', cards: [{}, {}, {}, {}] },
-        { rotulo: 'Gravar', cards: [] },
-      ],
-    }
-    m.respostas.set(QUADRO_NO_SITE, { result: { content: [], structuredContent: estruturado }, text: TEXTO_DO_QUADRO })
-    await $.tool.call({ tool: QUADRO_NO_SITE } as never)
-    const ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /@outro · TikTok/ })).toBeTruthy()
-    expect(await ui.find({ type: 'Text', text: /4 cards no quadro/ })).toBeTruthy()
-    await ui.unmount()
-  })
-
-  test('erro do conector sem leitura antes: o motivo aparece; com leitura antes, o quadro fica', async ($, on) => {
-    const m = mundo(on)
-    m.respostas.set(QUADRO_NO_PLUGIN, { result: { content: [] }, text: 'Faça login no conector.', isError: true })
-    const r = await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    expect(r.isError).toBe(true)
-    let ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /Faça login no conector/ })).toBeTruthy()
-    await ui.unmount()
-
-    m.respostas.set(QUADRO_NO_PLUGIN, { result: {}, text: TEXTO_DO_QUADRO })
-    await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    m.respostas.set(QUADRO_NO_PLUGIN, { result: {}, text: 'O site não respondeu.', isError: true })
-    await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /3 cards no quadro/ })).toBeTruthy()
-    expect(await ui.find({ type: 'Text', text: /O site não respondeu/ })).toBeFalsy()
-    await ui.unmount()
-  })
-
-  test('quadro vazio de verdade mostra 0 cards; resposta que não dá para ler deixa o painel como estava', async ($, on) => {
-    const m = mundo(on)
-    m.respostas.set(QUADRO_NO_PLUGIN, { result: {}, text: 'Resposta sem quadro.' })
-    await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    let ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /quando a Sofia ler/ })).toBeTruthy()
-    await ui.unmount()
-
-    m.respostas.set(QUADRO_NO_PLUGIN, {
-      result: { structuredContent: { perfilId: 'p1', perfis: [{ id: 'p1', arroba: 'vazio' }], colunas: [] } },
-      text: '',
-    })
-    await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /0 cards no quadro/ })).toBeTruthy()
-    expect(await ui.find({ type: 'Text', text: /quando a Sofia ler/ })).toBeFalsy()
-    await ui.unmount()
-  })
-
-  test('uma ferramenta que grava no planejamento marca o quadro como mudado; uma de leitura não', async ($, on) => {
-    const m = mundo(on)
-    m.respostas.set(QUADRO_NO_PLUGIN, { result: {}, text: TEXTO_DO_QUADRO })
-    await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    m.respostas.set('mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_gravar', {
-      result: {},
-      text: 'roteiro',
-      isReadOnly: true,
-    })
-    await $.tool.call({ tool: 'mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_gravar' } as never)
-    let ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /mudou depois desta leitura/ })).toBeFalsy()
-    await ui.unmount()
-
-    m.respostas.set(CRIAR_CARD, { result: {}, text: 'Card criado.' })
-    const r = await $.tool.call({ tool: CRIAR_CARD } as never)
-    expect(r.text).toBe('Card criado.')
-    ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /mudou depois desta leitura/ })).toBeTruthy()
-    await ui.unmount()
-
-    // A leitura seguinte tira o aviso.
-    await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
-    ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /mudou depois desta leitura/ })).toBeFalsy()
-    await ui.unmount()
-  })
-
-  test('desligada, a chamada ao conector é negada e o painel não aprende nada com ela', async ($, on) => {
+  test('desligada: a chamada ao conector é negada e não roda', async ($, on) => {
     const m = mundo(on, DESLIGADA)
     m.respostas.set(QUADRO_NO_PLUGIN, { result: {}, text: TEXTO_DO_QUADRO })
     const r = await $.tool.call({ tool: QUADRO_NO_PLUGIN } as never)
     expect(r.deny).toBe(AVISO_DESLIGADA)
     expect(m.execucoes()).toBe(0)
-    await $.tool.call({ tool: 'Skill', skill: 'sofia-estrategista:ligar' } as never)
-    await $.prompt.submit(digitado('liga a Sofia'))
-    const ui = await $.ui.mount({ ...PAINEL, surface: 'terminal' })
-    expect(await ui.find({ type: 'Text', text: /cards no quadro/ })).toBeFalsy()
-    expect(await ui.find({ type: 'Text', text: /quando a Sofia ler/ })).toBeTruthy()
-    await ui.unmount()
+    expect(m.chamadasAoMcp()).toBe(0)
+  })
+
+  test('o comando /sofia-painel não existe mais', async ($, on) => {
+    const { comandos: nomes } = mundo(on)
+    await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true } as never)
+    expect(nomes).not.toContain('sofia-painel')
   })
 })
 

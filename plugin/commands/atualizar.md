@@ -10,7 +10,7 @@ Descubra em que app a pessoa está. Se não der para saber, pergunte em uma fras
   1. `claude plugin marketplace update criadores-do-futuro`
   2. `claude plugin update sofia-estrategista@criadores-do-futuro`
 
-  Desde a 2.2.0, o painel ao lado da conversa e o interruptor técnico do Claude Code são outro plugin, o `sofia-painel`. Se a pessoa usava o painel, ou quer guardar o modo da Sofia neste computador, diga isso em uma frase e, com o OK, rode também `claude plugin install sofia-painel@criadores-do-futuro` (se ele já estiver instalado, `claude plugin update sofia-painel@criadores-do-futuro`).
+  Desde a 2.2.0, o interruptor técnico do Claude Code é outro plugin, o `sofia-painel` (desde a 2.4.4 ele não tem mais o painel visual, só o interruptor). Se a pessoa já usava o `sofia-painel`, ou quer guardar o modo da Sofia neste computador, diga isso em uma frase e, com o OK, rode também `claude plugin install sofia-painel@criadores-do-futuro` (se ele já estiver instalado, `claude plugin update sofia-painel@criadores-do-futuro`).
 
   Depois peça para a pessoa digitar `/reload-plugins`, ou abrir uma sessão nova, para a versão nova valer. Quem usa a edição de vídeo pode atualizar tudo de uma vez, com o context-mode junto: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/setup.py --atualizar` mostra os comandos, e com `--sim` roda, também só depois do OK. Para as próximas versões chegarem sozinhas, a pessoa pode ligar a atualização automática do marketplace `criadores-do-futuro` em `/plugin`, na aba dos marketplaces.
 
