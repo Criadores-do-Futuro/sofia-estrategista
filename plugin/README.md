@@ -25,6 +25,13 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.4.5: a Sofia sabe onde a pessoa usa ela
+
+- **O que mudou.** O conector ganhou a ferramenta `definir_onde_usa`, e o `onde_estou` passou a dizer onde a pessoa usa a Sofia (Claude Code, Codex, Claude no app ou no navegador, ChatGPT, ou Claude Code no terminal). No Passo 2 da skill entrou um item: se o `onde_estou` não disser, a Sofia pergunta uma vez por conversa, recomenda o Claude Code ou o Codex, aceita qualquer outro lugar e grava a resposta. Se a pessoa disser que mudou, grava de novo.
+- **Por quê.** Os botões do site abrem a Sofia no lugar que a pessoa usa, e a escolha vale tanto no site quanto na conversa.
+- **A equipe não grava isso.** `definir_onde_usa` entrou no `disallowedTools` dos 11 agentes da equipe, com os dois prefixos do conector. Só a conversa principal grava. A lista das ferramentas que gravam, em `.espelho.json`, ganhou esse nome; o resto do espelho do método é o mesmo da 2.4.4.
+- **Nada mais mudou.** As skills, o interruptor e a edição de vídeo são os mesmos da 2.4.4.
+
 ## Versão 2.4.4: o `sofia-painel` vira só o interruptor
 
 - **O que mudou.** O plugin `sofia-painel` (1.1.0) perdeu o painel ao lado da conversa: os cards por etapa do planejamento, o uso das janelas de 5 horas e de 7 dias, a barra de status e o comando `/sofia-painel`. Ficou só o interruptor: ligar, desligar e o modo da Sofia neste computador (`/sofia-ligar`, `/sofia-desligar`, `/sofia-modo` e `/sofia-ensinar`).
@@ -59,7 +66,7 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
   | Grupo | Quantas | `destructiveHint` | Quais |
   |---|---|---|---|
   | Só leem | 29 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
-  | Só somam | 7 (1 idempotente) | `false` | `planejamento_criar_card`, `planejamento_dividir_card`, `planejamento_reusar_card`, `prospeccao_criar_alvo`, `prospeccao_completar_alvo`, `sofia_preparar_escrita`, `marcar_etapa` |
+  | Só somam | 8 (2 idempotentes) | `false` | `planejamento_criar_card`, `planejamento_dividir_card`, `planejamento_reusar_card`, `prospeccao_criar_alvo`, `prospeccao_completar_alvo`, `sofia_preparar_escrita`, `marcar_etapa`, `definir_onde_usa` |
   | Podem mudar o que já existe | 30 (11 idempotentes; 2 abrem para fora do site) | `true` | todas as outras que gravam. Seis perguntam antes de agir: `sofia_apagar`, `referencia_apagar`, `cerebro_esquecer`, `cerebro_desfazer`, `perfil_desfazer_alvo` e `planejamento_juntar_duplicado`. As outras 24 gravam o que faz parte do pedido |
 - **Entra depois do site.** O site anuncia a `2.4.1` como a versão mais nova e aceita os quatro tipos novos em `planejamento_salvar_pesquisa`; o servidor antigo só conhece os tipos de antes e recusaria o `resumo` que esta versão salva. Por isso o pull request do site entra primeiro, e este plugin só depois (a ordem é site, depois plugin).
 

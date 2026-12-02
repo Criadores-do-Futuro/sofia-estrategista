@@ -187,7 +187,7 @@ class TextoDoPacoteTest(unittest.TestCase):
         # src/lib/mcp/anotacoes.ts (PEDEM_CONFIRMACAO) e de tests/anotacoes-das-ferramentas.test.mts (SO_SOMA e MUDA).
         servidor = anotacoes_do_servidor()
         self.assertEqual(len(servidor['pedem_confirmacao']), 6)
-        self.assertEqual((len(servidor['so_soma']), len(servidor['muda'])), (7, 30))
+        self.assertEqual((len(servidor['so_soma']), len(servidor['muda'])), (8, 30))
         self.assertTrue(set(servidor['pedem_confirmacao']) <= set(servidor['muda']))
         self.assertFalse(set(servidor['so_soma']) & set(servidor['muda']))
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')

@@ -217,7 +217,7 @@ A lista de alvos (os negócios que a pessoa quer presentear e atender) e os pres
 
 ## 7. Curso
 
-`onde_estou`, `ver_etapa`, `marcar_etapa`, `ver_situacao`, `buscar_no_curso`, `glossario`, `kit`, `escrever_abordagem`, `preparar_reuniao`, `preco_e_contrato`, `destravar`. Use quando a pergunta for sobre o curso (etapas, aulas, vendas, abordagem de clientes), sem um vídeo no meio.
+`onde_estou`, `definir_onde_usa` (grava onde a pessoa usa a Sofia), `ver_etapa`, `marcar_etapa`, `ver_situacao`, `buscar_no_curso`, `glossario`, `kit`, `escrever_abordagem`, `preparar_reuniao`, `preco_e_contrato`, `destravar`. Use quando a pergunta for sobre o curso (etapas, aulas, vendas, abordagem de clientes), sem um vídeo no meio.
 
 ## 8. O que pode mudar
 

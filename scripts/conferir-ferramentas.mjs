@@ -46,6 +46,7 @@ const familia = /^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agend
 // que um nome avulso citado no plugin e sumido do servidor acuse em vez de passar despercebido.
 const avulsas = new Set([
   "buscar_no_curso",
+  "definir_onde_usa",
   "destravar",
   "escrever_abordagem",
   "glossario",
