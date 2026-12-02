@@ -9,6 +9,7 @@
     "cerebro_esquecer",
     "cerebro_guardar",
     "cerebro_preferencia",
+    "definir_onde_usa",
     "marcar_etapa",
     "perfil_definir_alvo",
     "perfil_desfazer_alvo",
