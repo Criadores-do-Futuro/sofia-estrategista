@@ -16,6 +16,7 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Skill `sofia-editora` | Edição na timeline, aprendizado de estilo, biblioteca de estilos e motion |
 | Skill `beditor` | Decupagem, guia de edição, montagem, motion graphics em Remotion, finalização, QA e publicação (o bEditor original) |
 | Skill `motion-vox` | Motion graphics no estilo editorial de papel e legenda queimada sobre um clipe vertical já cortado |
+| Skill `sofia-animacao` | Desenho animado do zero a partir de uma premissa: personagens e cenário desenhados quadro a quadro com motor próprio (pincelada, sombra em cel, céu pintado, câmera e planos), som sintetizado e MP4 final |
 | Atalhos da Sofia | `roteiro`, `ideias`, `pesquisa`, `analisar`, `critica`, `conectar`, `atualizar`, `editar`, `aprender-edicao` e `estilos` |
 | Atalhos do interruptor | `ligar`, `desligar`, `modo` e `ensinar` (veja "Ligar, desligar e só quando chamada") |
 | Atalhos do bEditor | `setup`, `dirigir`, `cortar`, `motion-graficos`, `finalizar`, `publicar`, `montar`, `plano`, `motion`, `aprender-motion`, `editar-analise`, `qa`, `branding` e `painel` |
@@ -24,6 +25,13 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Conector | Sofia Estrategista, em `.mcp.json` |
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
+
+## Versão 2.5.0: a Sofia faz desenho animado
+
+- **O que mudou.** Entrou a skill `sofia-animacao`. Quando a pessoa pede uma história animada, um desenho animado ou um curta com personagens, a Sofia fecha a premissa (quem, onde, o que acontece, duração e formato), monta a folha do filme com os planos e os tempos-chave e desenha o filme quadro a quadro: traço de pincel com pressão, sombra e brilho em cel com uma luz só, céu e cenário pintados, papel, câmera viva, atuação em dois e cortes. O som (acordes, cordas, sinos, vento, gestos) é gerado por fórmula e casado com a imagem, normalizado em -14 LUFS.
+- **Motor próprio.** O motor de desenho (`motor/motor.js`) e o sintetizador (`som/sintetizador.py`, só numpy) foram escritos para a Sofia. A renderização usa o mesmo `motion/` da edição (aprovar antes de renderizar, sem relógio nem acaso no quadro).
+- **Um filme de exemplo.** `exemplo/ponte-ao-entardecer` é um curta de 8 s com um casal num conversível atravessando uma ponte ao entardecer, com três planos e trilha, para servir de molde.
+- **Nada mais mudou.** As outras skills, a equipe, o conector e o interruptor são os mesmos da 2.4.5.
 
 ## Versão 2.4.5: a Sofia sabe onde a pessoa usa ela
 
