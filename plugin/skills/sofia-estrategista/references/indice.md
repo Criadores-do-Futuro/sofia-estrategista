@@ -7,7 +7,7 @@
 | Ideias de vídeo e pesquisa (o brainstorm), passo a passo | [references/caminho-ideias.md](caminho-ideias.md) |
 | O pacote e o selo, estrutura, hook e estilo, roteiro, ajuste e lapidar, passo a passo | [references/caminho-roteiro.md](caminho-roteiro.md) |
 | Gravar, guia de cena, depois de postar, consolidar no cérebro e reaproveitar, passo a passo | [references/caminho-gravar.md](caminho-gravar.md) |
-| Analisar vídeo ou perfil, evolução do perfil e prospecção, passo a passo | [references/caminho-perfil-e-clientes.md](caminho-perfil-e-clientes.md) |
+| Analisar vídeo ou perfil e evolução do perfil, passo a passo | [references/caminho-perfil-e-clientes.md](caminho-perfil-e-clientes.md) |
 | Guardar no cérebro, e o que muda de perfil para perfil | [references/aprender-com-a-pessoa.md](aprender-com-a-pessoa.md) |
 | Guardar e usar comentários de vídeo | [references/comentarios-de-video.md](comentarios-de-video.md) |
 | Mapa completo das ferramentas do conector | [references/conector.md](conector.md) |
@@ -30,8 +30,8 @@
 | Exemplos de roteiro anotados, por formato | `references/exemplos-analisados/` |
 | Princípios do método | [references/principios.md](principios.md), [references/knowledge/principios-exemplos.md](knowledge/principios-exemplos.md), [references/regras-universais.md](regras-universais.md) |
 | Crítica, grifos e ajustes | [references/instrucoes/critica.md](instrucoes/critica.md), [references/diagnostico.md](diagnostico.md) |
-| Prospecção: alvos, presentes, mensagem, acompanhamento e a reunião | [references/prospeccao.md](prospeccao.md) |
 | Analisar vídeo ou perfil | [references/instrucoes/ler-videos.md](instrucoes/ler-videos.md) |
 | Aprender a voz da pessoa | [references/instrucoes/estilo.md](instrucoes/estilo.md) |
 | Sem o conector | [references/sem-conector.md](sem-conector.md) |
 | Editar o vídeo gravado ou aprender um estilo de edição | A skill `sofia-editora` |
+| Venda: prospecção, alvos, presentes, reunião, preço, objeção e contrato | A skill `sofia-vendas` |

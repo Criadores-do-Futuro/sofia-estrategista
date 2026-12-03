@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'plugin'
 SKILL = ROOT / 'skills/sofia-estrategista'
 REFERENCIAS = SKILL / 'references'
+VENDAS = ROOT / 'skills/sofia-vendas'
 
 try:
     import yaml
@@ -39,7 +40,7 @@ planejamento_editar_card planejamento_estruturar_card planejamento_gravar planej
 planejamento_juntar_duplicado planejamento_mover_card planejamento_postado planejamento_quadro
 planejamento_reusar_card planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa preco_e_contrato
 preparar_reuniao prospeccao_alvos prospeccao_atualizar_presente prospeccao_completar_alvo prospeccao_criar_alvo
-prospeccao_editar_alvo prospeccao_registrar_presente prospeccao_ver_alvo referencia_apagar
+prospeccao_editar_alvo prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_apagar
 referencia_buscar referencia_editar referencia_listar referencia_salvar referencia_usar referencia_ver sofia_apagar
 sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo sofia_meus_videos sofia_perfil
 sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
@@ -50,6 +51,9 @@ ESCRITORES = {'redator-de-hook', 'roteirista'}
 REVISORES = {'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura', 'revisor-de-fatos'}
 AGENTES_DA_SOFIA = ESCRITORES | REVISORES | {'estrategista-de-ideias', 'especialista-em-bolha', 'pesquisador', 'critico'}
 COMANDOS_DA_EQUIPE = {'ideias', 'pesquisa', 'roteiro', 'critica'}
+# A mentora de vendas (2.6.0): agentes que só leem, com a mesma trava da equipe. O exportar-referencias.mts do webapp
+# só reescreve a trava dos papéis da equipe; a destes é conferida aqui contra a mesma lista.
+AGENTES_DE_VENDAS = {'cacador-de-fruta-baixa', 'preparador-de-reuniao', 'quebrador-de-objecoes'}
 
 # Arquivos escritos à mão nesta versão: valem as regras de texto do aluno e o teste da loja.
 TEXTOS_NOVOS = [
@@ -57,8 +61,12 @@ TEXTOS_NOVOS = [
     *(ROOT / 'commands' / f'{n}.md' for n in sorted(COMANDOS_DA_EQUIPE)),
     ROOT / 'commands' / 'atualizar.md',
     REFERENCIAS / 'passadas.md',
-    REFERENCIAS / 'prospeccao.md',
     SKILL / 'agents/openai.yaml',
+    *(ROOT / 'agents' / f'{n}.md' for n in sorted(AGENTES_DE_VENDAS)),
+    ROOT / 'commands' / 'vendas.md',
+    VENDAS / 'SKILL.md',
+    VENDAS / 'agents/openai.yaml',
+    *(VENDAS / 'references' / f'{n}.md' for n in ('prospeccao', 'caminho-da-venda', 'conduzir-a-conversa')),
 ]
 # O detalhe que saiu do SKILL.md para ele entrar leve no contexto: o texto de antes, movido sem reescrever, em
 # arquivos escritos à mão (fora do espelho). Os links destes arquivos são relativos à pasta references/.
@@ -169,7 +177,8 @@ class CaminhosTest(unittest.TestCase):
             with self.subTest(caminho=nome):
                 self.assertEqual(len(leia), 1)
                 self.assertIn(f'\n### {nome}\n', (REFERENCIAS / leia[0]).read_text(encoding='utf-8'))
-        self.assertEqual(resumidos, 14)
+        # A prospecção saiu para a skill sofia-vendas na 2.6.0: ficou só o encaminhamento, sem arquivo de caminho.
+        self.assertEqual(resumidos, 13)
 
     def test_skill_cita_todo_arquivo_do_detalhe(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
@@ -233,7 +242,8 @@ class FerramentasTest(unittest.TestCase):
 
     def test_agentes_comandos_e_skill_so_citam_ferramentas_do_conector(self):
         arquivos = [*(ROOT / 'agents').glob('*.md'), *(ROOT / 'commands').glob('*.md'), SKILL / 'SKILL.md',
-                    REFERENCIAS / 'passadas.md', REFERENCIAS / 'conector.md', *DETALHE_DA_SKILL]
+                    REFERENCIAS / 'passadas.md', REFERENCIAS / 'conector.md', *DETALHE_DA_SKILL,
+                    VENDAS / 'SKILL.md', *(VENDAS / 'references').glob('*.md')]
         for arquivo in arquivos:
             with self.subTest(arquivo=arquivo.relative_to(ROOT).as_posix()):
                 self.assertEqual(self.citadas(arquivo) - FERRAMENTAS_DO_CONECTOR, set())
@@ -265,7 +275,7 @@ class TravaTest(unittest.TestCase):
     @unittest.skipIf(yaml is None, 'PyYAML não instalado')
     def test_todo_agente_tem_a_trava_completa(self):
         _, esperada = trava_esperada()
-        for nome in sorted(AGENTES_DA_SOFIA):
+        for nome in sorted(AGENTES_DA_SOFIA | AGENTES_DE_VENDAS):
             with self.subTest(agente=nome):
                 dados, _ = corpo_e_cabecalho(ROOT / 'agents' / f'{nome}.md')
                 self.assertNotIn('tools', dados)
@@ -291,7 +301,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.5.0')
+        self.assertEqual(versao, '2.6.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):

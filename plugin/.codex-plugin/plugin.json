@@ -1,7 +1,7 @@
 {
   "name": "sofia-estrategista",
-  "version": "2.5.0",
-  "description": "Estrategista e editora de vídeo curto do curso Criador Estrategista, numa Sofia só: ideia, pesquisa com fonte, hook, roteiro, grifos, prospecção de clientes e análise de vídeo ou de perfil pelo método do curso, com revisores que conferem cada texto. Com o conector, lê e salva no planejamento do aluno no site. Edita o vídeo gravado no CapCut ou no DaVinci Resolve, aprende o estilo de um vídeo editado, faz motion graphics e desenho animado e prepara a publicação.",
+  "version": "2.6.0",
+  "description": "Estrategista e editora de vídeo curto do curso Criador Estrategista, numa Sofia só: ideia, pesquisa com fonte, hook, roteiro, grifos, mentoria de vendas para fechar clientes e análise de vídeo ou de perfil pelo método do curso, com revisores que conferem cada texto. Com o conector, lê e salva no planejamento do aluno no site. Edita o vídeo gravado no CapCut ou no DaVinci Resolve, aprende o estilo de um vídeo editado, faz motion graphics e desenho animado e prepara a publicação.",
   "author": {
     "name": "Criadores do Futuro",
     "email": "co.criadoresdofuturo@gmail.com",
@@ -17,10 +17,10 @@
   "interface": {
     "displayName": "Sofia Estrategista",
     "shortDescription": "Roteiro e edição de vídeos",
-    "longDescription": "A Sofia Estrategista do curso Criador Estrategista, agora numa Sofia só. Ela ajuda com ideia, pesquisa com fonte, formato, estrutura, hook, roteiro e grifos pelo método do curso, analisa vídeos e perfis e, com o conector, lê e salva no planejamento do aluno. Hook, roteiro e crítica passam por uma equipe de revisores com o método do curso antes de chegar à pessoa. Na edição, entende o bruto, monta um plano editorial, edita na timeline do CapCut ou do DaVinci Resolve, aprende um estilo a partir de um vídeo já editado e prepara motion e publicação. A edição e a leitura dos quadros de um vídeo rodam programas no computador da pessoa (FFmpeg, yt-dlp, Python e o editor de vídeo), sempre com o OK dela. Vídeos e projetos ficam no computador da pessoa, menos a mídia que ela escolhe subir ao CapCut quando edita pelo plugin do próprio CapCut; o que ela salva no planejamento faz parte do pedido da pessoa e aparece no site para ver, editar e apagar, o que ela guarda para as próximas conversas só entra quando a pessoa pede, e nada é apagado, exportado ou publicado sem confirmação.",
+    "longDescription": "A Sofia Estrategista do curso Criador Estrategista, agora numa Sofia só. Ela ajuda com ideia, pesquisa com fonte, formato, estrutura, hook, roteiro e grifos pelo método do curso, analisa vídeos e perfis e, com o conector, lê e salva no planejamento do aluno. Como mentora de vendas, separada da escrita do roteiro, guia o aluno da prospecção ao contrato: quem abordar primeiro, a reunião, as objeções e o preço, e salva as dicas no card de cada alvo. Hook, roteiro e crítica passam por uma equipe de revisores com o método do curso antes de chegar à pessoa. Na edição, entende o bruto, monta um plano editorial, edita na timeline do CapCut ou do DaVinci Resolve, aprende um estilo a partir de um vídeo já editado e prepara motion e publicação. A edição e a leitura dos quadros de um vídeo rodam programas no computador da pessoa (FFmpeg, yt-dlp, Python e o editor de vídeo), sempre com o OK dela. Vídeos e projetos ficam no computador da pessoa, menos a mídia que ela escolhe subir ao CapCut quando edita pelo plugin do próprio CapCut; o que ela salva no planejamento faz parte do pedido da pessoa e aparece no site para ver, editar e apagar, o que ela guarda para as próximas conversas só entra quando a pessoa pede, e nada é apagado, exportado ou publicado sem confirmação.",
     "developerName": "Criadores do Futuro",
     "category": "Productivity",
-    "capabilities": ["Ler e salvar o planejamento", "Escrever roteiro pelo método", "Conferir o texto com a equipe do método", "Analisar vídeo e perfil", "Editar no CapCut e no DaVinci Resolve", "Aprender um estilo de edição"],
+    "capabilities": ["Ler e salvar o planejamento", "Escrever roteiro pelo método", "Conferir o texto com a equipe do método", "Analisar vídeo e perfil", "Mentoria de vendas para fechar clientes", "Editar no CapCut e no DaVinci Resolve", "Aprender um estilo de edição"],
     "websiteURL": "https://plataforma.criadorestrategista.com.br/kit",
     "supportURL": "https://plataforma.academiacriadoresdofuturo.com.br/sofia-editora/support",
     "privacyPolicyURL": "https://plataforma.academiacriadoresdofuturo.com.br/sofia-editora/privacy",
