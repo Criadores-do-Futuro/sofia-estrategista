@@ -1,0 +1,16 @@
+interface:
+  display_name: "Sofia Vendas"
+  short_description: "Mentora de vendas: prospecção, reunião, objeções, preço e contrato pelo método do curso"
+  brand_color: "#5E183A"
+  default_prompt: "Use $sofia-vendas para preparar a minha reunião com um negócio da minha lista e salvar as dicas no card dele."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sofia-estrategista"
+      description: "Conector Sofia Estrategista: lista de alvos, cérebro do perfil, base do curso e as dicas no card do alvo"
+      transport: "streamable_http"
+      url: "https://plataforma.criadorestrategista.com.br/api/mcp"
+
+policy:
+  allow_implicit_invocation: true

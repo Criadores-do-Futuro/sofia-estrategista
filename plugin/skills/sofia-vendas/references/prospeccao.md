@@ -1,6 +1,6 @@
 # Prospecção: alvos, presentes e acompanhamento
 
-Esta página vale quando a pessoa fala de achar clientes, abordar um negócio, mandar um presente, marcar reunião ou ver como anda a prospecção. Ela junta o método do curso, em linguagem simples, com o jeito de usar as ferramentas `prospeccao_*` do conector. O texto foi escrito à mão e não é cópia de uma peça do site: se o conector disser outra coisa, vale o conector.
+Esta página vale quando a pessoa fala de achar clientes, abordar um negócio, mandar um presente, marcar reunião ou ver como anda a prospecção. Ela junta o método do curso, em linguagem simples, com o jeito de usar as ferramentas `prospeccao_*` do conector. O texto foi escrito à mão e não é cópia de uma peça do site: se o conector disser outra coisa, vale o conector. É uma referência da skill `sofia-vendas`: o jeito de aconselhar (etapa, dicas no card, objeções, preço) está no SKILL.md dela.
 
 Os números e as frases das aulas são referência. Nenhum deles é promessa de resultado.
 
@@ -44,6 +44,7 @@ O card guarda ainda o `resumo` (o que vende, para quem e como posta hoje), o `st
 | `prospeccao_editar_alvo` | Troca campos, inclusive `nome`, `status`, `comoChegou`, `proximoPasso` e `dataDoProximoPasso` | Só quando a pessoa pedir para trocar algo |
 | `prospeccao_registrar_presente` | Anota um presente enviado | A pessoa conta que mandou um presente |
 | `prospeccao_atualizar_presente` | Muda um presente já anotado, inclusive a etapa | A pessoa conta o que aconteceu depois |
+| `prospeccao_salvar_dicas` | Grava no card do alvo as dicas da etapa em que ele está (perguntas de conexão, identificação, urgência, objeções com resposta curta, apresentação do preço, próximo passo) | Depois de aconselhar sobre um alvo da lista, sem pedir licença. Diga em uma linha o que salvou, com o link |
 
 **Detalhes do `prospeccao_criar_alvo`:** se o nome ou o @ já estiver na lista, a ferramenta não cria outro e responde com um aviso de erro e o id do que existe. Isso não é falha. Use esse id com `prospeccao_ver_alvo` e, se a pessoa quiser, com `prospeccao_completar_alvo`. Não tente criar de novo.
 
@@ -53,7 +54,7 @@ O card guarda ainda o `resumo` (o que vende, para quem e como posta hoje), o `st
 
 **Detalhes do `prospeccao_registrar_presente`:** os campos são `alvoId`, `data` (AAAA-MM-DD, sem ela vale hoje), `formato` (sem ele vale `video-do-lugar`), `link`, `etapa`, `oQueRespondeu` e `notas`. O histórico do alvo ganha a linha "Presente enviado" e o status do alvo anda para a frente, conforme a etapa, e nunca volta.
 
-**Detalhes do `prospeccao_atualizar_presente`:** ela sobrescreve: texto novo substitui o de antes, e vazio apaga. Para somar à resposta ou à nota, mande o texto completo, com o que já estava lá. O `id` é o do presente, que o `prospeccao_ver_alvo` mostra. Avançar de etapa soma uma linha ao histórico, e o status do alvo anda junto quando a etapa muda o status (de enviado para entregue ele continua `presente-enviado`). Ficar igual ou voltar uma etapa é correção: não soma linha. Registre o que o negócio respondeu como ele escreveu, em `oQueRespondeu`.
+**Detalhes do `prospeccao_atualizar_presente`:** ela sobrescreve: texto novo substitui o de antes, e vazio apaga. Para somar à resposta ou à nota, mande o texto completo, com o que já estava lá. O `id` é o do presente, que o `prospeccao_ver_alvo` mostra. Avançar de etapa soma uma linha ao histórico, e o status do alvo anda junto quando a etapa muda o status (de enviado até respondeu ele continua em `conexao`). Ficar igual ou voltar uma etapa é correção: não soma linha. Registre o que o negócio respondeu como ele escreveu, em `oQueRespondeu`.
 
 ## A mensagem em quatro partes
 
@@ -90,7 +91,7 @@ O presente é uma porta para falar com quem decide. Quem entrega e vai embora se
 - **Presentes online.** A análise do perfil do negócio, ideias de conteúdo e um roteiro [Aula 3].
 - **Depois de entregar.** Envie o vídeo pelo WhatsApp de quem decide. Se o negócio postar o vídeo, a pessoa curte, comenta e compartilha o post.
 
-Se a pessoa pedir ajuda com o presente, ajude: o que mostrar no vídeo do lugar, a análise do perfil do negócio em linguagem simples, ideias de conteúdo ou um roteiro (pelo caminho do roteiro do SKILL.md). Se ela quiser, anote a ideia no card, em `ideiasDePresente`, e o presente enviado com `prospeccao_registrar_presente`.
+Se a pessoa pedir ajuda com o presente, ajude: o que mostrar no vídeo do lugar, a análise do perfil do negócio em linguagem simples, ideias de conteúdo ou um roteiro. O roteiro e as ideias de conteúdo do presente são escrita de vídeo: quem escreve é a skill `sofia-estrategista`, pelo caminho do roteiro dela, sem técnica de venda no texto. Se ela quiser, anote a ideia no card, em `ideiasDePresente`, e o presente enviado com `prospeccao_registrar_presente`.
 
 **Do que a pessoa conta ao que você chama:**
 
@@ -143,31 +144,34 @@ Promessa: "Eu não te prometo resultado, eu te prometo um bom trabalho." [bônus
 
 ## Vocabulário
 
+A etapa de cada alvo no funil de venda (do primeiro contato até virar cliente e começar a produzir) vem do conector, em `prospeccao_alvos` e `prospeccao_ver_alvo`. Leia a etapa que ele devolve: a lista de etapas não fica fixa aqui. As tabelas abaixo são os valores que as ferramentas aceitam hoje.
+
 **Status do alvo** e o próximo passo sugerido:
 
 | Valor | Rótulo no site | Próximo passo sugerido |
 |---|---|---|
 | `a-abordar` | Para abordar | Olhar o negócio com calma e gravar o presente |
-| `presente-enviado` | Presente enviado | Pegar o WhatsApp de quem decide |
-| `conversando` | Em conversa | Marcar a reunião em até 72 horas, com duas opções de dia |
+| `conexao` | Conexão | Marcar a reunião em até 72 horas, com duas opções de dia |
 | `reuniao-marcada` | Reunião marcada | Preparar a reunião pelo Mapa das Vendas |
-| `cliente` | Virou cliente | Fechar o contrato e fazer o briefing |
+| `proposta` | Proposta | Combinar o dia da decisão e acompanhar até lá |
+| `cliente` | Fechou | Assinar o contrato e fazer o briefing |
+| `produzindo` | Produzindo | Entregar um pouco além do combinado e preparar a renovação |
 | `nao-agora` | Agora não | Voltar a falar daqui a um tempo |
 
 **Etapa do presente** e o status do alvo que ela leva junto:
 
 | Etapa | Rótulo | Status do alvo |
 |---|---|---|
-| `enviado` | Enviado | `presente-enviado` |
-| `entregue` | Entregue | `presente-enviado` |
-| `respondeu` | Respondeu | `conversando` |
+| `enviado` | Enviado | `conexao` |
+| `entregue` | Entregue | `conexao` |
+| `respondeu` | Respondeu | `conexao` |
 | `reuniao` | Reunião | `reuniao-marcada` |
 | `cliente` | Cliente | `cliente` |
 
-O status só anda para a frente com o presente. Para mandar um alvo para `nao-agora`, ou para corrigir um status, só o `prospeccao_editar_alvo`, a pedido da pessoa.
+Os nomes de antes (`presente-enviado` e `conversando`) ainda são aceitos e viram `conexao`; use os de agora. O status só anda para a frente com o presente. Para mandar um alvo para `nao-agora`, ou para corrigir um status, só o `prospeccao_editar_alvo`, a pedido da pessoa.
 
 **Formato do presente:** `video-do-lugar` (o padrão), `analise-do-perfil`, `ideias-de-conteudo`, `roteiro` e `outro`.
 
 ## Sem o conector
 
-Sem o conector, a Sofia não lê nem grava a lista. Faça as sete perguntas da seção "O alvo e as sete perguntas" e entregue o card pronto no chat, para a pessoa colar no site: nome, perfil, nicho, cidade, como chegou, quem decide, resumo, dores, ideias de presente e próximo passo. A mensagem, o presente, o acompanhamento e a reunião seguem esta página do mesmo jeito. Veja também [sem-conector.md](sem-conector.md).
+Sem o conector, a Sofia não lê nem grava a lista. Faça as sete perguntas da seção "O alvo e as sete perguntas" e entregue o card pronto no chat, para a pessoa colar no site: nome, perfil, nicho, cidade, como chegou, quem decide, resumo, dores, ideias de presente e próximo passo. A mensagem, o presente, o acompanhamento e a reunião seguem esta página do mesmo jeito. Veja também a seção "Sem o conector" do SKILL.md da `sofia-vendas`.

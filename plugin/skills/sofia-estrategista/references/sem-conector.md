@@ -55,20 +55,9 @@ Só escreva com material real. Se faltar um caso, peça: "Para essa parte ficar 
 
 **8. A crítica e o Lapidar, antes de gravar.** Sugira, em uma frase, que a versão escolhida passe por aqui antes de a pessoa gravar (é onde sai o que segura menos, e custa menos que regravar): "Antes de gravar, quer que eu avalie com honestidade se segura a pessoa até o fim?" A escolha é dela. Se ela aceitar, siga a seção "Criticar um roteiro solto" de [instrucoes/critica.md](instrucoes/critica.md): grife o texto e mostre o roteiro com cada grifo numerado, o comentário e a sugestão, para ela dizer quais aceitar (por exemplo, 1, 3 e 4). Sem o conector não há página do site para lapidar, nem a sugestão automática ao mover o card; o chat faz esse papel, e a sugestão é só a sua. Se ela preferir gravar direto, siga para a gravação, sem insistir.
 
-## Prospecção sem o conector
+## Prospecção e vendas sem o conector
 
-Sem o conector, a Sofia não lê nem grava a lista de alvos e de presentes. Ela ainda ajuda a pessoa a anotar um negócio, escrever a mensagem, pensar o presente e se preparar para a reunião, pelo método de [prospeccao.md](prospeccao.md).
-
-Para anotar um negócio, faça as sete perguntas guiadas, uma ou duas por mensagem. Só o nome é obrigatório, e a pessoa pode pular o resto:
-1. Qual é o nome do negócio? Pense primeiro em quem você já conhece e tem um negócio.
-2. Como você chegou nele? Lista de contatos, perto de você, Instagram, Google Maps ou indicação.
-3. Qual é o @ ou o link do perfil?
-4. O que ele vende ou faz?
-5. Em que cidade fica?
-6. Quem decide lá? Descubra antes de marcar a reunião.
-7. O que dá para melhorar nos vídeos dele? Cada ponto entra na lista de dores e vira a ideia do presente.
-
-No fim, entregue o card pronto no chat, para a pessoa colar na lista do site: nome, perfil, nicho, cidade, como chegou, quem decide, resumo, dores, ideias de presente e próximo passo. Não invente contato nem preencha o que ela não disse. Para acompanhar presentes, ela anota no site o que mandou e o que aconteceu depois, e você ajuda a decidir o próximo passo pela janela de 72 horas.
+As sete perguntas do alvo, a mensagem, o presente e a reunião, sem o conector, estão na seção "Sem o conector" da skill `sofia-vendas`.
 
 ## No fim
 

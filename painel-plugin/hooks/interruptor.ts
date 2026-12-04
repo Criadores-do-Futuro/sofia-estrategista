@@ -23,7 +23,7 @@ const PREFIXO_DO_CONECTOR_NO_SITE = 'mcp__claude_ai_Sofia_Estrategista__'
  * Os nomes (sem prefixo) das skills e dos comandos do plugin sofia-estrategista: as pastas de plugin/skills e
  * os arquivos de plugin/commands, neste repositório. Com o prefixo `sofia-estrategista:` qualquer um deles é
  * da Sofia. Sem o prefixo, só as
- * cinco skills de verdade (NOMES_SEM_PREFIXO): um comando solto como "plano" ou "painel" pode ser de outro
+ * seis skills de verdade (NOMES_SEM_PREFIXO): um comando solto como "plano" ou "painel" pode ser de outro
  * plugin. tests/test_interruptor.py confere a lista contra as pastas e roda no
  * `python3 -m unittest discover -s tests`.
  */
@@ -34,6 +34,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
   'sofia-animacao',
   'sofia-editora',
   'sofia-estrategista',
+  'sofia-vendas',
   // comandos
   'analisar',
   'aprender-edicao',
@@ -59,6 +60,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
   'qa',
   'roteiro',
   'setup',
+  'vendas',
   // comandos do interruptor
   'ligar',
   'desligar',
@@ -67,7 +69,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
 ]
 
 // As skills que valem como da Sofia mesmo chamadas sem o prefixo do plugin.
-const NOMES_SEM_PREFIXO: readonly string[] = ['sofia-estrategista', 'sofia-editora', 'beditor', 'motion-vox', 'sofia-animacao']
+const NOMES_SEM_PREFIXO: readonly string[] = ['sofia-estrategista', 'sofia-editora', 'beditor', 'motion-vox', 'sofia-animacao', 'sofia-vendas']
 
 // Os comandos que nunca se negam: o plugin (ligar, desligar, modo, ensinar) e os do mod (sofia-*).
 const LIVRES_NO_PLUGIN: readonly string[] = ['ligar', 'desligar', 'modo', 'ensinar']

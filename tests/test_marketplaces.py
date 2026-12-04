@@ -15,7 +15,7 @@ class MarketplaceTest(unittest.TestCase):
         manifests = [json.loads((ROOT / '.claude-plugin/plugin.json').read_text()),
                      json.loads((ROOT / '.codex-plugin/plugin.json').read_text())]
         self.assertEqual(manifests[0]['name'], 'sofia-estrategista')
-        self.assertEqual(manifests[0]['version'], '2.5.0')
+        self.assertEqual(manifests[0]['version'], '2.6.0')
         for campo in ('name', 'version', 'description', 'author'):
             self.assertEqual(manifests[0][campo], manifests[1][campo], campo)
         # O upload de plugin no app (Customize › Plugins › Upload) recusa descrição com mais de 500
@@ -46,7 +46,7 @@ class MarketplaceTest(unittest.TestCase):
         self.assertEqual(entrada['source'], './painel-plugin')
         self.assertEqual((REPO / entrada['source']).resolve(), PAINEL)
         self.assertEqual(manifesto['name'], 'sofia-painel')
-        self.assertEqual(manifesto['version'], '1.1.1')
+        self.assertEqual(manifesto['version'], '1.1.2')
         self.assertEqual(entrada['version'], manifesto['version'])
         # Sem faixa de versão: faixa exige tags git do plugin de que ele depende.
         self.assertEqual(manifesto['dependencies'], ['sofia-estrategista'])
@@ -67,8 +67,8 @@ class MarketplaceTest(unittest.TestCase):
                 self.assertNotIn('sofia-estrategista-editora', texto)
                 self.assertNotIn('sofia-editora', texto)
 
-    def test_as_duas_skills_e_o_conector_vem_no_plugin(self):
-        for skill in ('sofia-estrategista', 'sofia-editora'):
+    def test_as_skills_da_sofia_e_o_conector_vem_no_plugin(self):
+        for skill in ('sofia-estrategista', 'sofia-editora', 'sofia-vendas'):
             texto = (ROOT / 'skills' / skill / 'SKILL.md').read_text()
             self.assertIn(f'name: {skill}\n', texto)
         mcp = json.loads((ROOT / '.mcp.json').read_text())
@@ -83,7 +83,7 @@ class MarketplaceTest(unittest.TestCase):
         for arquivo in sorted((ROOT / 'commands').glob('*.md')) + sorted((ROOT / 'agents').glob('*.md')):
             texto = arquivo.read_text()
             self.assertTrue(texto.startswith('---\n'), arquivo.name)
-            citadas = {s for s in ('sofia-estrategista', 'sofia-editora') if f'`{s}`' in texto}
+            citadas = {s for s in ('sofia-estrategista', 'sofia-editora', 'sofia-vendas') if f'`{s}`' in texto}
             self.assertTrue(citadas <= skills, arquivo.name)
 
     def test_codex_pede_o_computador_porque_a_edicao_roda_programas_locais(self):

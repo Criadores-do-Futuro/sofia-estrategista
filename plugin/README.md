@@ -2,7 +2,7 @@
 
 A Sofia Estrategista do curso Criador Estrategista, dos Criadores do Futuro, numa Sofia só: o método, o conector e a edição de vídeo. Um plugin só, para o Claude e para o Codex, que junta:
 
-- **a Sofia Estrategista:** o método do curso inteiro (princípios da viralização, elementos viciantes, formatos, estruturas, hooks, pesquisa com fonte, roteiro, grifos, guia de cena, análise de vídeo e de perfil, prospecção de clientes), a equipe de revisores que confere cada texto e o conector que lê e salva no planejamento e na lista de prospecção da pessoa no site;
+- **a Sofia Estrategista:** o método do curso inteiro (princípios da viralização, elementos viciantes, formatos, estruturas, hooks, pesquisa com fonte, roteiro, grifos, guia de cena, análise de vídeo e de perfil), a mentora de vendas que guia o aluno da prospecção ao contrato, a equipe de revisores que confere cada texto e o conector que lê e salva no planejamento e na lista de prospecção da pessoa no site;
 - **o bEditor Estrategista:** edição na timeline do CapCut ou do DaVinci Resolve, aprendizado de estilo a partir de um vídeo já editado, biblioteca de estilos, plano editorial validado e motion;
 - **o bEditor original:** guia de edição do diretor, decupagem com revisão, corte de silêncio e de erro, motion graphics em Remotion e no estilo editorial `motion-vox`, cama musical, legenda, master, QA medido, branding do canal, painel de revisão e preparo da publicação.
 
@@ -12,19 +12,33 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 
 | Parte | O que é |
 |---|---|
-| Skill `sofia-estrategista` | Ideia, pesquisa, formato, estrutura, hook, roteiro, grifos, guia de cena, análise de vídeo e de perfil e prospecção (alvos, presentes e acompanhamento), com e sem o conector |
+| Skill `sofia-estrategista` | Ideia, pesquisa, formato, estrutura, hook, roteiro, grifos, guia de cena e análise de vídeo e de perfil, com e sem o conector |
+| Skill `sofia-vendas` | A mentora de vendas, separada da escrita do roteiro: prospecção (alvos, presentes e acompanhamento), fruta baixa, perguntas de conexão, urgência honesta, objeções, a reunião com dia e horário, o preço, o contrato e cobrar mais no próximo cliente. Busca o conhecimento do curso pelo conector e salva as dicas no card do alvo |
 | Skill `sofia-editora` | Edição na timeline, aprendizado de estilo, biblioteca de estilos e motion |
 | Skill `beditor` | Decupagem, guia de edição, montagem, motion graphics em Remotion, finalização, QA e publicação (o bEditor original) |
 | Skill `motion-vox` | Motion graphics no estilo editorial de papel e legenda queimada sobre um clipe vertical já cortado |
 | Skill `sofia-animacao` | Desenho animado do zero a partir de uma premissa: personagens e cenário desenhados quadro a quadro com motor próprio (pincelada, sombra em cel, céu pintado, câmera e planos), som sintetizado e MP4 final |
-| Atalhos da Sofia | `roteiro`, `ideias`, `pesquisa`, `analisar`, `critica`, `conectar`, `atualizar`, `editar`, `aprender-edicao` e `estilos` |
+| Atalhos da Sofia | `roteiro`, `ideias`, `pesquisa`, `analisar`, `critica`, `conectar`, `atualizar`, `editar`, `aprender-edicao`, `estilos` e `vendas` |
 | Atalhos do interruptor | `ligar`, `desligar`, `modo` e `ensinar` (veja "Ligar, desligar e só quando chamada") |
 | Atalhos do bEditor | `setup`, `dirigir`, `cortar`, `motion-graficos`, `finalizar`, `publicar`, `montar`, `plano`, `motion`, `aprender-motion`, `editar-analise`, `qa`, `branding` e `painel` |
 | Equipe da Sofia (agentes no Claude Code e no Cowork) | quem escreve: `estrategista-de-ideias`, `especialista-em-bolha`, `pesquisador`, `redator-de-hook` e `roteirista`; quem confere: `revisor-o-que-nao-fazer`, `revisor-de-hook`, `revisor-de-voz`, `revisor-de-estrutura`, `revisor-de-fatos`, `especialista-em-bolha` e `critico`. Cada um busca no conector o briefing do seu papel |
+| Mentoria de vendas (agentes no Claude Code e no Cowork) | `cacador-de-fruta-baixa` (escolhe quem abordar primeiro), `preparador-de-reuniao` (perguntas de conexão, objeções prováveis, preço e próximo passo) e `quebrador-de-objecoes` (a resposta do curso adaptada e a pergunta que revela a objeção real). Só leem e devolvem, com a mesma trava da equipe |
 | Ajudantes da edição (Claude Code e Cowork) | `analista-de-edicao` (lê as pranchas de quadros de uma referência), `diretor` (guia de edição de um take), `enriquecedor` (confere os fatos marcados no guia) e `analista-de-estilo` (lê as folhas de contato de um estilo de motion) |
 | Conector | Sofia Estrategista, em `.mcp.json` |
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
+
+## Versão 2.6.0: a mentora de vendas
+
+- **O que mudou.** Entrou a skill `sofia-vendas`. Quando a pessoa fala de vender, conseguir clientes, prospecção, reunião, preço, objeção ou contrato, a Sofia vira mentora: descobre em que etapa da venda está aquele alvo, lê o card dele e o cérebro do aluno (preço que cobra, nicho, clientes que já fechou), busca o que o curso ensina sobre a etapa e responde curto, com as perguntas prontas e o próximo passo com dia e horário. As regras: fruta baixa primeiro, valor antes do preço, urgência só honesta, nunca inventar contato, frases da equipe, preços e números só do que o conector devolve, e o resto marcado como sugestão. Contrato, imposto, MEI e nota fiscal: ela explica o que o curso ensina e orienta procurar um contador ou um advogado para o caso concreto.
+- **Separada do roteiro.** A `sofia-estrategista` encaminha todo pedido de venda para a `sofia-vendas` e não escreve roteiro com técnica de venda. A `sofia-vendas` encaminha para a `sofia-estrategista` todo pedido de vídeo, hook ou roteiro, inclusive o roteiro que vai de presente para um negócio e os vídeos do cliente depois do contrato. Ajuda de venda não vira roteiro de vídeo.
+- **As dicas vão para o card do alvo.** Com o conector, a ferramenta nova `prospeccao_salvar_dicas` grava no card do alvo as dicas da etapa (perguntas de conexão, identificação, urgência, objeções com resposta curta, apresentação do preço, próximo passo), sem pedir licença, como as outras da prospecção, e a Sofia diz em uma linha o que salvou, com o link. A etapa de cada alvo no funil de venda vem do conector: o plugin não fixa a lista. A área nova do conector se chama `vendas` (a peça `guias/vendas` do `sofia_metodo`, ou a skill `vendas` do conector, quando o app carrega skills).
+- **O conhecimento do curso vem do conector.** Este repositório é público, então a skill traz só o jeito da mentora conduzir, nas palavras dela. As aulas, as falas da equipe, o Mapa das Vendas, os valores e os modelos de contrato vêm do conector, com login (`buscar_no_curso`, `escrever_abordagem`, `preparar_reuniao`, `preco_e_contrato` e `destravar`), com a origem de cada trecho. Sem o conector, a mentora avisa isso e ajuda com o método geral, marcado como sugestão.
+- **Três agentes novos, que só leem.** `cacador-de-fruta-baixa`, `preparador-de-reuniao` e `quebrador-de-objecoes`, com a mesma trava da equipe (`disallowedTools`). O `prospeccao_salvar_dicas` entrou na lista das ferramentas que gravam (`.espelho.json`) e na trava dos 11 agentes da equipe e dos 3 novos. O `exportar-referencias.mts` do webapp só reescreve a trava dos 11 da equipe: a dos 3 novos é conferida pelo `tests/test_equipe.py`.
+- **A referência da prospecção mudou de casa.** `references/prospeccao.md` saiu da `sofia-estrategista` para a `sofia-vendas`, com o mesmo texto, mais a linha da ferramenta nova e o encaminhamento do presente em forma de roteiro. As sete perguntas do alvo sem o conector foram para o SKILL.md da `sofia-vendas`. O `conector.md` e o `caminho-perfil-e-clientes.md` da `sofia-estrategista` ficaram só com o mapa das ferramentas e o encaminhamento.
+- **Atalho novo.** `/sofia-estrategista:vendas`. O tutorial do primeiro uso passou a dizer que a Sofia também ajuda a fechar contrato com clientes.
+- **O `sofia-painel` 1.1.2** põe a `sofia-vendas` e o atalho `vendas` na lista do interruptor.
+- **Depende do site.** O site precisa da ferramenta `prospeccao_salvar_dicas`, da etapa do funil em `prospeccao_alvos` e `prospeccao_ver_alvo`, da peça `guias/vendas` e de anunciar a `2.6.0` como a versão mais nova. O pull request do site entra primeiro, e este plugin só depois.
 
 ## Versão 2.5.0: a Sofia faz desenho animado
 

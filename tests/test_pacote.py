@@ -35,6 +35,7 @@ CAMPOS_DE_AGENTE = {'name', 'description', 'model', 'effort', 'maxTurns', 'autoC
 AGENTES_DA_SOFIA = {'estrategista-de-ideias', 'especialista-em-bolha', 'pesquisador', 'redator-de-hook', 'roteirista',
                     'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura',
                     'revisor-de-fatos', 'critico'}
+AGENTES_DE_VENDAS = {'cacador-de-fruta-baixa', 'preparador-de-reuniao', 'quebrador-de-objecoes'}
 ESCRITORES = {'redator-de-hook', 'roteirista'}
 PROIBIDAS_AOS_AGENTES = {'Write', 'Edit', 'NotebookEdit', 'Bash', 'PowerShell', 'Agent'}
 # Teste da loja: expressões recusadas em descrição de plugin, skill, comando e agente.
@@ -105,7 +106,7 @@ class CabecalhosTest(unittest.TestCase):
                 self.assertLessEqual(set(dados), CAMPOS_DE_AGENTE)
 
     def test_agentes_da_sofia_herdam_o_conector_e_nao_gravam(self):
-        for nome in sorted(AGENTES_DA_SOFIA):
+        for nome in sorted(AGENTES_DA_SOFIA | AGENTES_DE_VENDAS):
             with self.subTest(agente=nome):
                 dados = cabecalho(ROOT / 'agents' / f'{nome}.md')
                 self.assertNotIn('tools', dados)

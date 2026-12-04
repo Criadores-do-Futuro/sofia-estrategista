@@ -172,6 +172,7 @@ describe('ehDaSofia', () => {
     expect(ehDaSofia('Skill', { skill: 'beditor' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'motion-vox' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'sofia-animacao' })).toBe(true)
+    expect(ehDaSofia('Skill', { skill: 'sofia-vendas' })).toBe(true)
   })
 
   test('comando sem prefixo não é da Sofia; com prefixo é', () => {
