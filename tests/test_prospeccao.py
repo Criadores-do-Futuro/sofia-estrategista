@@ -24,7 +24,7 @@ FERRAMENTAS_DE_PROSPECCAO = [
     'prospeccao_alvos', 'prospeccao_ver_alvo', 'prospeccao_criar_alvo', 'prospeccao_completar_alvo',
     'prospeccao_editar_alvo', 'prospeccao_registrar_presente', 'prospeccao_atualizar_presente', 'prospeccao_salvar_dicas',
 ]
-STATUS_DO_ALVO = ['a-abordar', 'presente-enviado', 'conversando', 'reuniao-marcada', 'cliente', 'nao-agora']
+STATUS_DO_ALVO = ['a-abordar', 'conexao', 'reuniao-marcada', 'proposta', 'cliente', 'produzindo', 'nao-agora']
 ETAPAS_DO_PRESENTE = ['enviado', 'entregue', 'respondeu', 'reuniao', 'cliente']
 FORMATOS_DO_PRESENTE = ['video-do-lugar', 'analise-do-perfil', 'ideias-de-conteudo', 'roteiro', 'outro']
 COMO_CHEGOU = ['conhecido', 'perto', 'instagram', 'google-maps', 'indicacao', 'outro']
@@ -80,7 +80,7 @@ class ProspeccaoNaSkillTest(unittest.TestCase):
         mapa = re.search(r'export const STATUS_PELA_ETAPA[^{]*\{([^}]*)\}', modelo)
         self.assertIsNotNone(mapa)
         self.assertEqual(dict(re.findall(r'(\w+): "([a-z-]+)"', mapa.group(1))),
-                         {'enviado': 'presente-enviado', 'entregue': 'presente-enviado', 'respondeu': 'conversando',
+                         {'enviado': 'conexao', 'entregue': 'conexao', 'respondeu': 'conexao',
                           'reuniao': 'reuniao-marcada', 'cliente': 'cliente'})
 
     def test_etapa_leva_o_status_certo(self):
@@ -89,8 +89,8 @@ class ProspeccaoNaSkillTest(unittest.TestCase):
         linhas = {}
         for etapa, status in re.findall(r'^\| `([a-z]+)` \| [^|]+ \| `([a-z-]+)` \|$', tabela, re.M):
             linhas[etapa] = status
-        self.assertEqual(linhas, {'enviado': 'presente-enviado', 'entregue': 'presente-enviado',
-                                  'respondeu': 'conversando', 'reuniao': 'reuniao-marcada', 'cliente': 'cliente'})
+        self.assertEqual(linhas, {'enviado': 'conexao', 'entregue': 'conexao',
+                                  'respondeu': 'conexao', 'reuniao': 'reuniao-marcada', 'cliente': 'cliente'})
 
     def test_regras_de_seguranca_estao_escritas(self):
         for arquivo in (VENDAS / 'SKILL.md', REF_VENDAS / 'prospeccao.md', REFERENCIAS / 'conector.md'):

@@ -54,7 +54,7 @@ O card guarda ainda o `resumo` (o que vende, para quem e como posta hoje), o `st
 
 **Detalhes do `prospeccao_registrar_presente`:** os campos são `alvoId`, `data` (AAAA-MM-DD, sem ela vale hoje), `formato` (sem ele vale `video-do-lugar`), `link`, `etapa`, `oQueRespondeu` e `notas`. O histórico do alvo ganha a linha "Presente enviado" e o status do alvo anda para a frente, conforme a etapa, e nunca volta.
 
-**Detalhes do `prospeccao_atualizar_presente`:** ela sobrescreve: texto novo substitui o de antes, e vazio apaga. Para somar à resposta ou à nota, mande o texto completo, com o que já estava lá. O `id` é o do presente, que o `prospeccao_ver_alvo` mostra. Avançar de etapa soma uma linha ao histórico, e o status do alvo anda junto quando a etapa muda o status (de enviado para entregue ele continua `presente-enviado`). Ficar igual ou voltar uma etapa é correção: não soma linha. Registre o que o negócio respondeu como ele escreveu, em `oQueRespondeu`.
+**Detalhes do `prospeccao_atualizar_presente`:** ela sobrescreve: texto novo substitui o de antes, e vazio apaga. Para somar à resposta ou à nota, mande o texto completo, com o que já estava lá. O `id` é o do presente, que o `prospeccao_ver_alvo` mostra. Avançar de etapa soma uma linha ao histórico, e o status do alvo anda junto quando a etapa muda o status (de enviado até respondeu ele continua em `conexao`). Ficar igual ou voltar uma etapa é correção: não soma linha. Registre o que o negócio respondeu como ele escreveu, em `oQueRespondeu`.
 
 ## A mensagem em quatro partes
 
@@ -151,23 +151,24 @@ A etapa de cada alvo no funil de venda (do primeiro contato até virar cliente e
 | Valor | Rótulo no site | Próximo passo sugerido |
 |---|---|---|
 | `a-abordar` | Para abordar | Olhar o negócio com calma e gravar o presente |
-| `presente-enviado` | Presente enviado | Pegar o WhatsApp de quem decide |
-| `conversando` | Em conversa | Marcar a reunião em até 72 horas, com duas opções de dia |
+| `conexao` | Conexão | Marcar a reunião em até 72 horas, com duas opções de dia |
 | `reuniao-marcada` | Reunião marcada | Preparar a reunião pelo Mapa das Vendas |
-| `cliente` | Virou cliente | Fechar o contrato e fazer o briefing |
+| `proposta` | Proposta | Combinar o dia da decisão e acompanhar até lá |
+| `cliente` | Fechou | Assinar o contrato e fazer o briefing |
+| `produzindo` | Produzindo | Entregar um pouco além do combinado e preparar a renovação |
 | `nao-agora` | Agora não | Voltar a falar daqui a um tempo |
 
 **Etapa do presente** e o status do alvo que ela leva junto:
 
 | Etapa | Rótulo | Status do alvo |
 |---|---|---|
-| `enviado` | Enviado | `presente-enviado` |
-| `entregue` | Entregue | `presente-enviado` |
-| `respondeu` | Respondeu | `conversando` |
+| `enviado` | Enviado | `conexao` |
+| `entregue` | Entregue | `conexao` |
+| `respondeu` | Respondeu | `conexao` |
 | `reuniao` | Reunião | `reuniao-marcada` |
 | `cliente` | Cliente | `cliente` |
 
-O status só anda para a frente com o presente. Para mandar um alvo para `nao-agora`, ou para corrigir um status, só o `prospeccao_editar_alvo`, a pedido da pessoa.
+Os nomes de antes (`presente-enviado` e `conversando`) ainda são aceitos e viram `conexao`; use os de agora. O status só anda para a frente com o presente. Para mandar um alvo para `nao-agora`, ou para corrigir um status, só o `prospeccao_editar_alvo`, a pedido da pessoa.
 
 **Formato do presente:** `video-do-lugar` (o padrão), `analise-do-perfil`, `ideias-de-conteudo`, `roteiro` e `outro`.
 
