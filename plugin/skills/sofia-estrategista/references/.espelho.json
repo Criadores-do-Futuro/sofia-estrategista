@@ -2,8 +2,11 @@
   "metodo": "984787cb491c",
   "cartas": "ddd85de15550",
   "ferramentasQueGravam": [
+    "agenda_apagar_compromisso",
     "agenda_criar_evento",
+    "agenda_editar_compromisso",
     "agenda_editar_evento",
+    "agenda_marcar_compromisso",
     "cerebro_bolha",
     "cerebro_desfazer",
     "cerebro_esquecer",

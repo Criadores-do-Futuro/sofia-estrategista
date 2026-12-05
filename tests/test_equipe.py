@@ -29,9 +29,11 @@ except ImportError:  # pragma: no cover - sem o PyYAML (pip install pyyaml), os 
     yaml = None
 
 # As ferramentas do conector na branch da equipe (registerTool em src/). Ao mudar o conector, atualize a lista
-# e rode scripts/conferir-ferramentas.mjs. As três agenda_ só aparecem para os administradores do site.
+# e rode scripts/conferir-ferramentas.mjs. As três agenda_*_evento(s) (a agenda da turma) só aparecem para os
+# administradores do site; as quatro agenda_*_compromisso(s) são a agenda pessoal de cada aluno.
 FERRAMENTAS_DO_CONECTOR = set('''
-agenda_criar_evento agenda_editar_evento agenda_listar_eventos buscar_no_curso cerebro_bolha cerebro_buscar
+agenda_apagar_compromisso agenda_criar_evento agenda_editar_compromisso agenda_editar_evento agenda_listar_eventos
+agenda_marcar_compromisso agenda_meus_compromissos buscar_no_curso cerebro_bolha cerebro_buscar
 cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_habilidade_apagar cerebro_habilidade_criar
 cerebro_habilidade_evoluir cerebro_habilidade_ligar cerebro_habilidades cerebro_indice cerebro_ler
 cerebro_preferencia definir_onde_usa destravar escrever_abordagem glossario kit marcar_etapa onde_estou
@@ -48,7 +50,7 @@ referencia_feed referencia_listar referencia_salvar referencia_salvar_criadores 
 referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo
 sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
 '''.split())
-FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao)_[a-z0-9_]+$')
+FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda)_[a-z0-9_]+$')
 
 ESCRITORES = {'redator-de-hook', 'roteirista'}
 REVISORES = {'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura', 'revisor-de-fatos'}
