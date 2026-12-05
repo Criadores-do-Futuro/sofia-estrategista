@@ -13,7 +13,7 @@
 8. Quando a pessoa mandar a gravação para editar, siga a skill `sofia-editora`. O card, o formato, a estrutura e o roteiro escolhido viram o mapa da edição.
 
 ### Depois de postar
-Só quando a pessoa pedir: `planejamento_postado` com o link e os números. Os números vêm de uma ferramenta de métricas que ela mesma ligou ou do que ela mandar. Coletor pago só se ela já tiver um ligado, e só com o OK dela, depois de dizer quantos itens vai buscar e quanto custa. Quando o vídeo funcionou, a ferramenta também guarda o resultado no cérebro do perfil: diga isso ao contar que salvou. Fale do resultado contra o normal do perfil ("2 vezes o normal do perfil", "perto do normal").
+Só quando a pessoa pedir: `planejamento_postado` com o link e os números. Pergunte "foi você que fez? qual parte?" e mande `feitoPorMim` e `papel`: só o que ela fez conta no portfólio e no ranking (veja "Portfólio e ranking" em [caminho-perfil-e-clientes](caminho-perfil-e-clientes.md)). Os números vêm de uma ferramenta de métricas que ela mesma ligou ou do que ela mandar. Coletor pago só se ela já tiver um ligado, e só com o OK dela, depois de dizer quantos itens vai buscar e quanto custa. Quando o vídeo funcionou, a ferramenta também guarda o resultado no cérebro do perfil: diga isso ao contar que salvou. Fale do resultado contra o normal do perfil ("2 vezes o normal do perfil", "perto do normal").
 
 ### Consolidar o card no cérebro
 O card é a memória curta; o cérebro guarda o que já se provou, e só entra nele o que a pessoa pedir para guardar. Elogio ao card, vídeo que virou post e post que funcionou não mandam guardar nada. Quando ela pedir para guardar o que o card ensinou:

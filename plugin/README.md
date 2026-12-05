@@ -28,6 +28,15 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.7.1: portfólio e ranking
+
+- **O que mudou.** O site ganhou o portfólio público (em /portfolio, que só a pessoa liga) e o ranking do mês (em /ranking), e os dois só contam os vídeos que a pessoa fez. Quando ela manda um vídeo para analisar, ou conta que postou o vídeo de um card, a Sofia pergunta "foi você que fez? qual parte?" (roteiro, gravação, edição, estratégia ou tudo) e, se o perfil ainda não tem relação, "esse perfil é seu, de um cliente ou você só analisa?". Referências e o feed são de outras pessoas: ela não pergunta e não marca.
+- **Duas ferramentas novas do conector.** `portfolio_marcar_autoria` grava quem fez cada vídeo e a relação com cada perfil, e `portfolio_conquistas` mostra as conquistas (cada uma com o número e a data), a soma do mês, a posição no ranking e os vídeos que ainda não têm marca. O `planejamento_postado` passou a levar `feitoPorMim` e `papel`. O caminho novo "Portfólio e ranking" fica em `references/caminho-perfil-e-clientes.md`, e o `references/conector.md` ganhou as duas linhas.
+- **Trava dos agentes.** O `portfolio_marcar_autoria` entrou na lista das ferramentas que gravam (`.espelho.json`) e na trava dos 11 agentes da equipe e dos 3 de vendas, regerada pelo site. Os agentes só leem.
+- **Menos janelas de permissão, atualizado.** A conta de hoje: 91 ferramentas, 36 que só leem, 11 que só somam e 44 destrutivas (22 idempotentes). As dez que perguntam antes de agir não mudaram, nem o exemplo do `settings.json`.
+- **O `sofia-painel` continua na 1.1.3**: não entrou skill nem atalho novo.
+- **Depende do site.** O site precisa das duas ferramentas do portfólio, do `feitoPorMim` e do `papel` no `planejamento_postado` e de anunciar a `2.7.1` como a versão mais nova. O pull request do site entra primeiro, e este plugin só depois.
+
 ## Versão 2.7.0: o feed se atualiza sozinho, a agenda do aluno e o mapa do cliente
 
 - **O que mudou.** O feed de inspiração (a página `/feed` do site, com os vídeos mais vistos da semana dos criadores que a pessoa monitora) pode se atualizar sozinho. A pessoa pede, pelo botão "Atualizar sozinho toda semana" do feed ou pelo atalho novo `/sofia-estrategista:feed-automatico`, e a Sofia faz uma pergunta só: "Posso deixar na segunda e na quinta às 8h (horário de Brasília)?".
@@ -262,7 +271,7 @@ Os detalhes por ferramenta estão em [docs/instalacao-e-compatibilidade.md](docs
 
 A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pergunta, na primeira vez, se pode usar cada ferramenta. O plugin não mexe nas permissões de ninguém. A recomendação é escolher Sempre permitir e deixar pedindo confirmação só as ferramentas que apagam, juntam ou desfazem (como apagar um card ou uma referência). Quem quiser, ajusta assim:
 
-- **Claude no site, no app e no celular.** Na primeira chamada de uma ferramenta, o Claude mostra "Allow once" ou "Always allow"; escolher Always allow vale para as próximas. Para mudar depois, abra Customize › Connectors › Sofia › Tool permissions, onde cada ferramenta ou grupo fica em Always allow, Needs approval ou Blocked (caminho conforme a documentação oficial do Claude, [Connectors](https://claude.com/docs/connectors/getting-started)). Deixe as dez que apagam, juntam ou desfazem em Needs approval. No Cowork, no modo Auto, uma ferramenta que o conector marca como destrutiva ainda é checada, ou o Claude pergunta antes ([Central de Ajuda do Claude](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)), e as 43 estão marcadas.
+- **Claude no site, no app e no celular.** Na primeira chamada de uma ferramenta, o Claude mostra "Allow once" ou "Always allow"; escolher Always allow vale para as próximas. Para mudar depois, abra Customize › Connectors › Sofia › Tool permissions, onde cada ferramenta ou grupo fica em Always allow, Needs approval ou Blocked (caminho conforme a documentação oficial do Claude, [Connectors](https://claude.com/docs/connectors/getting-started)). Deixe as dez que apagam, juntam ou desfazem em Needs approval. No Cowork, no modo Auto, uma ferramenta que o conector marca como destrutiva ainda é checada, ou o Claude pergunta antes ([Central de Ajuda do Claude](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)), e as 44 estão marcadas.
 - **ChatGPT.** O ChatGPT respeita as anotações do conector, e uma ferramenta sem `readOnlyHint` conta como gravação. A resposta de aprovar ou negar vale só para aquela conversa, então numa conversa nova ele pergunta de novo (conforme a [documentação da OpenAI sobre MCP próprio](https://developers.openai.com/api/docs/guides/custom-mcp-server)). Não dá para prometer "sempre permitir" no ChatGPT.
 - **Claude Code.** Cada um decide nas suas permissões, com `/permissions` ou no `settings.json`. A regra `mcp__plugin_sofia-estrategista_sofia-estrategista__*` libera todas as ferramentas da Sofia de uma vez, e uma regra `ask` vence uma `allow` (a ordem é deny, depois ask, depois allow; [documentação de permissões](https://code.claude.com/docs/en/permissions)). Então dá para liberar tudo e manter as dez que apagam, juntam ou desfazem perguntando:
 
@@ -288,13 +297,13 @@ A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pe
 
   Este arquivo é só um exemplo para a pessoa copiar. O plugin não escreve em nenhum `settings.json`. Se a Sofia estiver conectada como conector do claude.ai (e não pelo plugin), o prefixo das ferramentas é `mcp__claude_ai_Sofia_Estrategista__`.
 
-As anotações das ferramentas do conector hoje (na 2.7.0; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
+As anotações das ferramentas do conector hoje (na 2.7.1; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
 
 | Grupo | Quantas | `destructiveHint` | Quais |
 |---|---|---|---|
-| Só leem | 35 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
+| Só leem | 36 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
 | Só somam | 11 (2 idempotentes) | `false` | `planejamento_criar_card`, `planejamento_dividir_card`, `planejamento_reusar_card`, `planejamento_criar_projeto`, `prospeccao_criar_alvo`, `prospeccao_completar_alvo`, `sofia_preparar_escrita`, `marcar_etapa`, `definir_onde_usa`, `cerebro_habilidade_criar`, `agenda_marcar_compromisso` |
-| Podem mudar o que já existe | 43 (21 idempotentes; 3 abrem para fora do site) | `true` | todas as outras que gravam. Dez perguntam antes de agir: `sofia_apagar`, `referencia_apagar`, `referencia_apagar_criador`, `cerebro_esquecer`, `cerebro_desfazer`, `cerebro_habilidade_apagar`, `perfil_desfazer_alvo`, `planejamento_juntar_duplicado`, `planejamento_apagar_projeto` e `agenda_apagar_compromisso`. As outras 33 gravam o que faz parte do pedido |
+| Podem mudar o que já existe | 44 (22 idempotentes; 3 abrem para fora do site) | `true` | todas as outras que gravam. Dez perguntam antes de agir: `sofia_apagar`, `referencia_apagar`, `referencia_apagar_criador`, `cerebro_esquecer`, `cerebro_desfazer`, `cerebro_habilidade_apagar`, `perfil_desfazer_alvo`, `planejamento_juntar_duplicado`, `planejamento_apagar_projeto` e `agenda_apagar_compromisso`. As outras 34 gravam o que faz parte do pedido |
 
 A tarefa agendada do feed (veja "Versão 2.7.0") usa só `referencia_criadores`, `referencia_feed`, `referencia_salvar_feed`, `referencia_agendar_feed` e `sofia_metodo`: nenhuma das dez que perguntam.
 

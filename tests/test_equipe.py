@@ -42,7 +42,7 @@ perfil_salvar_leitura perfil_ver planejamento_apagar_projeto planejamento_consol
 planejamento_criar_projeto planejamento_dividir_card planejamento_editar_card planejamento_editar_projeto
 planejamento_estruturar_card planejamento_gravar planejamento_guardar_card planejamento_juntar_duplicado
 planejamento_mover_card planejamento_postado planejamento_projetos planejamento_quadro planejamento_reusar_card
-planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa preco_e_contrato preparar_reuniao prospeccao_alvos
+planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa portfolio_conquistas portfolio_marcar_autoria preco_e_contrato preparar_reuniao prospeccao_alvos
 prospeccao_atualizar_presente prospeccao_completar_alvo prospeccao_criar_alvo prospeccao_editar_alvo
 prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_agendar_feed referencia_apagar
 referencia_apagar_criador referencia_buscar referencia_criadores referencia_editar referencia_editar_criador
@@ -50,7 +50,7 @@ referencia_feed referencia_listar referencia_salvar referencia_salvar_criadores 
 referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo
 sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
 '''.split())
-FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda)_[a-z0-9_]+$')
+FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda|portfolio)_[a-z0-9_]+$')
 
 ESCRITORES = {'redator-de-hook', 'roteirista'}
 REVISORES = {'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura', 'revisor-de-fatos'}
@@ -185,8 +185,8 @@ class CaminhosTest(unittest.TestCase):
                 self.assertEqual(len(leia), 1)
                 self.assertIn(f'\n### {nome}\n', (REFERENCIAS / leia[0]).read_text(encoding='utf-8'))
         # A prospecção saiu para a skill sofia-vendas na 2.6.0: ficou só o encaminhamento, sem arquivo de caminho.
-        # O feed de inspiração entrou na 2.7.0.
-        self.assertEqual(resumidos, 14)
+        # O feed de inspiração entrou na 2.7.0, e o portfólio e ranking na 2.7.1.
+        self.assertEqual(resumidos, 15)
 
     def test_skill_cita_todo_arquivo_do_detalhe(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
@@ -309,7 +309,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.7.0')
+        self.assertEqual(versao, '2.7.1')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):
@@ -434,6 +434,30 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
             with self.subTest(tipo=tipo):
                 self.assertIn(f'`{tipo}`', conector)
                 self.assertIn(f'`{tipo}`', (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8'))
+
+
+class PortfolioTest(unittest.TestCase):
+    """Portfólio e ranking (2.7.1): só conta o que a pessoa fez, e a Sofia pergunta antes de marcar."""
+
+    def test_caminho_pergunta_quem_fez_e_deixa_referencia_de_fora(self):
+        caminho = (REFERENCIAS / 'caminho-perfil-e-clientes.md').read_text(encoding='utf-8')
+        secao = caminho.split('### Portfólio e ranking', 1)[1].split('\n### ', 1)[0]
+        for trecho in ('"foi você que fez? qual parte?"', '`portfolio_marcar_autoria`', '`portfolio_conquistas`',
+                       'Referências e o feed', '/portfolio', '/ranking', 'você não liga por ela'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, secao)
+
+    def test_depois_de_postar_manda_quem_fez(self):
+        gravar = (REFERENCIAS / 'caminho-gravar.md').read_text(encoding='utf-8')
+        secao = gravar.split('### Depois de postar', 1)[1].split('\n### ', 1)[0]
+        self.assertIn('`feitoPorMim`', secao)
+        self.assertIn('`papel`', secao)
+
+    def test_conector_lista_as_duas_ferramentas(self):
+        conector = (REFERENCIAS / 'conector.md').read_text(encoding='utf-8')
+        for nome in ('portfolio_conquistas', 'portfolio_marcar_autoria'):
+            with self.subTest(nome=nome):
+                self.assertIn(f'| `{nome}` |', conector)
 
 
 if __name__ == '__main__':

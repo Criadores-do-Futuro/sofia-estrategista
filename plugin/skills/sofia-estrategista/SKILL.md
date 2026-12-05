@@ -142,7 +142,7 @@ Sugira antes de gravar, sem insistir; com o aceite, pacote `tipo: "critica"`, gr
 `sofia_video`, o Lapidar sugerido, `planejamento_mover_card` e a oferta do guia de cena (`planejamento_salvar_guia_de_cena`). Antes de começar este caminho, leia [caminho-gravar](references/caminho-gravar.md) inteiro.
 
 ### Depois de postar
-Só a pedido: `planejamento_postado` com o link e os números. Antes de começar este caminho, leia [caminho-gravar](references/caminho-gravar.md) inteiro.
+Só a pedido: `planejamento_postado` com o link, os números e quem fez (`feitoPorMim`, `papel`). Antes de começar este caminho, leia [caminho-gravar](references/caminho-gravar.md) inteiro.
 
 ### Consolidar o card no cérebro
 Só a pedido: `planejamento_consolidar_card` sem `itens` (a proposta) e depois com os `itens`. Antes de começar este caminho, leia [caminho-gravar](references/caminho-gravar.md) inteiro.
@@ -152,6 +152,9 @@ Só a pedido: `planejamento_consolidar_card` sem `itens` (a proposta) e depois c
 
 ### Analisar vídeo ou perfil
 `sofia_metodo` com `instrucoes/ler-videos` primeiro; do perfil, tire o que repetir (`perfil_salvar_avaliacao`). Antes de começar este caminho, leia [caminho-perfil-e-clientes](references/caminho-perfil-e-clientes.md) inteiro.
+
+### Portfólio e ranking
+Só conta o que a pessoa fez: pergunte "foi você que fez? qual parte?" e marque com `portfolio_marcar_autoria`; `portfolio_conquistas` mostra as conquistas. Antes de começar este caminho, leia [caminho-perfil-e-clientes](references/caminho-perfil-e-clientes.md) inteiro.
 
 ### Evolução do perfil
 `perfil_ler_da_rede` (ou `perfil_salvar_leitura`) e as semanas com `perfil_evolucao`. Antes de começar este caminho, leia [caminho-perfil-e-clientes](references/caminho-perfil-e-clientes.md) inteiro.
@@ -259,7 +262,7 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, leia [com
 
 ## Versão e atualização
 
-Esta é a versão 2.7.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.7.1 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 
