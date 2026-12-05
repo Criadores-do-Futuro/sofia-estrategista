@@ -174,6 +174,12 @@ Vídeos reais de outros criadores, guardados para copiar o mecanismo. Nome, caso
 | `referencia_listar`, `referencia_buscar`, `referencia_ver` | Acha e lê referências |
 | `referencia_usar` | Liga uma referência a um card, em um de três graus: literal, meio-termo ou criativo |
 | `referencia_apagar` | Só a pedido |
+| `referencia_criadores` | Os criadores de referência (com `monitorados: true`, só os do feed), a última atualização do feed e a rotina agendada |
+| `referencia_salvar_criadores`, `referencia_editar_criador` | Guarda criadores achados e marca quais entram no feed |
+| `referencia_apagar_criador` | Só a pedido |
+| `referencia_feed` | O feed da semana: os vídeos já salvos, a última atualização e a próxima prevista |
+| `referencia_salvar_feed` | Salva vídeos novos no feed, até 10 por vez; marca a última atualização |
+| `referencia_agendar_feed` | Registra no site a tarefa agendada que atualiza o feed (os dias, a hora e o app), cancela o registro, ou anota uma rodada sem vídeo novo. Quem dispara a tarefa é o app da pessoa |
 
 Para pegar números e comentários, use o caminho que funcionar, nesta ordem: o link aberto, a transcrição pública, uma ferramenta de métricas que a própria pessoa ligou ou o que ela colar. Coletor pago só se ela já tiver um ligado: diga qual coletor, quantos itens e quanto deve custar, e espere o OK. Se ela usa o Claude no Chrome, ele pode abrir o vídeo no navegador dela, com o OK dela e só para ler. Nunca contorne login e nunca peça senha.
 

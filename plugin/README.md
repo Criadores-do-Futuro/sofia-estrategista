@@ -18,7 +18,7 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Skill `beditor` | Decupagem, guia de edição, montagem, motion graphics em Remotion, finalização, QA e publicação (o bEditor original) |
 | Skill `motion-vox` | Motion graphics no estilo editorial de papel e legenda queimada sobre um clipe vertical já cortado |
 | Skill `sofia-animacao` | Desenho animado do zero a partir de uma premissa: personagens e cenário desenhados quadro a quadro com motor próprio (pincelada, sombra em cel, céu pintado, câmera e planos), som sintetizado e MP4 final |
-| Atalhos da Sofia | `roteiro`, `ideias`, `pesquisa`, `analisar`, `critica`, `conectar`, `atualizar`, `editar`, `aprender-edicao`, `estilos` e `vendas` |
+| Atalhos da Sofia | `roteiro`, `ideias`, `pesquisa`, `analisar`, `critica`, `conectar`, `atualizar`, `editar`, `aprender-edicao`, `estilos`, `vendas` e `feed-automatico` |
 | Atalhos do interruptor | `ligar`, `desligar`, `modo` e `ensinar` (veja "Ligar, desligar e só quando chamada") |
 | Atalhos do bEditor | `setup`, `dirigir`, `cortar`, `motion-graficos`, `finalizar`, `publicar`, `montar`, `plano`, `motion`, `aprender-motion`, `editar-analise`, `qa`, `branding` e `painel` |
 | Equipe da Sofia (agentes no Claude Code e no Cowork) | quem escreve: `estrategista-de-ideias`, `especialista-em-bolha`, `pesquisador`, `redator-de-hook` e `roteirista`; quem confere: `revisor-o-que-nao-fazer`, `revisor-de-hook`, `revisor-de-voz`, `revisor-de-estrutura`, `revisor-de-fatos`, `especialista-em-bolha` e `critico`. Cada um busca no conector o briefing do seu papel |
@@ -27,6 +27,16 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Conector | Sofia Estrategista, em `.mcp.json` |
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
+
+## Versão 2.7.0: o feed se atualiza sozinho
+
+- **O que mudou.** O feed de inspiração (a página `/feed` do site, com os vídeos mais vistos da semana dos criadores que a pessoa monitora) pode se atualizar sozinho. A pessoa pede, pelo botão "Atualizar sozinho toda semana" do feed ou pelo atalho novo `/sofia-estrategista:feed-automatico`, e a Sofia faz uma pergunta só: "Posso deixar na segunda e na quinta às 8h (horário de Brasília)?".
+- **A tarefa mora no app da pessoa.** Quando a conversa tem uma ferramenta de tarefas agendadas que continuam depois que a conversa fecha, a Sofia cria a tarefa "Feed da Sofia" com ela. Quando não tem, mostra o passo a passo do app (Claude e Cowork, Claude Code no app e no terminal, Codex e ChatGPT), com o pedido da tarefa pronto para colar. Lembrete que só vale com a sessão aberta (o `/loop` do Claude Code) não serve.
+- **A rotina é a mesma de atualizar agora.** Ler os criadores monitorados e o que já está no feed, buscar os vídeos dos últimos 7 dias, ficar com os 2 ou 3 mais vistos de cada um (no máximo 20 por rodada), ler cada um e salvar. Rodar de novo não duplica nada. Na tarefa agendada, sem perguntas; se faltar o conector, o login ou o acesso a uma rede, ela para e deixa uma nota curta.
+- **O site mostra a última e a próxima.** A ferramenta nova `referencia_agendar_feed` registra no site os dias, a hora e o app da tarefa, cancela o registro, ou anota uma rodada sem vídeo novo. O feed mostra a última atualização e a próxima prevista, e um lembrete quando fica mais de 8 dias parado. Cancelar no site não apaga a tarefa no app: a Sofia avisa.
+- **Arquivos novos.** `references/caminho-feed.md` (o caminho "Feed de inspiração" do Passo 3), `commands/feed-automatico.md` e a peça `instrucoes/criadores-e-feed` no espelho do método. O `referencia_agendar_feed` entrou na lista das ferramentas que gravam (`.espelho.json`) e na trava dos 11 agentes da equipe e dos 3 de vendas.
+- **O `sofia-painel` 1.1.3** põe o atalho `feed-automatico` na lista do interruptor.
+- **Depende do site.** O site precisa da ferramenta `referencia_agendar_feed`, da última atualização e da rotina em `referencia_feed` e `referencia_criadores`, da peça `instrucoes/criadores-e-feed` com a seção nova e de anunciar a `2.7.0` como a versão mais nova. O pull request do site entra primeiro, e este plugin só depois.
 
 ## Versão 2.6.0: a mentora de vendas
 

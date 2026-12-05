@@ -31,19 +31,22 @@ except ImportError:  # pragma: no cover - sem o PyYAML (pip install pyyaml), os 
 # As ferramentas do conector na branch da equipe (registerTool em src/). Ao mudar o conector, atualize a lista
 # e rode scripts/conferir-ferramentas.mjs. As três agenda_ só aparecem para os administradores do site.
 FERRAMENTAS_DO_CONECTOR = set('''
-agenda_criar_evento agenda_editar_evento agenda_listar_eventos
-buscar_no_curso cerebro_bolha cerebro_buscar cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_indice
-cerebro_ler cerebro_preferencia definir_onde_usa destravar escrever_abordagem glossario kit marcar_etapa onde_estou
+agenda_criar_evento agenda_editar_evento agenda_listar_eventos buscar_no_curso cerebro_bolha cerebro_buscar
+cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_habilidade_apagar cerebro_habilidade_criar
+cerebro_habilidade_evoluir cerebro_habilidade_ligar cerebro_habilidades cerebro_indice cerebro_ler
+cerebro_preferencia definir_onde_usa destravar escrever_abordagem glossario kit marcar_etapa onde_estou
 perfil_definir_alvo perfil_desfazer_alvo perfil_evolucao perfil_ler_da_rede perfil_listar perfil_salvar_avaliacao
-perfil_salvar_leitura perfil_ver planejamento_consolidar_card planejamento_criar_card planejamento_dividir_card
-planejamento_editar_card planejamento_estruturar_card planejamento_gravar planejamento_guardar_card
-planejamento_juntar_duplicado planejamento_mover_card planejamento_postado planejamento_quadro
-planejamento_reusar_card planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa preco_e_contrato
-preparar_reuniao prospeccao_alvos prospeccao_atualizar_presente prospeccao_completar_alvo prospeccao_criar_alvo
-prospeccao_editar_alvo prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_apagar
-referencia_buscar referencia_editar referencia_listar referencia_salvar referencia_usar referencia_ver sofia_apagar
-sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo sofia_meus_videos sofia_perfil
-sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
+perfil_salvar_leitura perfil_ver planejamento_apagar_projeto planejamento_consolidar_card planejamento_criar_card
+planejamento_criar_projeto planejamento_dividir_card planejamento_editar_card planejamento_editar_projeto
+planejamento_estruturar_card planejamento_gravar planejamento_guardar_card planejamento_juntar_duplicado
+planejamento_mover_card planejamento_postado planejamento_projetos planejamento_quadro planejamento_reusar_card
+planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa preco_e_contrato preparar_reuniao prospeccao_alvos
+prospeccao_atualizar_presente prospeccao_completar_alvo prospeccao_criar_alvo prospeccao_editar_alvo
+prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_agendar_feed referencia_apagar
+referencia_apagar_criador referencia_buscar referencia_criadores referencia_editar referencia_editar_criador
+referencia_feed referencia_listar referencia_salvar referencia_salvar_criadores referencia_salvar_feed
+referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo
+sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
 '''.split())
 FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao)_[a-z0-9_]+$')
 
@@ -64,6 +67,8 @@ TEXTOS_NOVOS = [
     SKILL / 'agents/openai.yaml',
     *(ROOT / 'agents' / f'{n}.md' for n in sorted(AGENTES_DE_VENDAS)),
     ROOT / 'commands' / 'vendas.md',
+    ROOT / 'commands' / 'feed-automatico.md',
+    REFERENCIAS / 'caminho-feed.md',
     VENDAS / 'SKILL.md',
     VENDAS / 'agents/openai.yaml',
     *(VENDAS / 'references' / f'{n}.md' for n in ('prospeccao', 'caminho-da-venda', 'conduzir-a-conversa')),
@@ -71,8 +76,8 @@ TEXTOS_NOVOS = [
 # O detalhe que saiu do SKILL.md para ele entrar leve no contexto: o texto de antes, movido sem reescrever, em
 # arquivos escritos à mão (fora do espelho). Os links destes arquivos são relativos à pasta references/.
 DETALHE_DA_SKILL = [REFERENCIAS / f'{n}.md' for n in (
-    'caminho-ideias', 'caminho-roteiro', 'caminho-gravar', 'caminho-perfil-e-clientes', 'aprender-com-a-pessoa',
-    'comentarios-de-video', 'indice')]
+    'caminho-ideias', 'caminho-roteiro', 'caminho-gravar', 'caminho-perfil-e-clientes', 'caminho-feed',
+    'aprender-com-a-pessoa', 'comentarios-de-video', 'indice')]
 LOJA = re.compile(
     r'você é a sofia|comece por|prefira|pergunte ao aluno|diga ao aluno|não mostre|hotmart|checkout|\bcompre\b'
     r'|zernio|metricool|apify|mcp__|—|mediana', re.I)
@@ -178,7 +183,8 @@ class CaminhosTest(unittest.TestCase):
                 self.assertEqual(len(leia), 1)
                 self.assertIn(f'\n### {nome}\n', (REFERENCIAS / leia[0]).read_text(encoding='utf-8'))
         # A prospecção saiu para a skill sofia-vendas na 2.6.0: ficou só o encaminhamento, sem arquivo de caminho.
-        self.assertEqual(resumidos, 13)
+        # O feed de inspiração entrou na 2.7.0.
+        self.assertEqual(resumidos, 14)
 
     def test_skill_cita_todo_arquivo_do_detalhe(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
@@ -301,7 +307,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.6.0')
+        self.assertEqual(versao, '2.7.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):

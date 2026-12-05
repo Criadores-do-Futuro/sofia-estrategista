@@ -619,4 +619,6 @@ Nos seletores, FM quer dizer as regras de escrita do formato do card (FM.<format
 
 - instrucoes/ler-videos: serve à análise de vídeo e de perfil, fora da escrita do card.
 - instrucoes/estilo: serve para aprender a voz da pessoa; a voz guardada chega pela peça voz-do-aluno e pelo perfil.
+- instrucoes/criadores-e-feed: serve para achar criadores de referência e montar o feed da semana, fora da escrita do card.
 - exemplos-analisados/storytelling-pessoa: não há formato com esse nome no catálogo; serve à análise de vídeo.
+- storyboard: serve à gravação, depois da escrita: o storyboard do card (planejamento_salvar_guia_de_cena).

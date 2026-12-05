@@ -1,6 +1,6 @@
 # Contraste
 
-> Cópia da peça `elementos-viciantes/contraste` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/contraste`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `elementos-viciantes/contraste` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/contraste`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Você só percebe o quente porque existe o frio. O contraste faz o sentimento ficar muito mais intenso.**
 

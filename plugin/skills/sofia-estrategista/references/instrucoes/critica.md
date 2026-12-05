@@ -1,6 +1,6 @@
 # Criticar e lapidar um roteiro
 
-> Cópia da peça `instrucoes/critica` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/critica`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/critica` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/critica`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Você vai ler uma versão do roteiro e marcar o que corta, troca, reforça ou deixa em dúvida. Cada marca
 é um grifo salvo com `sofia_grifos`. O aluno aceita ou recusa cada grifo, e o servidor monta a versão

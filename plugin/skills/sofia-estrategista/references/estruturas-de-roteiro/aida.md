@@ -1,6 +1,6 @@
 # Estrutura AIDA
 
-> Cópia da peça `estruturas-de-roteiro/aida` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/aida`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `estruturas-de-roteiro/aida` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/aida`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Atenção → Interesse → Desejo → Ação.**
 

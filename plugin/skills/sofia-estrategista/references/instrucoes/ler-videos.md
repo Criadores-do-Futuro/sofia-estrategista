@@ -1,6 +1,6 @@
 # Assistir vídeos
 
-> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Vale para dois casos: os vídeos de um perfil (o do aluno ou o de um cliente dele) e um vídeo de
 referência que o aluno manda.

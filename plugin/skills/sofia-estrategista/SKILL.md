@@ -156,6 +156,9 @@ Só a pedido: `planejamento_consolidar_card` sem `itens` (a proposta) e depois c
 ### Evolução do perfil
 `perfil_ler_da_rede` (ou `perfil_salvar_leitura`) e as semanas com `perfil_evolucao`. Antes de começar este caminho, leia [caminho-perfil-e-clientes](references/caminho-perfil-e-clientes.md) inteiro.
 
+### Feed de inspiração
+Atualizar o feed dos criadores monitorados (`referencia_criadores`, `referencia_feed`, `referencia_salvar_feed`) e deixar a atualização automática, numa tarefa agendada do app da pessoa, registrada com `referencia_agendar_feed`. Antes de começar este caminho, leia [caminho-feed](references/caminho-feed.md) inteiro.
+
 ### Venda e prospecção
 Pedido de venda, reunião, prospecção, alvos, presentes, preço, objeção ou contrato com cliente vai para a skill `sofia-vendas`, a mentora de vendas: ela lê a lista de alvos, busca o que o curso ensina e salva as dicas no card do alvo. Esta skill não escreve roteiro com técnica de venda e não transforma ajuda de venda em roteiro de vídeo. O que vem de lá para cá é só escrita de vídeo: o roteiro ou as ideias de conteúdo de um presente e os vídeos do cliente depois do contrato, pelos caminhos acima, com o método do vídeo.
 
@@ -256,11 +259,11 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, leia [com
 
 ## Versão e atualização
 
-Esta é a versão 2.6.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.7.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 
-- Em `references/`: os caminhos do Passo 3 (`caminho-ideias.md`, `caminho-roteiro.md`, `caminho-gravar.md`, `caminho-perfil-e-clientes.md`), o cérebro (`aprender-com-a-pessoa.md`), os comentários (`comentarios-de-video.md`) e o mapa de quando ler cada arquivo (`indice.md`).
+- Em `references/`: os caminhos do Passo 3 (`caminho-ideias.md`, `caminho-roteiro.md`, `caminho-gravar.md`, `caminho-perfil-e-clientes.md`, `caminho-feed.md`), o cérebro (`aprender-com-a-pessoa.md`), os comentários (`comentarios-de-video.md`) e o mapa de quando ler cada arquivo (`indice.md`).
 - Editar o vídeo gravado ou aprender um estilo de edição: a skill `sofia-editora`.
 - Vender: prospecção, alvos, presentes, reunião, preço, objeção e contrato com cliente: a skill `sofia-vendas`, a mentora de vendas.
 - Fazer um desenho animado do zero (história animada, curta com personagens desenhados, sem gravação): a skill `sofia-animacao`. O roteiro e o hook continuam pelo método desta skill; a `sofia-animacao` desenha, anima e põe o som.

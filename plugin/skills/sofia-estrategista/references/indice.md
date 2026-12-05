@@ -8,6 +8,7 @@
 | O pacote e o selo, estrutura, hook e estilo, roteiro, ajuste e lapidar, passo a passo | [references/caminho-roteiro.md](caminho-roteiro.md) |
 | Gravar, guia de cena, depois de postar, consolidar no cérebro e reaproveitar, passo a passo | [references/caminho-gravar.md](caminho-gravar.md) |
 | Analisar vídeo ou perfil e evolução do perfil, passo a passo | [references/caminho-perfil-e-clientes.md](caminho-perfil-e-clientes.md) |
+| O feed de inspiração: atualizar agora e deixar automático numa tarefa agendada, passo a passo | [references/caminho-feed.md](caminho-feed.md) |
 | Guardar no cérebro, e o que muda de perfil para perfil | [references/aprender-com-a-pessoa.md](aprender-com-a-pessoa.md) |
 | Guardar e usar comentários de vídeo | [references/comentarios-de-video.md](comentarios-de-video.md) |
 | Mapa completo das ferramentas do conector | [references/conector.md](conector.md) |

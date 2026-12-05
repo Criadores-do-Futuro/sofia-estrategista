@@ -1,6 +1,6 @@
 # Formato: Dinamismo
 
-> Cópia da peça `formatos/dinamismo` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/dinamismo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `formatos/dinamismo` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/dinamismo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 > Eixo **formato de gravação** (COMO se grava). Não confundir com a **estrutura** (a sequência do argumento: `estruturas-de-roteiro/`) nem com o **arquétipo** (o ângulo: `knowledge/arquetipos-nichos-bolhas`). Um roteiro tem os três.
 
