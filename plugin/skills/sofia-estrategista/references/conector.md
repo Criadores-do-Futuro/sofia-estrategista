@@ -10,7 +10,7 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 2. Quadro de planejamento (`planejamento_*`)
 3. Cérebro do perfil (`cerebro_*`)
 4. Referências (`referencia_*`)
-5. Perfis (`perfil_*`)
+5. Perfis (`perfil_*`) e portfólio (`portfolio_*`)
 6. Prospecção e vendas (`prospeccao_*` e os textos de venda): skill `sofia-vendas`
 7. Curso
 8. O que pode mudar
@@ -92,7 +92,7 @@ O quadro tem as colunas Brainstorming, Estruturar, Revisar, Lapidar e Gravar. Ca
 | `planejamento_editar_card` | Atualiza campos: tema, notas, ideia, paraQuem, formato, estrutura, elementos, princípios, hook, estilo, roteiroEscolhido, statusDeGravacao e outros | Trocar a versão escolhida, corrigir um campo |
 | `planejamento_gravar` | O roteiro escolhido pronto para gravar, em partes, com a situação da gravação e, se já houver, o guia de cena de cada parte | Card em Gravar |
 | `planejamento_salvar_guia_de_cena` | Grava o guia de cena do roteiro: para cada parte, o enquadramento, o B-roll, o texto na tela e o gesto ou objeto. Sobrescreve o guia de antes | Em Gravar, depois de ler as partes. Grava na hora e diz em uma linha o que ficou no card |
-| `planejamento_postado` | Grava o link, os números e se funcionou. Se funcionou, também anota o resultado no cérebro do perfil (conte isso) e informa que o card pode ser consolidado, se a pessoa pedir | Só a pedido, depois de postar |
+| `planejamento_postado` | Grava o link, os números, se funcionou e quem fez (`feitoPorMim` e `papel`; sem marca, o card postado conta como da pessoa). Se funcionou, também anota o resultado no cérebro do perfil (conte isso) e informa que o card pode ser consolidado, se a pessoa pedir | Só a pedido, depois de postar |
 | `planejamento_consolidar_card` | Leva ao cérebro o que o card ensinou. Sem `itens`, mostra a proposta sem gravar nada; com `itens`, grava e diz o que entrou | A pessoa elogia o card, o vídeo virou post ou o post funcionou |
 | `planejamento_guardar_card` | Guarda o card inteiro no cérebro, em Cards guardados | A pessoa quer guardar para depois |
 | `planejamento_reusar_card` | Cria um card novo a partir de um guardado ou de um que funcionou | Repetir o que deu certo |
@@ -183,7 +183,7 @@ Vídeos reais de outros criadores, guardados para copiar o mecanismo. Nome, caso
 
 Para pegar números e comentários, use o caminho que funcionar, nesta ordem: o link aberto, a transcrição pública, uma ferramenta de métricas que a própria pessoa ligou ou o que ela colar. Coletor pago só se ela já tiver um ligado: diga qual coletor, quantos itens e quanto deve custar, e espere o OK. Se ela usa o Claude no Chrome, ele pode abrir o vídeo no navegador dela, com o OK dela e só para ler. Nunca contorne login e nunca peça senha.
 
-## 5. Perfis
+## 5. Perfis e portfólio
 
 | Ferramenta | O que faz |
 |---|---|
@@ -194,6 +194,8 @@ Para pegar números e comentários, use o caminho que funcionar, nesta ordem: o 
 | `perfil_salvar_leitura` | Guarda a leitura de hoje de um perfil avaliado: seguidores e os vídeos recentes, com os números do dia. Uma por dia; ler de novo no mesmo dia substitui. Vai com `agendada: true` quando vem da tarefa agendada da pessoa |
 | `perfil_ler_da_rede` | Lê os números de hoje direto do YouTube, do Instagram ou do TikTok, pela conexão que a pessoa fez em Meus dados, e guarda como a leitura do dia. Só lê a conta conectada com a mesma arroba do perfil. Sem a rede conectada, devolve o passo e o link para conectar, sem guardar nada |
 | `perfil_evolucao` | A evolução semana a semana: vídeos por semana (a constância), seguidores, o normal do perfil, os vídeos acima do normal e o engajamento. Só leitura |
+| `portfolio_conquistas` | As conquistas da pessoa com os vídeos que ela fez, cada uma com o número e a data, a soma do mês e a posição no ranking, se o portfólio público está no ar, e os vídeos que o site conhece com quem fez e a chave para marcar. Só leitura |
+| `portfolio_marcar_autoria` | Grava, a pedido da pessoa, quem fez cada vídeo (`cards` pelo id, `videos` pela chave, `todos` de um perfil) com o `papel`, e a relação dela com cada perfil (`meu`, `cliente` ou `analise`). Referências e o feed não se marcam. A resposta diz o que mudou e traz o link do portfólio |
 
 Com a rede conectada em Meus dados, o site lê o perfil sozinho toda segunda. Sem a rede conectada, a leitura semanal automática é uma tarefa agendada que a própria pessoa pede (veja "Evolução do perfil" na skill); sem ela, a leitura acontece quando a pessoa pedir.
 

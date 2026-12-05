@@ -1,6 +1,6 @@
 # Caminho: analisar e evolução do perfil
 
-> Passo a passo dos caminhos "Analisar vídeo ou perfil" e "Evolução do perfil" do Passo 3 do SKILL.md. Leia esta página inteira antes de analisar um vídeo ou um perfil e de ler os números de um perfil. A prospecção e a venda saíram daqui para a skill `sofia-vendas`. Os links apontam para arquivos desta pasta.
+> Passo a passo dos caminhos "Analisar vídeo ou perfil", "Portfólio e ranking" e "Evolução do perfil" do Passo 3 do SKILL.md. Leia esta página inteira antes de analisar um vídeo ou um perfil, de marcar quem fez um vídeo e de ler os números de um perfil. A prospecção e a venda saíram daqui para a skill `sofia-vendas`. Os links apontam para arquivos desta pasta.
 
 ### Analisar vídeo ou perfil
 Primeiro, `sofia_metodo` com `instrucoes/ler-videos` (sem o conector, a cópia [references/instrucoes/ler-videos.md](instrucoes/ler-videos.md)); siga os caminhos dela, até assistir o maior número de vídeos que der. A legenda escrita é o último caso.
@@ -20,6 +20,14 @@ Primeiro, `sofia_metodo` com `instrucoes/ler-videos` (sem o conector, a cópia [
 4. Date o vídeo. Ele pode ser anterior ao fato mais novo, e o hook novo parte do fato mais recente.
 5. Salve com `referencia_salvar`, com o molde em `{variáveis}` e até 20 comentários entre os mais curtidos, literais, sem @ e sem nome de quem escreveu.
 6. Comentários do TikTok não aparecem sem login, e você não contorna o login. Peça que a pessoa cole os mais curtidos, ou use um coletor pago que ela já tenha ligado, só com o OK dela e uma estimativa de custo.
+
+### Portfólio e ranking
+O portfólio público e o ranking do mês só contam os vídeos que a pessoa fez. Nada vira dela sem ela dizer.
+1. **Vídeo que ela manda para analisar.** Antes ou depois da análise, pergunte em uma frase: "foi você que fez? qual parte?" (roteiro, gravação, edição, estratégia ou tudo). Se o perfil ainda não tem relação, pergunte também: "esse perfil é seu, de um cliente ou você só analisa?". Grave a resposta com `portfolio_marcar_autoria` (a relação do perfil em `relacoes`, o vídeo em `videos`, pela chave que `portfolio_conquistas` mostra, ou todos os vídeos do perfil em `todos`). Se ela não fez, marque `feitoPorMim: false` ou a relação `analise`, e siga a análise normalmente.
+2. **Card postado.** Ao registrar o post com `planejamento_postado`, pergunte a mesma coisa e mande `feitoPorMim` e `papel`. Sem marca, o card postado conta como dela.
+3. **O que nunca é dela.** Referências e o feed de inspiração são vídeos de outras pessoas: não pergunte e não marque. Vídeo de um perfil que ela só analisa nunca entra.
+4. **Conquistas.** Quando ela perguntar o que conquistou, como está no ranking ou o que falta marcar, use `portfolio_conquistas`: cada conquista vem com o número e a data, junto com a soma do mês e a posição. Se aparecer vídeo sem marca ou perfil sem relação, faça as perguntas do item 1.
+5. **Ligar o portfólio.** O portfólio público e o nome no ranking só existem quando a pessoa liga, no site, em /portfolio; você não liga por ela. Se ela tiver conquistas e o portfólio estiver desligado, sugira em uma frase que ela ligue em /portfolio, e diga que o ranking do mês fica em /ranking.
 
 ### Evolução do perfil
 A evolução guarda uma leitura por dia dos números de um perfil já avaliado (os seguidores e os vídeos recentes) e mostra no site, semana a semana, a constância, os seguidores, o normal do perfil e o engajamento. A semana vai de segunda a domingo, no horário de Brasília.
