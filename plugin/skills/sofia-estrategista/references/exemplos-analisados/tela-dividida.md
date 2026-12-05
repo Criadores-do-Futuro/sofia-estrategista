@@ -1,6 +1,6 @@
 # Exemplos Analisados: Tela Dividida
 
-> Cópia da peça `exemplos-analisados/tela-dividida` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/tela-dividida`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `exemplos-analisados/tela-dividida` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/tela-dividida`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 ## Exemplo 1: MasterChef (Arrogância ou Confiança?)
 

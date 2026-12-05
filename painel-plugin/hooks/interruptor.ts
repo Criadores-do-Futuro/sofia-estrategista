@@ -48,6 +48,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
   'editar-analise',
   'editar',
   'estilos',
+  'feed-automatico',
   'finalizar',
   'ideias',
   'montar',

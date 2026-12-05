@@ -1,6 +1,6 @@
 # Regras universais
 
-> Cópia da peça `regras-universais` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `regras-universais`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `regras-universais` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `regras-universais`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Regras que valem em todas as etapas, junto com o Piso (peça `piso`). Cada regra com código é uma carta: a pergunta de conferência é a própria linha.
 

@@ -35,6 +35,7 @@
 - **Descubra com ele.** Quem decide, se ele já sabe o tamanho do negócio, a agenda dele.
 - **Busque no curso.** `escrever_abordagem` com `momento: "marcar_reuniao"`; `buscar_no_curso` com "prazo para marcar a reunião".
 - **Entregue.** A mensagem com duas opções de dia e horário. Se esfriou, a mensagem de retomada (`momento: "cliente_sumiu"`).
+- **Marcou.** Com dia e horário fechados, a reunião vai para a agenda do aluno com `agenda_marcar_compromisso`, ligada ao alvo.
 
 ## 5. Preparar a reunião
 

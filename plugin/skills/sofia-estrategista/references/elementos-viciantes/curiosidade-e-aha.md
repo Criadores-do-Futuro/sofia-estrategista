@@ -1,6 +1,6 @@
 # Curiosidade e Efeito AHA
 
-> Cópia da peça `elementos-viciantes/curiosidade-e-aha` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/curiosidade-e-aha`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `elementos-viciantes/curiosidade-e-aha` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/curiosidade-e-aha`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Curiosidade abre um loop na cabeça. Efeito AHA fecha o loop.**
 

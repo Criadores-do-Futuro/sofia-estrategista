@@ -1,6 +1,6 @@
 # Relevância Emocional
 
-> Cópia da peça `elementos-viciantes/relevancia-emocional` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/relevancia-emocional`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `elementos-viciantes/relevancia-emocional` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/relevancia-emocional`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Sem emoção não existe atenção.**
 

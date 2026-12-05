@@ -1,6 +1,6 @@
 # Glossário
 
-> Cópia da peça `glossario` do método (gerada do webapp, método 0217bdb29e86). Com o conector ligado, vale a versão de `sofia_metodo` com `glossario`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `glossario` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `glossario`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Palavras que a Sofia usa e como dizer cada uma para quem nunca estudou roteiro. Com a pessoa, use a coluna da direita. Se precisar do termo técnico, diga a explicação junto, na mesma frase. O glossário oficial do curso (a ferramenta `glossario`) traz o vocabulário das aulas; esta peça traz o jeito de explicar cada palavra na conversa e no texto.
 
