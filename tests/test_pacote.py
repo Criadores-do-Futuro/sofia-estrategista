@@ -171,7 +171,8 @@ class TextoDoPacoteTest(unittest.TestCase):
         self.assertIn('Customize › Connectors › Sofia › Tool permissions', secao)
         self.assertIn('Needs approval', secao)
         pedem = set(re.findall(r'mcp__plugin_sofia-estrategista_sofia-estrategista__([a-z_]+)"', secao.split('"ask"', 1)[1]))
-        self.assertEqual(len(pedem), 6)
+        self.assertEqual(len(pedem), 9)
+        self.assertIn('Deixe as nove que apagam', secao)
         # A lista vem do servidor quando o checkout do site está à mão (SOFIA_WEBAPP); sem ele, só a conta.
         servidor = anotacoes_do_servidor()
         if servidor:
@@ -183,28 +184,44 @@ class TextoDoPacoteTest(unittest.TestCase):
                 self.assertNotIn('permissions', manifesto.read_text(encoding='utf-8'))
 
     @unittest.skipUnless(os.environ.get('SOFIA_WEBAPP'), 'sem SOFIA_WEBAPP')
-    def test_a_lista_de_destrutivas_do_readme_e_do_envio_vem_do_servidor(self):
-        # Nenhum nome fixado à mão: as listas e os números do README e de docs/envio-openai.md são os do site, lidos de
-        # src/lib/mcp/anotacoes.ts (PEDEM_CONFIRMACAO) e de tests/anotacoes-das-ferramentas.test.mts (SO_SOMA e MUDA).
+    def test_a_lista_de_destrutivas_do_readme_vem_do_servidor(self):
+        # Nenhum nome fixado à mão: a tabela atual do README (em "Menos janelas de permissão") traz as listas e os
+        # números do site, lidos de src/lib/mcp/anotacoes.ts (PEDEM_CONFIRMACAO) e de
+        # tests/anotacoes-das-ferramentas.test.mts (SO_SOMA e MUDA).
         servidor = anotacoes_do_servidor()
-        self.assertEqual(len(servidor['pedem_confirmacao']), 6)
-        self.assertEqual((len(servidor['so_soma']), len(servidor['muda'])), (8, 30))
         self.assertTrue(set(servidor['pedem_confirmacao']) <= set(servidor['muda']))
         self.assertFalse(set(servidor['so_soma']) & set(servidor['muda']))
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        envio = (REPO / 'docs/envio-openai.md').read_text(encoding='utf-8')
-        linha_so_soma = next(l for l in readme.splitlines() if l.lstrip().startswith('| Só somam |'))
+        secao = readme.split('## Menos janelas de permissão', 1)[1].split('\n## ', 1)[0]
+        linha_so_soma = next(l for l in secao.splitlines() if l.lstrip().startswith('| Só somam |'))
+        self.assertIn(f"| {len(servidor['so_soma'])} (", linha_so_soma)
         self.assertEqual(set(re.findall(r'`([a-z_]+)`', linha_so_soma)) - {'destructiveHint', 'false'}, set(servidor['so_soma']))
-        linha_muda = next(l for l in readme.splitlines() if l.lstrip().startswith('| Podem mudar o que já existe |'))
+        linha_muda = next(l for l in secao.splitlines() if l.lstrip().startswith('| Podem mudar o que já existe |'))
         self.assertIn(f"| {len(servidor['muda'])} (", linha_muda)
         self.assertEqual(set(re.findall(r'`([a-z_]+)`', linha_muda)) - {'destructiveHint', 'true'}, set(servidor['pedem_confirmacao']))
-        # O envio à OpenAI conta e nomeia as mesmas ferramentas.
+        outras = len(servidor['muda']) - len(servidor['pedem_confirmacao'])
+        self.assertIn(f'As outras {outras} gravam', linha_muda)
+        numeros = {3: 'três', 6: 'seis', 9: 'nove', 10: 'dez', 12: 'doze'}
+        self.assertIn(f"Deixe as {numeros[len(servidor['pedem_confirmacao'])]} que apagam", secao)
+        self.assertIn(f"as {len(servidor['muda'])} estão marcadas", secao)
+
+    @unittest.skipUnless(os.environ.get('SOFIA_WEBAPP'), 'sem SOFIA_WEBAPP')
+    def test_o_envio_a_openai_e_um_registro_da_epoca(self):
+        # docs/envio-openai.md registra o envio feito na 2.4.1 e não é reescrito: ele fica com os números daquele
+        # envio (8 que só somam, 30 destrutivas, 6 que perguntam), e cada ferramenta que ele cita ainda existe no site
+        # do mesmo lado.
+        servidor = anotacoes_do_servidor()
+        envio = (REPO / 'docs/envio-openai.md').read_text(encoding='utf-8')
         passo = envio.split('4. Espere a varredura das ferramentas', 1)[1].split('### 5.', 1)[0]
-        self.assertIn(f"{len(servidor['so_soma'])} que só somam", passo)
-        self.assertIn(f"{len(servidor['muda'])} com `destructiveHint: true`", passo)
-        for nome in servidor['so_soma'] + servidor['pedem_confirmacao']:
-            with self.subTest(ferramenta=nome):
-                self.assertIn(f'`{nome}`', passo)
+        self.assertIn('8 que só somam', passo)
+        self.assertIn('30 com `destructiveHint: true`', passo)
+        so_soma = re.search(r'8 que só somam \((.*?)\)', passo).group(1)
+        perguntam = re.search(r'seis ainda perguntam antes de agir \((.*?)\)', passo).group(1)
+        so_soma_da_epoca = set(re.findall(r'`([a-z_]+)`', so_soma))
+        perguntam_da_epoca = set(re.findall(r'`([a-z_]+)`', perguntam))
+        self.assertEqual((len(so_soma_da_epoca), len(perguntam_da_epoca)), (8, 6))
+        self.assertTrue(so_soma_da_epoca <= set(servidor['so_soma']))
+        self.assertTrue(perguntam_da_epoca <= set(servidor['pedem_confirmacao']))
 
 
 class ManifestosTest(unittest.TestCase):

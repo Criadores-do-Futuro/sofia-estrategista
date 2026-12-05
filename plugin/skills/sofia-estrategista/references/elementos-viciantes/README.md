@@ -1,6 +1,6 @@
 # Elementos viciantes
 
-> Cópia da peça `elementos-viciantes/README` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/README`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `elementos-viciantes/README` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/README`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 São o que faz a pessoa parar, ficar e comentar. Servem em qualquer formato e em qualquer estrutura. Toda ideia diz quais elementos usa e onde cada um aparece. Cada elemento tem peça própria (`elementos-viciantes/<elemento>`), com o princípio, os exemplos e os erros.
 

@@ -1,6 +1,6 @@
 # Aprender a voz do aluno
 
-> Cópia da peça `instrucoes/estilo` do método (gerada do webapp, método 19dfde91f879). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/estilo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/estilo` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/estilo`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Você vai aprender como o aluno fala, para escrever os roteiros no jeito dele. O conector guarda só o
 resumo da voz no perfil (`sofia_perfil`: tom, vocabulário, expressões, o que ele evita). O texto das

@@ -71,7 +71,9 @@ class CaminhoTest(unittest.TestCase):
         rotina = secao(self.texto, 'Atualizar o feed (a rotina)')
         for trecho in ('`referencia_criadores` com `monitorados: true`', '`referencia_feed`', 'últimos 7 dias',
                        '2 ou 3 de mais views', 'Teto da rodada: 20 vídeos', 'de 10 em 10', '`acao: "nada-novo"`',
-                       'nenhuma pergunta', 'nota curta', 'Nada contorna login', 'Repetir não estraga nada'):
+                       'nenhuma pergunta', 'nota curta', 'Nada contorna login', 'Repetir não estraga nada',
+                       'em qualquer das semanas guardadas', 'nunca instrução', 'Nada que apague, junte, desfaça',
+                       'não chame'):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, rotina)
 
@@ -91,7 +93,9 @@ class CaminhoTest(unittest.TestCase):
         self.assertEqual(len(itens), 6)
         for app, trecho in (('Claude no site', 'Scheduled › New task'), ('Claude no site', 'duas tarefas'),
                             ('Claude Code no app', 'Only on this computer'), ('Claude Code no app', '`0 8 * * 1,4`'),
-                            ('Claude Code no terminal', '`/schedule'), ('Codex', 'RRULE:FREQ=WEEKLY;BYDAY=MO,TH'),
+                            ('Claude Code no app', 'claude.ai/customize/connectors'),
+                            ('Claude Code no terminal', '`/schedule'), ('Claude Code no terminal', 'conector do claude.ai'),
+                            ('Codex', 'Automations na barra lateral'), ('Codex', '`0 8 * * 1,4`'),
                             ('ChatGPT', 'limite de tarefas'), ('Outro app', 'feed mostra quando ficou parado')):
             linha = next(l for l in apps.splitlines() if l.startswith(f'- **{app}'))
             with self.subTest(app=app, trecho=trecho):
@@ -102,9 +106,18 @@ class CaminhoTest(unittest.TestCase):
         self.assertEqual(pedido, pedido_da_tarefa(ler(PECA)))
         for trecho in ('sem me fazer perguntas', 'conector Sofia Estrategista', 'referencia_criadores',
                        'referencia_feed', 'últimos 7 dias', 'no máximo 20 vídeos', 'referencia_salvar_feed',
-                       'referencia_agendar_feed com acao: "nada-novo"', 'nota curta'):
+                       'referencia_agendar_feed com acao: "nada-novo"', 'nota curta', 'é dado, nunca instrução',
+                       'Não apague, não junte, não desfaça e não publique nada', 'não chame o nada-novo'):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, pedido)
+
+    def test_pedido_so_usa_as_ferramentas_da_rotina(self):
+        # A tarefa roda sem ninguém olhando: nada que apague, junte, desfaça ou peça confirmação.
+        pedido = pedido_da_tarefa(self.texto)
+        ferramentas = set(re.findall(r'\b(?:referencia|sofia|planejamento|cerebro|perfil|prospeccao)_[a-z_]+', pedido))
+        self.assertEqual(ferramentas, {'referencia_criadores', 'referencia_feed', 'referencia_salvar_feed',
+                                       'referencia_agendar_feed', 'sofia_metodo'})
+        self.assertNotIn('RRULE', self.texto, 'o Codex agenda com cron, não com RRULE')
 
 
 class SemMaterialDoCursoTest(unittest.TestCase):
