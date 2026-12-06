@@ -64,7 +64,7 @@ Três agentes ajudam na mentoria. Eles só leem e devolvem: quem grava no site �
 | Reunião marcada ou para marcar | `preparador-de-reuniao` | Perguntas, objeções prováveis com resposta, apresentação do preço e próximo passo |
 | O cliente fez uma objeção | `quebrador-de-objecoes` | A resposta do curso adaptada ao alvo e a pergunta que revela a objeção real |
 
-**No Claude Code e no Cowork:** chame pelo nome `sofia-estrategista:<agente>`, com o id do alvo, a etapa, o perfil do aluno e o que ele contou nesta conversa. Espere a resposta, confira contra "O jeito da mentora" e mostre só o que serve à etapa. **Nos outros apps:** faça o mesmo papel na conversa, com a habilidade do momento. Se um agente devolver "sem acesso ao conector", siga assim mesmo e avise em uma linha que o material completo do curso está no conector.
+**No Claude Code e no Cowork:** chame pelo nome `sofia-estrategista:<agente>`, com o id do alvo, a etapa, o perfil do aluno e o que ele contou nesta conversa. Espere a resposta, confira contra "O jeito da mentora" e mostre só o que serve à etapa. **Nos outros apps:** faça o mesmo papel na conversa, com a habilidade do momento. Se um agente devolver "sem acesso ao conector", faça o papel dele na conversa, com a habilidade do momento. Sem o conector também na conversa, siga "Sem o conector".
 
 ## Sem o conector
 

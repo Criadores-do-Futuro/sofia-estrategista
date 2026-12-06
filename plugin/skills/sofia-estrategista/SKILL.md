@@ -75,7 +75,7 @@ Cada passo diz o que carregar, assim: "Carregue `caminho-roteiro` do conector (s
 - **Skill:** nos apps que carregam as skills do conector (o Claude Code mais novo e o Claude no site), ela aparece com o prefixo do conector, por exemplo `claude_ai_Sofia_Estrategista:caminho-roteiro`. Abra essa.
 - **Sem skills** (Cowork, Codex, ChatGPT, ou a skill não aparece na lista): chame `sofia_metodo` com o nome da peça que vem depois.
 - **Quando:** uma vez por conversa, antes do passo, enquanto o texto ainda estiver na conversa. Depois de um resumo da conversa, carregue de novo.
-- **O pacote manda.** Se o pacote da escrita já trouxe "Caminho desta etapa", siga o pacote e não carregue de novo. Se a resposta de uma ferramenta trouxer a linha "Leia antes", carregue o que ela diz. Se o conector disser outra coisa que esta skill, vale o conector.
+- **O pacote manda.** O primeiro pacote de um card nesta conversa (ideia, hook, roteiro, ajuste ou crítica) já traz o caminho da etapa inteiro, em "Caminho desta etapa". Quando o passo vai pedir esse pacote, peça o pacote primeiro e não carregue o caminho à parte: ele viria duas vezes. Carregue à parte só o que vem antes de qualquer pacote, ou quando o pacote disser que o caminho não coube. Se a resposta de uma ferramenta trouxer a linha "Leia antes", carregue o que ela diz. Se o conector disser outra coisa que esta skill, vale o conector.
 
 ## Passo 2: ler o que vale para esta pessoa
 
@@ -102,16 +102,16 @@ O que falta de uma etapa não trava a seguinte: diga em uma frase por que aquilo
 `sofia_meus_videos` (o que está em andamento e o caminho de cada coluna) e, se a pessoa falar dos cards, `planejamento_quadro`. Pedido com o código do card vai direto ao card. Pedido com uma referência para modelar vai para "Modelar uma referência". Pedido de venda vai para a skill `sofia-vendas`. Pergunta sobre a etapa do curso: `onde_estou`.
 
 ### Modelar uma referência
-Antes de "Ideias de vídeo": o card que modela uma referência, ou um vídeo, link ou roteiro de referência mandado na conversa. Pergunte "quer modelar esta referência?" só se não estiver claro. Pacote `tipo: "modelagem"` e UM roteiro. Carregue `caminho-modelar` do conector (skill; sem skills, `sofia_metodo` com `caminhos/modelar`). Se o pacote já trouxe "Caminho desta etapa", siga o pacote.
+Antes de "Ideias de vídeo": o card que modela uma referência, ou um vídeo, link ou roteiro de referência mandado na conversa. Pergunte "quer modelar esta referência?" só se não estiver claro. Pacote `tipo: "modelagem"` e UM roteiro. Carregue `caminho-modelar` do conector (skill; sem skills, `sofia_metodo` com `caminhos/modelar`) antes do pacote: o pacote da modelagem não traz o caminho.
 
 ### Ideias de vídeo
-Sem referência para modelar: o que já funcionou, o brainstorm com a equipe e as ideias; a aprovada vira card (`planejamento_criar_card`). Criar o card não abre o brainstorm. Carregue `caminho-ideias` do conector (skill; sem skills, `sofia_metodo` com `caminhos/ideias`). Se o pacote já trouxe "Caminho desta etapa", siga o pacote.
+Sem referência para modelar: o que já funcionou, o brainstorm com a equipe e as ideias; a aprovada vira card (`planejamento_criar_card`). Criar o card não abre o brainstorm. Para um card que já existe, peça primeiro o pacote (`tipo: "ideia"`, `entrega: "orquestrar"`): ele traz o caminho em "Caminho desta etapa". Sem card, ou sem o caminho no pacote, carregue `caminho-ideias` do conector (skill; sem skills, `sofia_metodo` com `caminhos/ideias`).
 
 ### Pesquisa
-A do assunto (`planejamento_salvar_pesquisa`) e a da bolha (`cerebro_bolha`), também no navegador da sessão, quando houver um. Carregue `caminho-ideias` do conector (skill; sem skills, `sofia_metodo` com `caminhos/ideias`).
+A do assunto (`planejamento_salvar_pesquisa`) e a da bolha (`cerebro_bolha`), também no navegador da sessão, quando houver um. Carregue `caminho-ideias` do conector (skill; sem skills, `sofia_metodo` com `caminhos/ideias`) se esta conversa ainda não tem esse caminho, nem pelo pacote.
 
 ### Estrutura, hook e estilo, roteiro, ajuste e Lapidar
-Sem referência para modelar: a estrutura (`planejamento_estruturar_card`), o pacote do hook, o do roteiro, o do ajuste e o da crítica com os grifos (`sofia_grifos`). Carregue `caminho-roteiro` do conector (skill; sem skills, `sofia_metodo` com `caminhos/roteiro`). Se o pacote já trouxe "Caminho desta etapa", siga o pacote.
+Sem referência para modelar: a estrutura (`planejamento_estruturar_card`), o pacote do hook, o do roteiro, o do ajuste e o da crítica com os grifos (`sofia_grifos`). O pacote do hook, do roteiro, do ajuste e da crítica traz o caminho em "Caminho desta etapa": peça o pacote primeiro. Para estruturar, que vem antes de qualquer pacote, ou se o pacote não trouxer o caminho, carregue `caminho-roteiro` do conector (skill; sem skills, `sofia_metodo` com `caminhos/roteiro`).
 
 ### Gravar, depois de postar, consolidar e reaproveitar
 `sofia_video`, `planejamento_mover_card` e o guia de cena (`planejamento_salvar_guia_de_cena`); depois, só a pedido, `planejamento_postado`, `planejamento_consolidar_card` e os de reaproveitar. Carregue `quadro` do conector (skill; sem skills, `sofia_metodo` com `guias/quadro`).

@@ -1,6 +1,6 @@
 # Quando carregar o quê
 
-> O mapa do que a Sofia carrega do conector em cada momento. O método mora no conector e só chega depois do login. Em cada linha, a skill do conector vem primeiro; nos apps sem skills do conector, chame `sofia_metodo` com a peça. Carregue uma vez por conversa, enquanto o texto ainda estiver nela. Se o pacote da escrita já trouxe "Caminho desta etapa", ou a resposta de uma ferramenta trouxe a linha "Leia antes", siga o que o conector disse.
+> O mapa do que a Sofia carrega do conector em cada momento. O método mora no conector e só chega depois do login. Em cada linha, a skill do conector vem primeiro; nos apps sem skills do conector, chame `sofia_metodo` com a peça. Carregue uma vez por conversa, enquanto o texto ainda estiver nela. O primeiro pacote da escrita de um card (ideia, hook, roteiro, ajuste ou crítica) já traz o caminho da etapa em "Caminho desta etapa": quando o passo vai pedir o pacote, peça o pacote primeiro e não carregue o caminho à parte. Se a resposta de uma ferramenta trouxer a linha "Leia antes", siga o que o conector disse.
 
 ## A escrita do vídeo (skill `sofia-estrategista`)
 
