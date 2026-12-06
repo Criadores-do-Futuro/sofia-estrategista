@@ -36,7 +36,17 @@ AGENTES_DA_SOFIA = {'estrategista-de-ideias', 'especialista-em-bolha', 'pesquisa
                     'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura',
                     'revisor-de-fatos', 'critico'}
 AGENTES_DE_VENDAS = {'cacador-de-fruta-baixa', 'preparador-de-reuniao', 'quebrador-de-objecoes'}
-ESCRITORES = {'redator-de-hook', 'roteirista'}
+# O modelo e o esforço de cada agente (2.9.0): quem escreve o texto principal vai no opus, quem confere e
+# pesquisa no sonnet, e as listas fixas no haiku. Quem escolhe é o plugin, nunca o aluno; nada de fable, que
+# pode cobrar uso à parte. O SKILL.md não leva model nem effort: o envio pelo claude.ai recusa esses campos.
+ROTA_DOS_AGENTES = {
+    **{n: ('opus', 'high') for n in ('redator-de-hook', 'roteirista', 'critico', 'diretor')},
+    **{n: ('sonnet', 'medium') for n in (
+        'pesquisador', 'estrategista-de-ideias', 'especialista-em-bolha', 'revisor-de-estrutura', 'revisor-de-fatos',
+        'revisor-de-hook', 'revisor-de-voz', 'preparador-de-reuniao', 'quebrador-de-objecoes', 'enriquecedor',
+        'analista-de-edicao', 'analista-de-estilo')},
+    **{n: ('haiku', 'low') for n in ('revisor-o-que-nao-fazer', 'cacador-de-fruta-baixa')},
+}
 PROIBIDAS_AOS_AGENTES = {'Write', 'Edit', 'NotebookEdit', 'Bash', 'PowerShell', 'Agent'}
 # Teste da loja: expressões recusadas em descrição de plugin, skill, comando e agente.
 LOJA = re.compile(
@@ -105,6 +115,19 @@ class CabecalhosTest(unittest.TestCase):
                 self.assertIsInstance(dados['description'], str)
                 self.assertLessEqual(set(dados), CAMPOS_DE_AGENTE)
 
+    def test_cada_agente_tem_modelo_e_esforco_da_rota(self):
+        agentes = {a.stem for a in (ROOT / 'agents').glob('*.md')}
+        self.assertEqual(agentes, set(ROTA_DOS_AGENTES))
+        for nome in sorted(agentes):
+            with self.subTest(agente=nome):
+                dados = cabecalho(ROOT / 'agents' / f'{nome}.md')
+                self.assertEqual((dados.get('model'), dados.get('effort')), ROTA_DOS_AGENTES[nome])
+                self.assertNotIn('fable', str(dados.get('model')))
+        for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+            with self.subTest(skill=skill.parent.name):
+                self.assertNotIn('model', cabecalho(skill))
+                self.assertNotIn('effort', cabecalho(skill))
+
     def test_agentes_da_sofia_herdam_o_conector_e_nao_gravam(self):
         for nome in sorted(AGENTES_DA_SOFIA | AGENTES_DE_VENDAS):
             with self.subTest(agente=nome):
@@ -113,8 +136,7 @@ class CabecalhosTest(unittest.TestCase):
                 proibidas = {t.strip() for t in dados['disallowedTools'].split(',')}
                 self.assertLessEqual(PROIBIDAS_AOS_AGENTES, proibidas)
                 self.assertIs(dados['omitClaudeMd'], True)
-                self.assertEqual(dados['model'], 'inherit')
-                self.assertEqual(dados['effort'], 'high' if nome in ESCRITORES else 'medium')
+                self.assertEqual((dados['model'], dados['effort']), ROTA_DOS_AGENTES[nome])
                 self.assertIsInstance(dados['maxTurns'], int)
 
     def test_descricoes_passam_no_teste_da_loja(self):

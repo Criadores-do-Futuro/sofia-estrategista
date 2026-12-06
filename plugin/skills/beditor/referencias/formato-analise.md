@@ -364,8 +364,7 @@ tenha o plano aberto como retorno quando falhar.
 
 # O hook do formato `analise`
 
-Decisão do dono em 2026-09-13, e ela contraria o que `hook.md` prescreve para os
-outros formatos:
+Decisão do dono em 2026-09-13, diferente do hook dos outros formatos:
 
 > "eu pedi estilo análise, então o hook visual vai ficar apenas 3 segundos, e vai
 > ser uma coisa que chame atenção, como «GTA VI É SÓ UM GTA V COM MODS»"
@@ -373,10 +372,10 @@ outros formatos:
 **No `analise` o hook é a provocação, não a promessa.** É a queixa alheia que o
 vídeo inteiro vai desmontar — a mesma frase que abre o bloco 1 da espinha. Por
 isso ele **casa palavra por palavra com a fala**: o texto entra no segundo em que
-ele diz a frase, e é o teste de alinhamento do `hook.md` cumprido da forma mais
-forte possível.
+ele diz a frase, e o texto na tela fica alinhado com a fala da forma mais forte
+possível.
 
-O que muda em relação a `hook.md`:
+O que muda em relação aos outros formatos:
 
 | | outros formatos | `analise` |
 | --- | --- | --- |

@@ -36,8 +36,8 @@ Fora os arquivos listados abaixo, todos são cópias idênticas da origem (53 da
 **Do bEditor**
 
 - `skills/sofia-editora/SKILL.md`: reescrita na voz da Sofia, com os caminhos do card ao corte, aprender a edição, estilos e motion, ligada ao conector.
-- `skills/sofia-editora/references/direcao.md` e `formatos-sofia.md`: as fichas do método agora vêm no plugin.
-- `scripts/localizar_sofia.py`: sem `--acervo`, procura em `SOFIA_ACERVO_DIR`, depois em `BEDITOR_SOFIA_DIR`, depois nas fichas da skill `sofia-estrategista`.
+- `skills/sofia-editora/references/direcao.md` e `formatos-sofia.md`: as fichas do método vieram para o plugin. Desde a 2.9.0 elas moram só no conector (a skill `caminho-edicao`).
+- `scripts/localizar_sofia.py`: sem `--acervo`, procura em `SOFIA_ACERVO_DIR`, depois em `BEDITOR_SOFIA_DIR`, depois nas fichas da skill `sofia-estrategista`. Desde a 2.9.0, sem acervo, diz quais peças pedir ao `sofia_metodo`.
 - `scripts/analisar_referencias_estilo.py`: caminho novo de `analisar_quadros.py`.
 - `.claude-plugin/marketplace.json` (marketplace `sofia-editora`), `.codex-plugin/plugin.json` (skills e conector) e `.agents/plugins/marketplace.json` (marketplace `sofia-editora-local`).
 - `.gitignore`, `.cloudignore` e `.npmignore`: somadas as regras da Sofia (`dist/` e configuração de assistente) e liberados o ícone da pasta .claude-plugin e `schemas/*.schema.json`.
@@ -65,7 +65,7 @@ Mudanças feitas na entrada:
 - Os atalhos `/beditor:...` viraram `/sofia-estrategista-editora:...` em 29 arquivos, inclusive nos testes; `painel/telemetria.py` reconhece os dois nomes, para ler sessões antigas.
 - `projeto.sh` e `publicacao.py` acham as fontes do `motion-vox` dentro do plugin, sem cair para `~/.claude/skills`.
 - `skills/motion-vox/SKILL.md` e `INSTALAR.md`: a skill vem dentro do plugin; o kit de fotografia é opcional (`$ASSETS`).
-- `skills/beditor/referencias/sofia-no-fluxo.md`: sem caminho pessoal; o método vem de `skills/sofia-estrategista/references/`, do `sofia_metodo` ou de `scripts/localizar_sofia.py`.
+- `skills/beditor/referencias/sofia-no-fluxo.md`: sem caminho pessoal; o método vem do `sofia_metodo` (desde a 2.9.0, só pelo conector).
 - `skills/beditor/referencias/legado-local.md`, `docs/beditor-motion.md` e `docs/manual.html`: instalação e atualização pelo plugin junto.
 - `hf.py` e `legenda_hf.py`: o CLI do HyperFrames roda com versão fixa (`hyperframes@0.9.58`, trocável por `BEDITOR_HYPERFRAMES`), como pede o diretório da Anthropic.
 - `setup.py`: o comando de atualizar é `claude plugin update sofia-estrategista-editora@sofia-editora`.
@@ -76,7 +76,7 @@ Quatro testes da origem já falhavam antes da junção e continuam falhando: `te
 
 **Novos**
 
-- `skills/sofia-editora/references/do-card-ao-corte.md` e `aprender-edicao.md`.
+- `skills/sofia-editora/references/do-card-ao-corte.md` (desde a 2.9.0, no conector) e `aprender-edicao.md`.
 - `agents/analista-de-edicao.md`.
 - `commands/editar.md`, `commands/aprender-edicao.md` e `commands/estilos.md`.
 - `docs/diretorios.md`: o que falta para enviar aos diretórios da Anthropic e da OpenAI.

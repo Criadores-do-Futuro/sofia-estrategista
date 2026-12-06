@@ -9,27 +9,25 @@ para transformar o método em decisões de montagem.
 
 ### Onde consultar a Sofia
 
-O método vem no próprio plugin, na skill `sofia-estrategista`
-(`skills/sofia-estrategista/references/`). Com o conector ligado, `sofia_metodo`
-devolve a versão do site, que vale mais. Peça só as peças da lista abaixo que a
-etapa usa, uma vez por conversa, enquanto ainda estiverem nela (depois de um
-resumo da conversa, peça de novo). Se o card já passou pelo
-`sofia_preparar_escrita` nesta conversa, o pacote trouxe o formato, a estrutura
-e os elementos do card, e não é preciso pedir essas de novo. O resumo de uma
-peça não substitui a peça inteira. `scripts/localizar_sofia.py FORMATO`, na
-raiz do plugin, devolve o caminho da ficha e dos princípios. Os caminhos abaixo
-seguem o plugin Sofia antigo; procure o mesmo arquivo em
-`skills/sofia-estrategista/references/`.
+O método mora no conector Sofia Estrategista e só chega depois do login: chame
+`sofia_metodo` com o nome da peça. Peça só as peças da lista abaixo que a etapa
+usa, uma vez por conversa, enquanto ainda estiverem nela (depois de um resumo
+da conversa, peça de novo). Se o card já passou pelo `sofia_preparar_escrita`
+nesta conversa, o pacote trouxe o formato, a estrutura e os elementos do card,
+e não é preciso pedir essas de novo. O resumo de uma peça não substitui a peça
+inteira. `scripts/localizar_sofia.py FORMATO`, na raiz do plugin, diz quais
+peças pedir.
 
-Leia seletivamente, conforme a etapa:
+Peça seletivamente, conforme a etapa:
 
-- `references/principios.md`: intenção e Psicologia Cognitiva do Engajamento;
-- `references/formatos/README.md` e a ficha do formato escolhido: catálogo
-  criativo e regras específicas;
-- `knowledge/arquetipos-nichos-bolhas.md` e a estrutura escolhida em
-  `references/estruturas-de-roteiro/`: ângulo e organização da ideia;
-- `skills/critica/SKILL.md`: pertinência bloco a bloco e troca concreta;
-- `skills/roteiro/SKILL.md`: quando o pedido inclui criar ou reescrever roteiro.
+- `principios`: intenção e Psicologia Cognitiva do Engajamento;
+- `formatos/README` e `formatos/<formato>`: catálogo criativo e regras
+  específicas;
+- `knowledge/arquetipos-nichos-bolhas` e `estruturas-de-roteiro/<estrutura>`:
+  ângulo e organização da ideia;
+- `instrucoes/critica`: pertinência bloco a bloco e troca concreta;
+- `caminho-edicao`: do card ao corte, a direção editorial e os formatos na
+  edição.
 
 Não importe o processo inteiro de criação para uma simples edição. Para take
 gravado, use o método para interpretar e dirigir o que existe. Se a Sofia não

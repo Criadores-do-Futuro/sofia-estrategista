@@ -2,6 +2,7 @@
 name: enriquecedor
 description: 'Pesquisador do bEditor. Recebe o guia de edição e confirma, com pesquisa real, só os momentos marcados com `precisaDeFato` — ficha de paper, ficha de pessoa com licença, número com fonte — e as correções de atribuição. Não dirige, não muda tempo nem tipo. Devolve guia/fatos.json. Use depois do diretor e antes do montar.py. (Caminho legado, sem guia: enriquece um plano.json inteiro — ver a seção final.)'
 model: sonnet
+effort: medium
 tools: WebSearch, WebFetch, Read, Write
 ---
 
