@@ -1,6 +1,6 @@
 # Estruturas de Roteiro
 
-> Cópia da peça `estruturas-de-roteiro/README` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/README`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `estruturas-de-roteiro/README` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/README`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Estruturas testadas para escrita de roteiros virais. Cada uma serve para um tipo diferente de vídeo.
 

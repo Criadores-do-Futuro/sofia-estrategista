@@ -1,6 +1,6 @@
 # Formato: Experimento Social
 
-> Cópia da peça `formatos/experimento-social` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/experimento-social`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `formatos/experimento-social` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `formatos/experimento-social`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 > Eixo **formato de gravação** (COMO se grava). Não confundir com a **estrutura** (a sequência do argumento: `estruturas-de-roteiro/`) nem com o **arquétipo** (o ângulo: `knowledge/arquetipos-nichos-bolhas`). Um roteiro tem os três.
 

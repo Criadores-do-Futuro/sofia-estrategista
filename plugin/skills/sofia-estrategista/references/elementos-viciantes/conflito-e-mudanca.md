@@ -1,6 +1,6 @@
 # Conflito e Mudança
 
-> Cópia da peça `elementos-viciantes/conflito-e-mudanca` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/conflito-e-mudanca`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `elementos-viciantes/conflito-e-mudanca` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `elementos-viciantes/conflito-e-mudanca`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Sem conflito não tem história. Depois do conflito, algo sempre MUDA.**
 

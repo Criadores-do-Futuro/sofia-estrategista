@@ -12,6 +12,7 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 4. Referências (`referencia_*`)
 5. Perfis (`perfil_*`) e portfólio (`portfolio_*`)
 6. Prospecção e vendas (`prospeccao_*` e os textos de venda): skill `sofia-vendas`
+   - Avatares de vídeo (`avatar_*`): skill `sofia-avatar`, com o guia `avatares`
 7. Curso
 8. O que pode mudar
 

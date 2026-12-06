@@ -37,3 +37,4 @@
 | Sem o conector | [references/sem-conector.md](sem-conector.md) |
 | Editar o vídeo gravado ou aprender um estilo de edição | A skill `sofia-editora` |
 | Venda: prospecção, alvos, presentes, reunião, preço, objeção e contrato | A skill `sofia-vendas` |
+| Avatar para os vídeos: fotos, estilos, guardar no site, avatar falando | A skill `sofia-avatar` |

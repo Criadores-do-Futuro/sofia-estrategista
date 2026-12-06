@@ -1,6 +1,6 @@
 # Estrutura IHC
 
-> Cópia da peça `estruturas-de-roteiro/ihc` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/ihc`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `estruturas-de-roteiro/ihc` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `estruturas-de-roteiro/ihc`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 **Identificação → História → Conteúdo.**
 

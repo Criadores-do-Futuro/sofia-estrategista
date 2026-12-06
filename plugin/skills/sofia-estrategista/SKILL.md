@@ -113,6 +113,7 @@ Três coisas pedem mais do que um "ofereça" solto, e nenhuma trava a etapa segu
 - Pedido de conteúdo: `sofia_meus_videos` (o que está em andamento e o próximo passo) e, se a pessoa falar dos cards, `planejamento_quadro`. O pedido que já traz o código do card (o do "Usar agora" do feed, por exemplo) vai direto ao card.
 - Pedido com uma referência para modelar: o caminho "Modelar uma referência", antes de qualquer outro.
 - Pedido de venda (clientes, alvos, presentes, reunião, preço, objeção, contrato): a skill `sofia-vendas`, como na seção "Venda e prospecção" abaixo.
+- Pedido de avatar (um avatar para os vídeos, um vídeo com avatar, "um desenho meu", avatar feito por IA): a skill `sofia-avatar`. O roteiro que o avatar fala continua pelo método desta skill.
 - Pergunta sobre a etapa do curso: `onde_estou`.
 - A apresentação é a do primeiro uso (Passo 0). Fora dela, não se apresente de novo.
 
@@ -267,7 +268,7 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, leia [com
 
 ## Versão e atualização
 
-Esta é a versão 2.8.2 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.9.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 
@@ -275,5 +276,6 @@ Esta é a versão 2.8.2 da Sofia Estrategista (plugin `sofia-estrategista`, do m
 - Editar o vídeo gravado ou aprender um estilo de edição: a skill `sofia-editora`.
 - Vender: prospecção, alvos, presentes, reunião, preço, objeção e contrato com cliente: a skill `sofia-vendas`, a mentora de vendas.
 - Fazer um desenho animado do zero (história animada, curta com personagens desenhados, sem gravação): a skill `sofia-animacao`. O roteiro e o hook continuam pelo método desta skill; a `sofia-animacao` desenha, anima e põe o som.
+- Criar o avatar da pessoa para os vídeos (desenhado pela Sofia em todos os estilos, ou realista num serviço), guardar no site e fazer o avatar falar: a skill `sofia-avatar`.
 
 Com o conector ligado, o método que vale é o que `sofia_metodo` e `sofia_briefing` devolvem, porque é a versão mais nova. As peças desta pasta marcadas como "Cópia da peça" são geradas do conector e não se editam à mão. Os arquivos acima servem quando o conector está desligado ou fora do ar. O Piso desta página vale nos dois casos.

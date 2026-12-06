@@ -1,6 +1,6 @@
 # Storyboard: o quadro de cada cena
 
-> Cópia da peça `storyboard` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `storyboard`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `storyboard` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `storyboard`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 O storyboard é o guia de cena com um desenho. Para cada parte do roteiro, a Sofia diz como a câmera pega a cena, e o site desenha o quadro: a tela do celular em pé (9:16), com as linhas dos terços, a área que a interface do app cobre e um esboço a lápis da pessoa, do objeto ou do lugar no enquadramento pedido. Quem grava é leigo: o quadro mostra o que o texto sozinho não mostra. Grava com `planejamento_salvar_guia_de_cena` (o nome antigo continua), uma cena para cada parte com fala.
 

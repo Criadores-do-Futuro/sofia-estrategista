@@ -1,6 +1,6 @@
 # Exemplos Analisados: Tela Verde
 
-> Cópia da peça `exemplos-analisados/tela-verde` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/tela-verde`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `exemplos-analisados/tela-verde` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/tela-verde`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 ## Exemplo 1: Lady Gaga (Bullying na Faculdade)
 

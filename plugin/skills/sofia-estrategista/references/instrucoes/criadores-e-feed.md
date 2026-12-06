@@ -1,6 +1,6 @@
 # Criadores de referência e o feed da semana
 
-> Cópia da peça `instrucoes/criadores-e-feed` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/criadores-e-feed`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/criadores-e-feed` do método (gerada do webapp, método 931cac9eb622). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/criadores-e-feed`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Vale para quatro pedidos do aluno: achar criadores que viralizam no nicho dele, escolher quais monitorar,
 montar o feed da semana com os vídeos mais vistos desses criadores e deixar o feed se atualizar sozinho.
