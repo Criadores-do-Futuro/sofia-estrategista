@@ -512,7 +512,6 @@ class PesquisaNoNavegadorTest(unittest.TestCase):
         self.assertIn('nunca pede, digita nem lê senha', texto)
 
 
-
 class MenosChamadasTest(unittest.TestCase):
     """O começo da conversa lê menos (2.8.1): onde a pessoa usa a Sofia vem do onde_estou sem a lista de clientes."""
 
