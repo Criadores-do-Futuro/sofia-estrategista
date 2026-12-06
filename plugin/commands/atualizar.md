@@ -2,7 +2,7 @@
 description: Atualiza a Sofia Estrategista para a versão mais nova, pelo caminho do app em que a pessoa está.
 ---
 
-Use a skill `sofia-estrategista`. A versão desta skill está na seção "Versão e atualização" dela. A versão mais nova aparece no começo das instruções do conector e no `onde_estou`. Se as duas forem iguais, diga em uma frase que a Sofia já está na versão mais nova e pare. Sem o conector, não dá para comparar: siga direto para o caminho do app.
+Use a skill `sofia-estrategista`. A versão desta skill está na seção "Versão e atualização" dela. A versão mais nova aparece no começo das instruções do conector e no `onde_estou` (chame com `clientes: false`, que não lê os clientes). Se as duas forem iguais, diga em uma frase que a Sofia já está na versão mais nova e pare. Sem o conector, não dá para comparar: siga direto para o caminho do app.
 
 Descubra em que app a pessoa está. Se não der para saber, pergunte em uma frase. Mostre só o caminho desse app:
 
