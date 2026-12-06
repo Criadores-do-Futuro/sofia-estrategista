@@ -1,11 +1,13 @@
 """O feed de inspiração que se atualiza sozinho (2.7.0): o caminho da skill, o atalho e o pedido da tarefa.
 
-A tarefa mora no app da pessoa (Claude, Claude Code, Codex, ChatGPT); o site só guarda o que ficou agendado. O
-pedido da tarefa é o mesmo na skill e na peça instrucoes/criadores-e-feed do método (o espelho do webapp), para a
-tarefa rodar igual com e sem o plugin.
+A tarefa mora no app da pessoa (Claude, Claude Code, Codex, ChatGPT); o site só guarda o que ficou agendado. Desde a
+2.9.0 o caminho do feed mora no conector (skill referencias, ou a peça guias/referencias do sofia_metodo, que traz caminhos/feed): o plugin guarda
+o atalho. Com SOFIA_WEBAPP apontando para um checkout do site, o caminho é conferido lá, e o pedido da tarefa é o
+mesmo no caminho e na peça instrucoes/criadores-e-feed, para a tarefa rodar igual com e sem o plugin.
 """
 from __future__ import annotations
 
+import os
 import re
 import unittest
 from pathlib import Path
@@ -13,9 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'plugin'
 SKILL = ROOT / 'skills' / 'sofia-estrategista'
 REFERENCIAS = SKILL / 'references'
-CAMINHO = REFERENCIAS / 'caminho-feed.md'
 COMANDO = ROOT / 'commands' / 'feed-automatico.md'
-PECA = REFERENCIAS / 'instrucoes' / 'criadores-e-feed.md'
+SITE = Path(os.environ['SOFIA_WEBAPP'], 'src/content/sofia') if os.environ.get('SOFIA_WEBAPP') else None
+CAMINHO = SITE / 'caminhos' / 'feed.md' if SITE else None
+PECA = SITE / 'instrucoes' / 'criadores-e-feed.md' if SITE else None
 
 
 def ler(arquivo: Path) -> str:
@@ -52,11 +55,15 @@ class AtalhoTest(unittest.TestCase):
         skill = ler(SKILL / 'SKILL.md')
         passo3 = skill.split('## Passo 3', 1)[1].split('\n## ', 1)[0]
         self.assertIn('### Feed de inspiração\n', passo3)
-        self.assertIn('leia [caminho-feed](references/caminho-feed.md) inteiro', passo3)
-        self.assertIn('caminho-feed.md', ler(REFERENCIAS / 'indice.md'))
-        self.assertIn('`referencia_agendar_feed`', ler(REFERENCIAS / 'conector.md'))
+        secao = passo3.split('### Feed de inspiração\n', 1)[1].split('\n### ', 1)[0]
+        self.assertIn('Carregue `referencias` do conector', secao)
+        self.assertIn('`guias/referencias`', secao)
+        self.assertIn('`referencia_agendar_feed`', secao)
+        self.assertIn('`guias/referencias`', ler(REFERENCIAS / 'indice.md'))
+        self.assertFalse((REFERENCIAS / 'caminho-feed.md').exists())
 
 
+@unittest.skipUnless(SITE, 'sem SOFIA_WEBAPP: o caminho do feed mora no site')
 class CaminhoTest(unittest.TestCase):
     def setUp(self):
         self.texto = ler(CAMINHO)
@@ -124,7 +131,7 @@ class SemMaterialDoCursoTest(unittest.TestCase):
     """O repositório é público: o feed não traz preço, aula nem fala da equipe do curso."""
 
     def test_sem_material_pago(self):
-        for arquivo in (CAMINHO, COMANDO):
+        for arquivo in (COMANDO,):
             texto = ler(arquivo)
             with self.subTest(arquivo=arquivo.name):
                 self.assertNotIn('R$', texto)

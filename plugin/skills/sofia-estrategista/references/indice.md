@@ -1,40 +1,58 @@
-# Onde está o resto: o mapa dos arquivos de referência
+# Quando carregar o quê
 
-> O mapa completo da seção "Onde está o resto" do SKILL.md: quando ler cada arquivo desta pasta. Leia quando precisar de um arquivo que o SKILL.md ou o caminho da tarefa não citam. Com o conector ligado, o método que vale é o que `sofia_metodo` e `sofia_briefing` devolvem. Os links apontam para arquivos desta pasta.
+> O mapa do que a Sofia carrega do conector em cada momento. O método mora no conector e só chega depois do login. Em cada linha, a skill do conector vem primeiro; nos apps sem skills do conector, chame `sofia_metodo` com a peça. Carregue uma vez por conversa, enquanto o texto ainda estiver nela. O primeiro pacote da escrita de um card (ideia, hook, roteiro, ajuste ou crítica) já traz o caminho da etapa em "Caminho desta etapa": quando o passo vai pedir o pacote, peça o pacote primeiro e não carregue o caminho à parte. Se a resposta de uma ferramenta trouxer a linha "Leia antes", siga o que o conector disse.
+
+## A escrita do vídeo (skill `sofia-estrategista`)
+
+| Quando | Skill do conector | Sem skills: `sofia_metodo` com |
+|---|---|---|
+| Começo da conversa, antes da primeira ferramenta `sofia_` | `sofia` | `guias/sofia` |
+| Antes do primeiro texto fora de um card (o pacote da escrita já traz o resumo) | (só a peça) | `sem-slop` |
+| Modelar uma referência | `caminho-modelar` | `caminhos/modelar` |
+| Ideias de vídeo, brainstorm e pesquisa (do assunto e da bolha) | `caminho-ideias` | `caminhos/ideias` |
+| Estrutura, hook e estilo, roteiro, ajuste e Lapidar | `caminho-roteiro` | `caminhos/roteiro` |
+| A equipe onde não há agentes, e o Codex | `equipe-sem-agentes` | `caminhos/passadas` |
+| O quadro e os cards (ferramentas `planejamento_`) | `quadro` | `guias/quadro` |
+| Gravar, guia de cena, depois de postar, consolidar e reaproveitar | `quadro` | `guias/quadro` |
+| Analisar vídeo ou perfil, portfólio e evolução (ferramentas `perfil_` e `portfolio_`) | `perfis` | `guias/perfis` e `instrucoes/ler-videos` |
+| A biblioteca de referências e o feed (ferramentas `referencia_`) | `referencias` | `guias/referencias` |
+| O cérebro e aprender com a pessoa (ferramentas `cerebro_`) | `cerebro` | `guias/cerebro` |
+| Guardar e usar comentários de vídeo | `cerebro` | `guias/cerebro` |
+| A voz da pessoa | (só a peça) | `instrucoes/estilo` |
+| Resposta no chat, legenda ou análise, antes de entregar | (só a peça) | `checklist/entrega` |
+| Qualquer outra peça do método | (só a peça) | `lista`, para ver os nomes |
+
+## A venda (skill `sofia-vendas`)
+
+| Quando | Skill do conector | Sem skills: `sofia_metodo` com |
+|---|---|---|
+| Antes da primeira ferramenta de venda | `vendas` | `guias/vendas` |
+| Escolher quem abordar, a mensagem, o presente e o acompanhamento | (só a peça) | `vendas/prospeccao` |
+| Conexão, identificação, objeções, preço e contrato, em palavras simples | (só a peça) | `vendas/conduzir` |
+| Escrever ou revisar uma abordagem | `venda-identificacao-e-urgencia` | `vendas/identificacao-e-urgencia` |
+| Marcar, preparar ou ensaiar a reunião | `venda-conduzir-a-reuniao` | `vendas/conduzir-a-reuniao` |
+| Montar a proposta ou o plano | `venda-montar-a-oferta` | `vendas/montar-a-oferta` |
+| Falar de preço ou orçar | `venda-cobrar-mais` | `vendas/cobrar-mais` |
+| Objeção, "vou pensar" ou cliente que sumiu | `venda-objecoes-e-sumiu` | `vendas/objecoes-e-sumiu` |
+| Cliente que já fechou: renovar, pedir indicação, subir o preço | `venda-renovar-indicar-e-crescer` | `vendas/renovar-indicar-e-crescer` |
+
+## A edição (skill `sofia-editora`)
+
+| Quando | Skill do conector | Sem skills: `sofia_metodo` com |
+|---|---|---|
+| Do card ao corte, a direção editorial e os formatos na edição | `caminho-edicao` | `caminho-edicao` |
+| O formato e a estrutura do card | (só a peça) | `formatos/<formato>` e `estruturas-de-roteiro/<estrutura>` |
+
+## O avatar (skill `sofia-avatar`)
+
+| Quando | Skill do conector | Sem skills: `sofia_metodo` com |
+|---|---|---|
+| Antes da primeira ferramenta `avatar_` (guardar, listar, ver, mudar e apagar os avatares) | `avatares` | `guias/avatares` |
+
+## O que fica no plugin
 
 | Quando | Leia |
 |---|---|
-| Modelar uma referência (o card com referência: o texto dela com só as partes que mudam trocadas), passo a passo | [references/caminho-modelar.md](caminho-modelar.md) |
-| Ideias de vídeo e pesquisa (o brainstorm, com a pesquisa da bolha no navegador), passo a passo | [references/caminho-ideias.md](caminho-ideias.md) |
-| O pacote e o selo, estrutura, hook e estilo, roteiro, ajuste e lapidar, passo a passo | [references/caminho-roteiro.md](caminho-roteiro.md) |
-| Gravar, guia de cena, depois de postar, consolidar no cérebro e reaproveitar, passo a passo | [references/caminho-gravar.md](caminho-gravar.md) |
-| Analisar vídeo ou perfil, portfólio e ranking e evolução do perfil, passo a passo | [references/caminho-perfil-e-clientes.md](caminho-perfil-e-clientes.md) |
-| O feed de inspiração: atualizar agora e deixar automático numa tarefa agendada, passo a passo | [references/caminho-feed.md](caminho-feed.md) |
-| Guardar no cérebro, e o que muda de perfil para perfil | [references/aprender-com-a-pessoa.md](aprender-com-a-pessoa.md) |
-| Guardar e usar comentários de vídeo | [references/comentarios-de-video.md](comentarios-de-video.md) |
-| Mapa completo das ferramentas do conector | [references/conector.md](conector.md) |
-| A equipe onde não há agentes, e o Codex | [references/passadas.md](passadas.md) |
-| As regras com código de cada papel, e as que o código confere | [references/cartas.md](cartas.md) |
-| Explicar um termo para a pessoa | [references/glossario.md](glossario.md) |
-| Propor ideias | [references/modelo-de-ideia.md](modelo-de-ideia.md) |
-| Qualquer texto, antes de entregar | [references/piso.md](piso.md), [references/sem-cara-de-ia.md](sem-cara-de-ia.md), [references/linguagem-simples.md](linguagem-simples.md) |
-| Escrever o roteiro falado | [references/instrucoes/roteiro.md](instrucoes/roteiro.md), [references/como-escrever-bem.md](como-escrever-bem.md), [references/linguagem-simples.md](linguagem-simples.md), [references/voz-do-aluno.md](voz-do-aluno.md) |
-| A voz da pessoa no texto | [references/voz-do-aluno.md](voz-do-aluno.md) |
-| Furar bolha: bolha, tema, escorregador e comentários | [references/furar-bolha.md](furar-bolha.md) |
-| Intenção de comando: os três pilares, a semente e a chamada | [references/intencao-de-comando.md](intencao-de-comando.md) |
-| Hook: as duas perguntas, os quatro erros, a fala, o texto na tela e a abertura | [references/fazer-hook.md](fazer-hook.md), [references/knowledge/hooks-que-funcionam.md](knowledge/hooks-que-funcionam.md) |
-| Zona de fixação: os segundos depois do hook, a promessa e a prova | [references/zona-de-fixacao.md](zona-de-fixacao.md) |
-| Pesquisa e checagem de fatos | [references/fatos-e-fontes.md](fatos-e-fontes.md) |
-| Pesquisa sem busca nem conector, por prints | [references/pesquisa-manual.md](pesquisa-manual.md) |
-| Escolher o formato | [references/formatos/README.md](formatos/README.md) e o arquivo do formato |
-| Escolher a estrutura | [references/estruturas-de-roteiro/README.md](estruturas-de-roteiro/README.md) e o arquivo da estrutura |
-| Elementos viciantes | [references/elementos-viciantes/README.md](elementos-viciantes/README.md) e o arquivo de cada elemento |
-| Exemplos de roteiro anotados, por formato | `references/exemplos-analisados/` |
-| Princípios do método | [references/principios.md](principios.md), [references/knowledge/principios-exemplos.md](knowledge/principios-exemplos.md), [references/regras-universais.md](regras-universais.md) |
-| Crítica, grifos e ajustes | [references/instrucoes/critica.md](instrucoes/critica.md), [references/diagnostico.md](diagnostico.md) |
-| Analisar vídeo ou perfil | [references/instrucoes/ler-videos.md](instrucoes/ler-videos.md) |
-| Aprender a voz da pessoa | [references/instrucoes/estilo.md](instrucoes/estilo.md) |
-| Sem o conector | [references/sem-conector.md](sem-conector.md) |
-| Editar o vídeo gravado ou aprender um estilo de edição | A skill `sofia-editora` |
-| Venda: prospecção, alvos, presentes, reunião, preço, objeção e contrato | A skill `sofia-vendas` |
-| Avatar para os vídeos: fotos, estilos, guardar no site, avatar falando | A skill `sofia-avatar` |
+| O modo da Sofia neste lugar (ligada, só quando chamada, desligada) | [interruptor.md](interruptor.md) |
+| A Sofia ainda não se apresentou aqui | [primeiro-uso.md](primeiro-uso.md) |
+| Sem o conector, ou com ele fora do ar | [sem-conector.md](sem-conector.md) |

@@ -40,11 +40,11 @@ Conte em até três linhas o que está pronto e o que falta antes de começar.
 
 ## Caminho 1: editar um vídeo gravado (do card ao corte)
 
-Os detalhes de cada etapa estão em [references/do-card-ao-corte.md](references/do-card-ao-corte.md).
+O passo a passo de cada etapa, a direção editorial (cortes, J-cut e L-cut, legenda, lettering) e os formatos na edição moram no conector. Antes de começar, carregue `caminho-edicao` do conector (skill; sem skills, `sofia_metodo` com `caminho-edicao`), como a skill `sofia-estrategista` explica em "Como carregar do conector". Sem o conector, siga o modo mínimo de [../sofia-estrategista/references/sem-conector.md](../sofia-estrategista/references/sem-conector.md): a edição funciona com os scripts e o editor, mas sem o método do curso.
 
 1. **Ler o card.** Com o conector: `planejamento_quadro` para achar o card, `sofia_video` para o formato, a estrutura, o hook, o roteiro escolhido e a lista de gravação, e `planejamento_gravar` para o roteiro pronto. O roteiro é o mapa da edição: onde o hook abre, onde a promessa é paga, onde vira, como termina. Sem o conector, peça o roteiro ou parta da fala gravada.
 2. **Formato e estrutura escolhidos pela pessoa.** Se o card já tem, use. Se não tem, ofereça opções do método e espere a escolha. Nunca invente uma.
-3. **Carregar o método do formato.** Com o conector, `sofia_metodo` com `formatos/<formato>` e a estrutura. Sem ele, `python3 "$RAIZ/scripts/localizar_sofia.py" <formato>` devolve a ficha e os princípios que vêm no plugin. Leia também [references/direcao.md](references/direcao.md) e [references/formatos-sofia.md](references/formatos-sofia.md).
+3. **Carregar o método do formato.** `sofia_metodo` com `formatos/<formato>` e `estruturas-de-roteiro/<estrutura>`. `python3 "$RAIZ/scripts/localizar_sofia.py" <formato>` diz quais peças pedir ao `sofia_metodo` (ou acha as fichas num acervo seu, com `--acervo`).
 4. **Escolher o estilo.** Mostre a biblioteca (capa e descrição de cada estilo), sugira o que combina com o formato e respeite "sem estilo". Carregue o guia escolhido. Veja o Caminho 3.
 5. **Entender o bruto.** Inventário, transcrição, erros, repetições, respiros e o que cada take mostra. Pranchas do bruto quando a imagem importa para o corte.
 6. **Planejar por momento.** Um plano editorial v1 ([../../docs/contrato-editorial.md](../../docs/contrato-editorial.md)): origem, posição, fala protegida, legenda separada de lettering, o bloco da estrutura que cada trecho cumpre, imagem, som e o porquê. Cada regra de estilo aplicada cita a observação do guia. Valide com `python3 "$RAIZ/scripts/validar_plano_editorial.py" PLANO.json` até zero erro. Mostre à pessoa uma tabela curta (momento, o que acontece, por quê) antes de montar.
@@ -77,7 +77,7 @@ Siga [references/motion.md](references/motion.md) e `motion/README.md` na raiz: 
 
 ## Aprender com a pessoa
 
-Gosto de edição também se aprende, e só vira regra para as próximas edições quando a pessoa pede para lembrar ou dá uma instrução explícita ("lembra que...", "sempre faça...", "guarda isso"). Aprovar ou recusar um corte, uma legenda, um zoom ou uma trilha, solto, vale só para esta edição: no máximo uma vez por conversa, pergunte "Quer que eu lembre disso nas próximas?". Quando ela pedir, guarde na hora e avise em uma linha o que anotou (com o conector, o link do site para ver, editar e apagar):
+Gosto de edição também se aprende, e só vira regra para as próximas edições quando a pessoa pede para lembrar ou dá uma instrução explícita ("lembra que...", "sempre faça...", "guarda isso"). Aprovar ou recusar um corte, uma legenda, um zoom ou uma trilha, solto, vale só para esta edição. Uma vez por conversa, no máximo, ofereça guardar para as próximas. Quando ela pedir, guarde na hora e avise em uma linha o que anotou (com o conector, o link do site para ver, editar e apagar):
 
 - se é um gosto dela (por exemplo, "legenda discreta, sem música no dinamismo"), grave com `cerebro_preferencia`, como na skill `sofia-estrategista`;
 - se é uma correção de um estilo da biblioteca, grave numa versão nova do guia.
@@ -93,10 +93,9 @@ Quando a pessoa pedir, uma referência analisada também pode ir para o site com
 
 | Quando | Leia |
 |---|---|
-| Do card ao projeto salvo, etapa por etapa | [references/do-card-ao-corte.md](references/do-card-ao-corte.md) |
+| Do card ao projeto salvo, etapa por etapa | `caminho-edicao` do conector (sem skills, `sofia_metodo` com `caminho-edicao`) |
 | Aprender a edição de uma referência | [references/aprender-edicao.md](references/aprender-edicao.md), [references/estilo.md](references/estilo.md) |
-| Cortes, J-cut e L-cut, legenda, lettering | [references/direcao.md](references/direcao.md) |
-| Formato e edição | [references/formatos-sofia.md](references/formatos-sofia.md) e a ficha do formato |
+| Cortes, J-cut e L-cut, legenda, lettering, formato e edição | `caminho-edicao` do conector e a peça do formato (`sofia_metodo` com `formatos/<formato>`) |
 | CapCut e DaVinci | [references/editores.md](references/editores.md) e os documentos `docs/ponte-*.md` na raiz |
 | Motion, 3D e animação | [references/motion.md](references/motion.md) |
 | O contrato do plano editorial | `docs/contrato-editorial.md` na raiz |

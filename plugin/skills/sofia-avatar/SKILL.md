@@ -89,7 +89,8 @@ lado, cabeça inclinada): use antes de fazer o avatar falar.
 
 ## Passo 6. Guardar no site
 
-Com o conector ligado, leia o guia `avatares` uma vez na conversa e chame `avatar_salvar` com um item por
+Com o conector ligado, carregue `avatares` do conector uma vez na conversa (nos apps sem skills do conector,
+`sofia_metodo` com `guias/avatares`) e chame `avatar_salvar` com um item por
 estilo escolhido: `nome` (ex.: "Ana, flat"), `tipo: "codigo"`, `estilo`, `origem`, `ficha`, `receita` e
 `enviarImagem: true`. A resposta traz um comando por avatar, com um link que vale 15 minutos:
 

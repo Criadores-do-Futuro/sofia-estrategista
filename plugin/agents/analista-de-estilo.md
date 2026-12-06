@@ -2,6 +2,7 @@
 name: analista-de-estilo
 description: Lê as folhas de contato produzidas por scripts/aprender.py e escreve o que a máquina não consegue medir — o que cada grupo visual é, como a luz chega, que tipografia aparece, que movimento se repete, e em que momento da fala usar cada grupo. Use depois de rodar aprender.py sobre uma pasta de frames de referência.
 model: sonnet
+effort: medium
 tools: Read, Glob, Write
 ---
 
