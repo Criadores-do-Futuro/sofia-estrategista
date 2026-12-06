@@ -20,11 +20,12 @@ Sem o conector: leia `skills/sofia-estrategista/references/cartas.md` na pasta d
 
 ## 2. Escrever
 
-- **Roteiro:** cada versão com estrutura ou abordagem diferente, com começo, meio e fim, e uma linha dizendo o foco dela. Cada uma desce pelo escorregador: abertura nas palavras da bolha, transição pelo ponto em comum, fechamento com a semente do card e a chamada combinada.
+- **Roteiro, sem referência para modelar:** cada versão com estrutura ou abordagem diferente, com começo, meio e fim, e uma linha dizendo o foco dela. Cada uma desce pelo escorregador: abertura nas palavras da bolha, transição pelo ponto em comum, fechamento com a semente do card e a chamada combinada.
 - O campo hook leva só a fala do hook escolhido; o comoAbre leva o que aparece nos primeiros 2 a 3 segundos e o texto na tela. Logo depois do hook vem a zona de fixação: de 2 a 4 frases que confirmam a promessa e mostram uma prova da pesquisa ou um exemplo que a pessoa viveu.
 - Comentário guardado entra como fala do criador, sem aspas e sem metalinguagem, com as palavras o mais perto possível do original. Diga, fora do roteiro, de onde veio cada trecho.
 - Presença e capricho vão para a lista de gravação, junto do roteiro.
 - **Ajuste:** mude só o trecho pedido; o resto fica palavra por palavra. Nunca encurte nem resuma sem a pessoa pedir.
+- **Com referência para modelar** (o briefing diz "o card modela esta" na seção das referências ligadas): a referência é o molde. Escreva UMA versão: o texto dela, frase por frase, com o hook, a estrutura, a ordem, o ritmo, o tipo de cada frase e o tamanho dela, e troque só as `{variáveis}` pelo que serve ao card (a base, a pesquisa, as notas da conversa). O que é do autor original (produto, nome, caso, número, frase, lugar) vira o equivalente da pessoa ou sai, e nunca aparece como dela. Nenhuma `{chave}` sobra. A regra das versões diferentes vale só sem referência. No ajuste de um roteiro modelado, o que não foi pedido continua igual à referência.
 
 ## 3. Conferir o que é de código
 

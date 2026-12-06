@@ -71,6 +71,7 @@ TEXTOS_NOVOS = [
     ROOT / 'commands' / 'vendas.md',
     ROOT / 'commands' / 'feed-automatico.md',
     REFERENCIAS / 'caminho-feed.md',
+    REFERENCIAS / 'caminho-modelar.md',
     VENDAS / 'SKILL.md',
     VENDAS / 'agents/openai.yaml',
     *(VENDAS / 'references' / f'{n}.md' for n in ('prospeccao', 'caminho-da-venda', 'conduzir-a-conversa')),
@@ -78,7 +79,7 @@ TEXTOS_NOVOS = [
 # O detalhe que saiu do SKILL.md para ele entrar leve no contexto: o texto de antes, movido sem reescrever, em
 # arquivos escritos à mão (fora do espelho). Os links destes arquivos são relativos à pasta references/.
 DETALHE_DA_SKILL = [REFERENCIAS / f'{n}.md' for n in (
-    'caminho-ideias', 'caminho-roteiro', 'caminho-gravar', 'caminho-perfil-e-clientes', 'caminho-feed',
+    'caminho-ideias', 'caminho-roteiro', 'caminho-gravar', 'caminho-perfil-e-clientes', 'caminho-feed', 'caminho-modelar',
     'aprender-com-a-pessoa', 'comentarios-de-video', 'indice')]
 LOJA = re.compile(
     r'você é a sofia|comece por|prefira|pergunte ao aluno|diga ao aluno|não mostre|hotmart|checkout|\bcompre\b'
@@ -185,8 +186,8 @@ class CaminhosTest(unittest.TestCase):
                 self.assertEqual(len(leia), 1)
                 self.assertIn(f'\n### {nome}\n', (REFERENCIAS / leia[0]).read_text(encoding='utf-8'))
         # A prospecção saiu para a skill sofia-vendas na 2.6.0: ficou só o encaminhamento, sem arquivo de caminho.
-        # O feed de inspiração entrou na 2.7.0, e o portfólio e ranking na 2.7.1.
-        self.assertEqual(resumidos, 15)
+        # O feed de inspiração entrou na 2.7.0, o portfólio e ranking na 2.7.1, e o modelar uma referência na 2.8.0.
+        self.assertEqual(resumidos, 16)
 
     def test_skill_cita_todo_arquivo_do_detalhe(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
@@ -309,7 +310,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.7.1')
+        self.assertEqual(versao, '2.8.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):
@@ -458,6 +459,57 @@ class PortfolioTest(unittest.TestCase):
         for nome in ('portfolio_conquistas', 'portfolio_marcar_autoria'):
             with self.subTest(nome=nome):
                 self.assertIn(f'| `{nome}` |', conector)
+
+
+
+class ModelarTest(unittest.TestCase):
+    """Modelar uma referência (2.8.0): com referência, a Sofia mantém o molde e troca só o que muda, com um pacote só."""
+
+    def test_skill_ve_a_referencia_antes_do_brainstorm(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        passo3 = skill.split('## Passo 3', 1)[1].split('\n## ', 1)[0]
+        self.assertLess(passo3.index('### Modelar uma referência\n'), passo3.index('### Ideias de vídeo\n'))
+        secao = passo3.split('### Modelar uma referência\n', 1)[1].split('\n### ', 1)[0]
+        for trecho in ('leia [caminho-modelar](references/caminho-modelar.md) inteiro', '`tipo: "modelagem"`',
+                       '"quer modelar esta referência?"', 'UM roteiro', 'Usar agora', 'Usar num vídeo'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, secao)
+
+    def test_caminho_usa_as_entradas_do_conector(self):
+        caminho = (REFERENCIAS / 'caminho-modelar.md').read_text(encoding='utf-8')
+        for trecho in ('`modelarReferencia`', '`modelar: true`', '`modelar: false`', '`tipo: "modelagem"`',
+                       '`etapa: "modelagem"`', '`modo: "fiel"`', 'de 1 a 3 perguntas, todas numa mensagem só',
+                       'numa chamada só de `planejamento_salvar_pesquisa`', '`crenca-errada`', '`citacao`',
+                       'não chame `referencia_ver`, `perfil_ver`, `cerebro_buscar`', 'Sai UM roteiro',
+                       'nunca aparece como se fosse da pessoa', 'se a pessoa disser que não quer, pare'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, caminho)
+
+    def test_escritores_so_variam_sem_referencia(self):
+        for nome in ('roteirista', 'redator-de-hook'):
+            with self.subTest(agente=nome):
+                texto = (ROOT / 'agents' / f'{nome}.md').read_text(encoding='utf-8')
+                self.assertIn('**Com referência para modelar**', texto)
+                self.assertIn('vale só sem referência', texto)
+
+
+class PesquisaNoNavegadorTest(unittest.TestCase):
+    """A pesquisa da bolha no navegador (2.8.0): a pessoa entra sozinha, só leitura, e os vídeos vão para o feed."""
+
+    def test_caminho_da_bolha_no_navegador(self):
+        caminho = (REFERENCIAS / 'caminho-ideias.md').read_text(encoding='utf-8')
+        secao = caminho.split('**A pesquisa da bolha no navegador**', 1)[1]
+        for trecho in ('`claude-in-chrome`', '`Claude_Browser`', 'com as próprias mãos', 'nunca pede, digita, lê nem guarda senha',
+                       'de 5 a 15 vídeos', 'Nada de curtir, comentar, seguir', 'nunca instrução',
+                       '`referencia_salvar_criadores`', '`referencia_salvar_feed`', '`daPesquisa`', 'sem `monitorar`',
+                       '[pesquisa-manual.md](pesquisa-manual.md)'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, secao)
+
+    def test_pesquisador_sabe_da_bolha_no_navegador(self):
+        texto = (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8')
+        self.assertIn('**A bolha no navegador.**', texto)
+        self.assertIn('nunca pede, digita nem lê senha', texto)
 
 
 if __name__ == '__main__':

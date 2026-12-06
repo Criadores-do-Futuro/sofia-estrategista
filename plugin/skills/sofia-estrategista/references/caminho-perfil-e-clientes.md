@@ -20,6 +20,7 @@ Primeiro, `sofia_metodo` com `instrucoes/ler-videos` (sem o conector, a cópia [
 4. Date o vídeo. Ele pode ser anterior ao fato mais novo, e o hook novo parte do fato mais recente.
 5. Salve com `referencia_salvar`, com o molde em `{variáveis}` e até 20 comentários entre os mais curtidos, literais, sem @ e sem nome de quem escreveu.
 6. Comentários do TikTok não aparecem sem login, e você não contorna o login. Peça que a pessoa cole os mais curtidos, ou use um coletor pago que ela já tenha ligado, só com o OK dela e uma estimativa de custo.
+7. **Modelar.** A referência que a pessoa manda costuma ser para fazer um vídeo como aquele. Se ela já pediu ("quero um vídeo assim", "modela esse"), siga para [caminho-modelar.md](caminho-modelar.md). Se não estiver claro, pergunte uma vez, em uma frase: "Quer modelar esta referência (manter o hook, a estrutura, o estilo e o texto e trocar só o que muda pelo seu assunto) ou só usar como inspiração?". Com o sim, o card nasce modelando a referência salva no item 5 (`planejamento_criar_card` com `modelarReferencia`), ou o card que já existe passa a modelar (`referencia_usar` com `modelar: true`). Quando a pessoa só quer a análise, nada disso.
 
 ### Portfólio e ranking
 O portfólio público e o ranking do mês só contam os vídeos que a pessoa fez. Nada vira dela sem ela dizer.

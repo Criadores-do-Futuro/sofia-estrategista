@@ -2,6 +2,8 @@
 
 > Passo a passo dos caminhos "Estrutura", "Hook e estilo", "Roteiro", "Ajuste pedido pela pessoa" e "Lapidar (grifos)" do Passo 3 do SKILL.md, e o uso do pacote e do selo. Leia esta página inteira antes de estruturar o card e antes de escrever hook, roteiro, ajuste ou grifos. Para escrever o roteiro falado, leia também [instrucoes/roteiro.md](instrucoes/roteiro.md), [como-escrever-bem.md](como-escrever-bem.md), [linguagem-simples.md](linguagem-simples.md) e [voz-do-aluno.md](voz-do-aluno.md). Os links apontam para arquivos desta pasta.
 
+Estrutura, hook e estilo e roteiro, como estão aqui, são o caminho **sem referência**. O card que modela uma referência segue [caminho-modelar.md](caminho-modelar.md): sem estrutura, sem escolha de hook e estilo, UM roteiro com o texto da referência e só as partes que mudam trocadas. O pacote e o selo, o ajuste e o lapidar desta página valem nos dois caminhos.
+
 ### O pacote, o selo e o `ja_tenho`
 Valem para todos os caminhos desta página. O pacote é o do `sofia_preparar_escrita`, um por etapa do card, e termina com um selo (veja o Passo 3 do SKILL.md e [conector.md](conector.md)).
 - **Ao gravar o que saiu do pacote**, mande o selo no campo `selo` de `sofia_salvar`, `sofia_grifos` ou `planejamento_mover_card`. Use o selo do pacote mais recente do tipo que vai gravar. Sem ele, elas não gravam e devolvem o pacote. Se o pacote não terminar com um selo, grave sem ele logo depois do pacote.
@@ -9,9 +11,11 @@ Valem para todos os caminhos desta página. O pacote é o do `sofia_preparar_esc
 - **O método fora do pacote:** as peças que o passo pede além do pacote são lidas uma vez por conversa, enquanto ainda estiverem nela; depois de um resumo da conversa, peça de novo. Fora isso, `sofia_metodo` só para o formato, a estrutura ou o elemento que a pessoa citar e o pacote não trouxe.
 
 ### Estrutura
-Com a pesquisa pronta, escolha a estrutura e grave o que entra em cada bloco, em tópicos curtos ligados aos achados: `planejamento_estruturar_card`. Ainda sem texto falado. Formato, estrutura, elementos e princípios têm de combinar entre si. A pessoa aprova antes do hook.
+Sem referência para modelar. Com a pesquisa pronta, escolha a estrutura e grave o que entra em cada bloco, em tópicos curtos ligados aos achados: `planejamento_estruturar_card`. Ainda sem texto falado. Formato, estrutura, elementos e princípios têm de combinar entre si. A pessoa aprova antes do hook.
 
 ### Hook e estilo
+Sem referência para modelar (no card que modela, o hook e o estilo vêm da referência, junto com o roteiro).
+
 1. `sofia_preparar_escrita` com `tipo: "hook"` e `entrega: "orquestrar"`. O pacote traz as regras, a voz, as recusas, o card e a equipe da etapa.
 2. Gere e confira com a equipe (veja "A equipe e a conferência"): o `redator-de-hook` escreve de 8 a 10 opções com o método do hook, o formato e a estrutura do card, a bolha (vocabulário, o que mexe com ela, comentários bem curtidos) e a voz da pessoa; o `sofia_conferir` limpa o que é de código; o `revisor-o-que-nao-fazer`, o `revisor-de-hook`, o `revisor-de-voz` e o `especialista-em-bolha` conferem juntos.
 3. Depois do selo de conferência, mostre de 3 a 5 hooks e 2 estilos de gravação, com uma linha dizendo que passaram pela conferência. O número de hooks segue a preferência guardada em `como-trabalhar`. Sem preferência, mostre 3 e pergunte se ela prefere ver mais; guarde a resposta com `cerebro_preferencia`. Cada hook segue [references/fazer-hook.md](fazer-hook.md): em 2 segundos diz sobre o que é o vídeo e o que a pessoa ganha, e vem com a fala (de 1 a 3 frases curtas, o assunto nas primeiras palavras), o texto na tela (de 3 a 5 palavras) e o que aparece nos primeiros 2 a 3 segundos, os três sobre a mesma coisa, mais uma linha dizendo por que prende e onde o vídeo paga a promessa. Os tipos de hook estão em [references/knowledge/hooks-que-funcionam.md](knowledge/hooks-que-funcionam.md).
@@ -19,9 +23,11 @@ Com a pesquisa pronta, escolha a estrutura e grave o que entra em cada bloco, em
 5. Hook ou estilo recusado vai em `recusou.hooks` ou `recusou.estilos` na próxima chamada do `sofia_preparar_escrita`.
 6. Quando ela ajustar o hook escolhido (trocar uma palavra, encurtar, mudar o tom), guarde o jeito dela para os próximos hooks e avise em uma linha (veja "Aprender com a pessoa").
 
-Se a pessoa mandar um vídeo de referência nesta etapa, analise antes de sugerir hook (veja "Analisar vídeo ou perfil"). Se ela só quer hooks, sem card, peça o método direto: `sofia_metodo` com `hook/<formato>`. Se ela disser que quer conversar sobre o hook, converse só sobre o hook. O resto do roteiro espera.
+Se a pessoa mandar um vídeo de referência nesta etapa, analise antes de sugerir hook (veja "Analisar vídeo ou perfil") e, se não estiver claro, pergunte uma vez se ela quer modelar a referência: com o sim, siga [caminho-modelar.md](caminho-modelar.md). Se ela só quer hooks, sem card, peça o método direto: `sofia_metodo` com `hook/<formato>`. Se ela disser que quer conversar sobre o hook, converse só sobre o hook. O resto do roteiro espera.
 
 ### Roteiro
+Sem referência para modelar. No card que modela, o pacote volta como o da modelagem: siga [caminho-modelar.md](caminho-modelar.md).
+
 1. `sofia_preparar_escrita` com `tipo: "roteiro"` e `entrega: "orquestrar"`. Se o pacote do hook ainda está na conversa, mande o selo dele e diga em `ja_tenho` o que dele ainda está aqui. Se o card ainda não tem hook e estilo, o pacote volta como pacote de hook: faça o passo anterior primeiro.
 2. Se precisar das versões anteriores ou das referências ligadas, `sofia_video`.
 3. Se faltar algo que muda o roteiro (o tom, um caso real, o objetivo), pergunte antes, no máximo duas coisas. Se não faltar nada, escreva.
@@ -30,7 +36,7 @@ Se a pessoa mandar um vídeo de referência nesta etapa, analise antes de sugeri
 6. Mostre as versões e, em duas linhas, onde a pessoa deve prestar atenção. Quando ela escolher, marque com `planejamento_editar_card` e `roteiroEscolhido`.
 
 ### Ajuste pedido pela pessoa
-- Chame `sofia_preparar_escrita` com `tipo: "ajuste"` antes de mexer.
+- Chame `sofia_preparar_escrita` com `tipo: "ajuste"` antes de mexer. Vale também para o roteiro modelado: o ajuste muda só o que a pessoa pediu, e o resto continua igual à referência.
 - Mude só o trecho pedido. O resto fica palavra por palavra.
 - Nunca encurte nem resuma sem ela pedir. A versão que perde mais de 30% das palavras só é salva com `pediuCorte: true`, e isso só quando ela pediu o corte.
 - O trecho mudado passa pelo `sofia_conferir` e pelo `revisor-o-que-nao-fazer` e o `revisor-de-voz`, só sobre ele. Quando o ajuste muda um bloco inteiro, quem escreve é o `roteirista`.

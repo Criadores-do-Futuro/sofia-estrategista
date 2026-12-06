@@ -1,6 +1,6 @@
 # Assistir vídeos
 
-> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/ler-videos` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/ler-videos`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Vale para dois casos: os vídeos de um perfil (o do aluno ou o de um cliente dele) e um vídeo de
 referência que o aluno manda.
@@ -93,7 +93,8 @@ de referência:
 7. Salve com `referencia_salvar` e mande ao aluno o link da biblioteca. Sem números, salve assim mesmo.
 8. A capa automática só vem do YouTube. Nas outras redes, antes de apagar o vídeo baixado, tire um quadro
    com o ffmpeg e mande como capa (jpeg até 120 KB) no `referencia_salvar` ou depois, pelo
-   `referencia_editar`.
+   `referencia_editar`. A capa é só a imagem do vídeo: nunca um print da página ou do post embutido, com o
+   cabeçalho, o "Ver perfil" e os ícones da rede, que aparecem por cima das abas e da legenda no site.
 
 ### Os números e os comentários
 

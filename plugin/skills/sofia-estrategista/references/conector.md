@@ -34,13 +34,14 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 **Peças do `sofia_metodo`:** `principios`, `regras-universais`, `sem-slop`, `sem-slop-resumo`, `como-escrever-bem`, `diagnostico`, `formatos/<formato>` (e `formatos/README`), `estruturas-de-roteiro/<estrutura>`, `elementos-viciantes/README`, `exemplos-analisados/<formato>`, `knowledge/arquetipos-nichos-bolhas`, `knowledge/hooks-que-funcionam`, `knowledge/principios-exemplos`, `instrucoes/roteiro`, `instrucoes/critica`, `instrucoes/estilo`, `instrucoes/ler-videos`, `hook` ou `hook/<formato>`, `fazer-hook`, `zona-de-fixacao`, `furar-bolha`, `intencao-de-comando`, `pesquisa-de-bolha`, `modelo-de-ideia`, `piso`, `linguagem-simples`, `voz-do-aluno`, `fatos-e-fontes` e `pesquisa-manual`. Com `lista`, ela devolve o que existe, os papéis da equipe e as cartas de cada peça.
 
 **Detalhes do `sofia_preparar_escrita`:**
-- Recebe o `videoId` (o id do card) e o `tipo`: `ideia`, `hook`, `roteiro`, `ajuste` ou `critica`.
+- Recebe o `videoId` (o id do card) e o `tipo`: `ideia`, `hook`, `roteiro`, `ajuste`, `critica` ou `modelagem`.
+- **`tipo: "modelagem"`.** Só no card que modela uma referência (marcado pelo site, por `planejamento_criar_card` com `modelarReferencia` ou por `referencia_usar` com `modelar: true`). Um pacote só traz o texto da referência (literal e com `{variáveis}`), as partes que mudam, o que já se sabe da base (card, perfil, cérebro, pesquisa, cards e referências guardadas), as perguntas que faltam (de 0 a 3), as regras, como pesquisar, o hook e o estilo que vão para o card e o selo. Com ele, não chame `referencia_ver`, `perfil_ver` nem `cerebro_buscar` para o mesmo. No card que modela e ainda sem roteiro, `ideia`, `hook` e `roteiro` também devolvem este pacote. O passo a passo está em [caminho-modelar.md](caminho-modelar.md).
 - **`entrega`.** Com `entrega: "orquestrar"`, o pacote vem curto: as regras, os passos e a equipe desta etapa, como trabalhar com a pessoa, a voz, as recusas e o selo. O método vai pelos briefings de cada papel (`sofia_briefing`). Sem o campo, vem o pacote inteiro, como antes. Os dois modos trazem a seção "Passos e equipe desta etapa".
 - **Um pacote por etapa.** Cada etapa (ideia, hook, roteiro, ajuste, crítica) pede o seu pacote. Não peça o pacote de novo só para gravar: o selo basta. Peça de novo, com `ja_tenho` e o selo, para registrar uma recusa (`recusou`), para trazer novas opções ou se partes do pacote saíram da conversa.
 - **O selo.** O pacote termina com um selo. Ao gravar o que saiu dele, mande o selo, como veio, no campo `selo` de `sofia_salvar` (roteiro), `sofia_grifos` (grifos novos da Sofia) ou `planejamento_mover_card` (hook e estilo). Essas três só gravam com o selo de um pacote do tipo certo deste card: use o do pacote mais recente do tipo que vai gravar. Se o pacote não terminar com um selo, grave sem ele logo depois do pacote. Sem ele, ou com o selo vencido ou de outro card, devolvem o pacote no lugar de gravar: leia, confira o texto com ele e chame de novo com o selo novo. As 2 ou 3 versões da primeira escrita usam o mesmo selo.
 - **`ja_tenho`.** No pacote seguinte do mesmo card, diga em `ja_tenho` o que do pacote anterior ainda está na conversa (`metodo`, `perfil`, `cerebro`, `pesquisa`, `base`; `[]` quando nada) e mande o selo dele em `selo`. Essas partes não voltam, a não ser que tenham mudado depois do selo: o que mudou volta sozinho. As regras delas continuam valendo. Parte que saiu da conversa (por exemplo, depois de um resumo da conversa) não entra em `ja_tenho`. Sem o selo, o pacote vem inteiro.
 - As regras e o método de cada escrita vêm sempre, mesmo com `ja_tenho`.
-- `tipo: "roteiro"` num card em Brainstorming ou Estruturar, sem hook e estilo escolhidos, vira pacote de hook.
+- `tipo: "roteiro"` num card em Brainstorming ou Estruturar, sem hook e estilo escolhidos, vira pacote de hook (no card sem referência para modelar).
 - `ajuste` e `critica` precisam de um roteiro salvo. Sem roteiro, a ferramenta dá erro.
 - Em `recusou`, guarde o que a pessoa recusou neste card: `hooks`, `estilos` e `ideias` (até 10 de cada) e `modoDeVoz` (`true` quando ela não quis ouvir o roteiro pelo modo de voz). O que foi recusado não volta.
 
@@ -52,7 +53,7 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 - **Corte:** a versão que perde mais de 30% das palavras da versão de origem só é salva com `pediuCorte: true`. Use só quando a pessoa pediu para cortar.
 - **Versão escolhida:** a nova vira a escolhida se o card não tinha uma, ou se ela é ajuste da escolhida. Senão, fica como alternativa até a pessoa escolher (`planejamento_editar_card` com `roteiroEscolhido`).
 - O mesmo texto salvo duas vezes não cria versão nova.
-- Em Brainstorming ou Estruturar, sem hook e estilo escolhidos, a ferramenta não salva e devolve o pacote de hook.
+- Em Brainstorming ou Estruturar, sem hook e estilo escolhidos, a ferramenta não salva e devolve o pacote de hook. No card que modela uma referência, ela salva: o mesmo `sofia_salvar` (com `modo: "fiel"` e o selo do pacote da modelagem) grava o roteiro, o hook e o estilo da referência e leva o card para Revisar. Texto com `{variável}` que sobrou não é salvo.
 - Salvar um roteiro com o card em Estruturar leva o card para Revisar. O card nunca volta de coluna.
 - Tema, pesquisa, ideia e estrutura têm ferramenta própria no quadro (veja a parte 2).
 - **Mostrar o que salvou.** A resposta devolve o texto salvo, com o hook e as partes com os títulos. Mostre-o à pessoa no chat, por inteiro e legível, não um resumo nem "salvei no card", e feche com uma linha com o link do card. Uma vez só: não escreva o texto de novo na mesma resposta. O mesmo vale para a versão de ajuste, que volta inteira.
@@ -60,7 +61,7 @@ Sobre como usar cada ferramenta (nome, campos, ordem das chamadas), a descriçã
 
 **Detalhes do `sofia_briefing` e do `sofia_conferir`:**
 - `sofia_briefing` recebe o `papel` (o nome do agente: `estrategista-de-ideias`, `especialista-em-bolha`, `pesquisador`, `redator-de-hook`, `roteirista`, `revisor-o-que-nao-fazer`, `revisor-de-hook`, `revisor-de-voz`, `revisor-de-estrutura`, `revisor-de-fatos` ou `critico`), a `etapa`, o `videoId`, e `formato` e `estrutura` quando o card ainda não tem. A resposta vem em partes (`parte`, de 1 a 6): ela diz no fim se continua. Papel fora da etapa dá erro, e o erro diz quem atua nela.
-- `sofia_conferir` recebe a `etapa` (`ideia`, `hook`, `roteiro`, `ajuste`, `critica` ou `texto`), o `videoId`, as `opcoes` (até 12, com `id`, `fala`, `textoNaTela`, `abertura`, `logoDepois`, `roteiro` ou `texto`), os `vereditos` dos revisores (`conferidas`, com os códigos, e `falhas` ainda em aberto) e a `equipe` (`completa` ou `economica`). O selo sai com `videoId`, vereditos que cobrem as cartas de julgamento, nenhuma falha de código e nenhuma falha em aberto. Ele vale 12 horas.
+- `sofia_conferir` recebe a `etapa` (`ideia`, `hook`, `roteiro`, `ajuste`, `critica`, `modelagem` ou `texto`), o `videoId`, as `opcoes` (até 12, com `id`, `fala`, `textoNaTela`, `abertura`, `logoDepois`, `roteiro` ou `texto`), os `vereditos` dos revisores (`conferidas`, com os códigos, e `falhas` ainda em aberto) e a `equipe` (`completa` ou `economica`). O selo sai com `videoId`, vereditos que cobrem as cartas de julgamento, nenhuma falha de código e nenhuma falha em aberto. Ele vale 12 horas.
 
 **Detalhes do `sofia_grifos`:**
 - Cada grifo leva: o trecho exato do roteiro (que só aparece num lugar), o tipo (`cortar`, `trocar`, `reforcar` ou `duvida`), o comentário em palavras simples com o princípio entre parênteses e a sugestão (vazia em cortar, a pergunta em dúvida).
@@ -85,7 +86,7 @@ O quadro tem as colunas Brainstorming, Estruturar, Revisar, Lapidar e Gravar. Ca
 | Ferramenta | O que faz | Quando |
 |---|---|---|
 | `planejamento_quadro` | Os cards e a coluna de cada um | A pessoa fala dos cards |
-| `planejamento_criar_card` | Cria um card | A pessoa escolheu a ideia (a escolha é dela; criar o card vem sem pedir licença) |
+| `planejamento_criar_card` | Cria um card; com `modelarReferencia`, o card nasce ligado a essa referência e modelando ela | A pessoa escolheu a ideia, ou quer modelar uma referência (a escolha é dela; criar o card vem sem pedir licença) |
 | `planejamento_salvar_pesquisa` | Salva a pesquisa padrão (nove seções) e a da bolha, cada achado no seu tipo: `resumo`, `contexto`, `como-funciona`, `conceito` (conceitos-chave), `crenca-errada`, `caso-real`, `ponto-chave`, `fato` (fatos-chave), `descoberta` (dados e descobertas, que o site mostra como Curiosidades), `citacao` e `bolha`. Também guarda outras ideias de vídeo. No card de um perfil, o achado com fonte conferida vai também para a peça de conhecimento do assunto, que outros cards do mesmo assunto reaproveitam. O comentário da bolha vai para a peça da bolha, no card ligado a uma, ou para a do assunto, no card sem bolha (conte isso, com a linha que a ferramenta devolve) | Ao abrir o brainstorm de um card com tema (a pesquisa padrão do assunto faz parte dele; avise em uma linha antes e pare se a pessoa não quiser); depois, a cada pesquisa nova |
 | `planejamento_estruturar_card` | Grava o que entra em cada bloco da estrutura, em tópicos curtos ligados aos achados. A resposta devolve os blocos salvos: mostre-os à pessoa no chat, cada bloco com o nome e os tópicos, e feche com uma linha com o link do card | Em Estruturar, sem texto falado |
 | `planejamento_mover_card` | Move o card de coluna | Quando a coluna nova tem o que pede |
@@ -172,16 +173,16 @@ Vídeos reais de outros criadores, guardados para copiar o mecanismo. Nome, caso
 | `referencia_salvar` | Guarda um vídeo com o formato, os números e até 20 comentários entre os mais curtidos, literais, com as curtidas, sem @ e sem nome de quem escreveu |
 | `referencia_editar` | Corrige uma referência |
 | `referencia_listar`, `referencia_buscar`, `referencia_ver` | Acha e lê referências |
-| `referencia_usar` | Liga uma referência a um card, em um de três graus: literal, meio-termo ou criativo |
+| `referencia_usar` | Liga uma referência a um card, em um de três graus: literal, meio-termo ou criativo. Com `modelar: true` e uma referência só, o card passa a modelar essa referência; `modelar: false` volta ao caminho de sempre |
 | `referencia_apagar` | Só a pedido |
 | `referencia_criadores` | Os criadores de referência (com `monitorados: true`, só os do feed), a última atualização do feed e a rotina agendada |
 | `referencia_salvar_criadores`, `referencia_editar_criador` | Guarda criadores achados e marca quais entram no feed |
 | `referencia_apagar_criador` | Só a pedido |
 | `referencia_feed` | O feed da semana: os vídeos já salvos, a última atualização e a próxima prevista |
-| `referencia_salvar_feed` | Salva vídeos novos no feed, até 10 por vez; marca a última atualização |
+| `referencia_salvar_feed` | Salva vídeos novos no feed, até 10 por vez; marca a última atualização. Com `daPesquisa` (`cardId` e `nota`), o vídeo achado na pesquisa de um card entra no feed, de criador salvo mesmo sem monitorar, e não conta como o feed atualizado |
 | `referencia_agendar_feed` | Registra no site a tarefa agendada que atualiza o feed (os dias, a hora e o app), cancela o registro, ou anota uma rodada sem vídeo novo. Quem dispara a tarefa é o app da pessoa |
 
-Para pegar números e comentários, use o caminho que funcionar, nesta ordem: o link aberto, a transcrição pública, uma ferramenta de métricas que a própria pessoa ligou ou o que ela colar. Coletor pago só se ela já tiver um ligado: diga qual coletor, quantos itens e quanto deve custar, e espere o OK. Se ela usa o Claude no Chrome, ele pode abrir o vídeo no navegador dela, com o OK dela e só para ler. Nunca contorne login e nunca peça senha.
+Para pegar números e comentários, use o caminho que funcionar, nesta ordem: o link aberto, a transcrição pública, uma ferramenta de métricas que a própria pessoa ligou ou o que ela colar. Coletor pago só se ela já tiver um ligado: diga qual coletor, quantos itens e quanto deve custar, e espere o OK. Se ela usa o Claude no Chrome, ele pode abrir o vídeo no navegador dela, com o OK dela e só para ler. Nunca contorne login e nunca peça senha. No brainstorm sem referência, a pesquisa da bolha pode ser feita no navegador da sessão (o Claude no Chrome ou o navegador do app), com a pessoa entrando no Instagram com as próprias mãos, e os vídeos achados vão também para o feed: veja "A pesquisa da bolha no navegador" em [caminho-ideias.md](caminho-ideias.md).
 
 ## 5. Perfis e portfólio
 
