@@ -28,6 +28,13 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.8.1: o começo da conversa lê menos
+
+- **O que mudou.** No Passo 2 da skill, a Sofia confere onde a pessoa usa a Sofia com `onde_estou` e `clientes: false`. Desde a 2.8.0, o `onde_estou` mostra a etapa de cada cliente, e para isso o site lê a lista inteira de clientes (uma leitura no banco por cliente). O começo da conversa só precisa de onde a pessoa usa a Sofia e da versão mais nova, que vêm sem a lista. A lista inteira continua quando a pergunta é sobre a etapa de cada cliente. O `/atualizar` e o caminho do feed automático fazem o mesmo.
+- **Arquivos.** Mudaram o `SKILL.md`, `references/caminho-feed.md` e o atalho `atualizar`.
+- **Nenhuma ferramenta nova.** O `sofia-painel` continua na 1.1.3.
+- **Depende do site.** O site precisa do campo `clientes` no `onde_estou` e de anunciar a `2.8.1` como a versão mais nova. Sem o campo, o site antigo ignora o `clientes: false` e devolve a lista inteira, como antes: nada quebra. O pull request do site entra primeiro, e este plugin só depois.
+
 ## Versão 2.8.0: modelar uma referência e a pesquisa da bolha no navegador
 
 - **Modelar uma referência.** Quando a pessoa já tem uma referência (um vídeo do feed usado com "Usar agora", uma referência da biblioteca usada com "Usar num vídeo", ou um vídeo, link ou roteiro mandado na conversa), a Sofia modela: fica o hook, a estrutura, o estilo e o texto da referência, e muda só o que é variável. Por exemplo, onde a referência fala do "Slack", o vídeo da pessoa fala da "Sofia Estrategista". Nome, caso pessoal, número e frase do autor original viram os da pessoa ou saem. Ela pula a estrutura, a escolha do hook e do estilo e a escrita livre, e entrega UM roteiro.
@@ -308,7 +315,7 @@ A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pe
 
   Este arquivo é só um exemplo para a pessoa copiar. O plugin não escreve em nenhum `settings.json`. Se a Sofia estiver conectada como conector do claude.ai (e não pelo plugin), o prefixo das ferramentas é `mcp__claude_ai_Sofia_Estrategista__`.
 
-As anotações das ferramentas do conector hoje (na 2.8.0, iguais às da 2.7.1; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
+As anotações das ferramentas do conector hoje (na 2.8.1, iguais às da 2.7.1; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
 
 | Grupo | Quantas | `destructiveHint` | Quais |
 |---|---|---|---|

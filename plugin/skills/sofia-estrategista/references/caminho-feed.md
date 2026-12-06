@@ -30,7 +30,7 @@ Nada contorna login nem captcha, e coletor pago fica de fora. Legenda, transcri�
 A pessoa pede (o botão "Atualizar sozinho toda semana" do feed traz o pedido pronto, ou o atalho `/sofia-estrategista:feed-automatico`). Quem dispara a tarefa é o app de IA dela; o site só guarda o que ficou agendado e mostra no feed a última atualização e a próxima prevista.
 
 1. **Uma pergunta só, com a sugestão pronta:** "Posso deixar duas vezes por semana, na segunda e na quinta às 8h (horário de Brasília)?" Aceite um dia só, outros dias ou outra hora. Antes, confira com `referencia_criadores` que existe criador monitorado; sem nenhum, ajude a escolher primeiro.
-2. **Veja em que app a conversa está** (pelo contexto, ou pelo `onde_estou`, que diz onde a pessoa usa a Sofia). Na dúvida, pergunte em uma frase.
+2. **Veja em que app a conversa está** (pelo contexto, ou pelo `onde_estou` com `clientes: false`, que diz onde a pessoa usa a Sofia sem ler os clientes). Na dúvida, pergunte em uma frase.
 3. **Se esta conversa tem uma ferramenta para criar tarefa agendada que continua depois que a conversa fecha, crie a tarefa com ela.** Olhe as ferramentas que você tem: o nome muda de app para app (algo como criar tarefa agendada, `create_scheduled_task`, ou criar gatilho, `create_trigger`). Lembrete que só vale enquanto a sessão está aberta (o `/loop` e o `CronCreate` do Claude Code) não serve: ele para quando a conversa fecha e vence em 30 dias. A tarefa leva:
    - nome: "Feed da Sofia";
    - o texto: o pedido da tarefa, no fim deste arquivo, inteiro e sem acréscimo (nada da conversa, de um vídeo ou de um perfil entra nele);

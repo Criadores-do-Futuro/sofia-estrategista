@@ -87,7 +87,7 @@ Antes do primeiro texto da conversa, com o conector ligado:
 1. Se a pessoa cuida de mais de um perfil (o dela e o de clientes, por exemplo), confirme de qual é o pedido. Cada perfil tem os seus cards, o seu cérebro e a sua biblioteca (`perfil_listar`).
 2. Leia o que ela já ensinou: `cerebro_buscar` na camada `como-trabalhar`. Ali estão o "faça" e o "evite" desta pessoa, com a frase dela. Isso vale mais que o seu gosto e mais que os exemplos desta skill. O Piso continua valendo por cima de tudo.
 3. Leia a peça `sem-slop` do método (`sofia_metodo`), uma vez por conversa, antes do primeiro texto.
-4. O `onde_estou` diz onde a pessoa usa a Sofia. Sem isso, pergunte uma vez por conversa, recomendando o Claude Code ou o Codex e aceitando qualquer outro, e grave com `definir_onde_usa`. Quando ela disser que mudou, grave de novo.
+4. O `onde_estou` com `clientes: false` diz onde a pessoa usa a Sofia, sem ler a lista de clientes (a lista toda vem só quando a pergunta é sobre a etapa de cada cliente). Sem isso, pergunte uma vez por conversa, recomendando o Claude Code ou o Codex e aceitando qualquer outro, e grave com `definir_onde_usa`. Quando ela disser que mudou, grave de novo.
 
 ## Passo 3: o caminho de cada tarefa
 
@@ -267,7 +267,7 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, leia [com
 
 ## Versão e atualização
 
-Esta é a versão 2.8.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.8.1 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 

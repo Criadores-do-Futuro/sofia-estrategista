@@ -310,7 +310,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.8.0')
+        self.assertEqual(versao, '2.8.1')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill_e_nas_passadas(self):
@@ -510,6 +510,19 @@ class PesquisaNoNavegadorTest(unittest.TestCase):
         texto = (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8')
         self.assertIn('**A bolha no navegador.**', texto)
         self.assertIn('nunca pede, digita nem lê senha', texto)
+
+
+
+class MenosChamadasTest(unittest.TestCase):
+    """O começo da conversa lê menos (2.8.1): onde a pessoa usa a Sofia vem do onde_estou sem a lista de clientes."""
+
+    def test_onde_usa_sem_ler_os_clientes(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        passo2 = skill.split('## Passo 2', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('`onde_estou` com `clientes: false`', passo2)
+        for arquivo in (REFERENCIAS / 'caminho-feed.md', ROOT / 'commands/atualizar.md'):
+            with self.subTest(arquivo=arquivo.name):
+                self.assertIn('`clientes: false`', arquivo.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':
