@@ -7,11 +7,10 @@ o gancho e onde o roteiro pediria correção antes mesmo de gravar. Vem da anál
 vídeos sobre hooks, storytelling e retenção — os mecanismos aqui são os que essas fontes
 nomeiam, não intuição.
 
-> **A escrita do hook saiu daqui.** O "gancho triplo" abaixo continua valendo, mas o
-> método completo de **escrever as palavras** — os quatro S, a fórmula de substância do
-> texto na tela, as palavras de força, a **zona de travamento** com a âncora de prova, e o
-> procedimento das três opções — está em [`hook.md`](hook.md). Ao dirigir o `M01`, leia os
-> dois: este dá o lugar, aquele dá o texto.
+> **A escrita do hook mora no conector.** O "gancho triplo" abaixo continua valendo
+> para o lugar do hook. As palavras vêm do card ou do conector Sofia Estrategista,
+> depois do login (veja [`hook.md`](hook.md)). Ao dirigir o `M01`, este arquivo dá o
+> lugar, e o card dá o texto.
 
 ## O relógio da atenção
 

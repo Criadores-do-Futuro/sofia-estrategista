@@ -1,6 +1,8 @@
 ---
 name: analista-de-edicao
 description: Lê um bloco de pranchas de quadros de um vídeo editado, com os candidatos de corte, as medições de áudio e a transcrição do lado, e escreve as observações de edição com tempo (cortes, ritmo, enquadramento, zoom, transições, legenda, lettering, imagens de apoio, cor, som) no formato do manual de estilo. Use quando a skill sofia-editora estiver aprendendo o estilo de uma referência e quiser uma leitura independente de um trecho. Só lê e escreve o arquivo de observações pedido; não grava na biblioteca nem no site.
+model: sonnet
+effort: medium
 tools: Read, Glob, Grep, Write
 ---
 
