@@ -1,6 +1,6 @@
 # Escrever um roteiro com o conector
 
-> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/roteiro` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/roteiro`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Este guia descreve o caminho de escrita de um roteiro de vídeo curto no Criador Estrategista. O conector
 guarda o método, os dados do aluno e o que a conversa produz. O caminho funciona em português do Brasil,
@@ -17,6 +17,9 @@ estilo escolhidos, e o card só entra em Lapidar com grifos. Nesses dois casos, 
 do que falta (o do hook ou o da crítica), e você faz esse passo com o aluno. A terceira passagem é só
 sugestão: ao levar o card para Gravar sem a versão lapidada, a ferramenta volta com a sugestão de lapidar
 antes, e o aluno decide. Se ele quer gravar direto, o card segue (`semLapidar: true`).
+
+As fases abaixo (de 0 a 8) são o caminho **sem referência**. Quando o card modela uma referência, o
+caminho é outro e mais curto: veja "Com referência: modelar".
 
 ## Começo
 
@@ -219,9 +222,40 @@ perfil com `referencia_salvar`. Ligue ao card com `referencia_usar` e avise em u
 - **molde**: o texto com as partes que variam trocadas por `{variaveis}`, por exemplo `{nicho}`,
   `{dor do publico}`, `{numero verificado}`.
 
-Da referência você copia o mecanismo. Nome, caso, número e frase do autor ficam com ele. Número da
+Sem modelar, da referência você copia o mecanismo. Nome, caso, número e frase do autor ficam com ele. Número da
 referência sem fonte vira variável, nunca fato. Uma referência salva serve para vários vídeos; veja as
 que já existem com `referencia_buscar` antes de pedir de novo.
+
+## Com referência: modelar
+
+Quando o aluno tem uma referência e quer o vídeo dela com o assunto dele, a Sofia **modela**: pula a
+estrutura, a escolha do hook, a escolha do estilo e a escrita livre. Fica o texto da referência; muda só o
+que é variável.
+
+- **Quando o card modela.** O card criado pelo botão Usar agora (feed), por Usar num vídeo (biblioteca),
+  pelo `planejamento_criar_card` com `modelarReferencia` ou ligado com `referencia_usar` e `modelar: true`
+  fica marcado. Num card que já estava em andamento, nada muda sozinho: pergunte uma vez se o aluno quer
+  modelar ou só usar a referência como inspiração no caminho de sempre. `modelar: false` desfaz.
+- **Um pacote só.** `sofia_preparar_escrita` com `tipo: "modelagem"` traz numa chamada o texto literal da
+  referência, o molde, as partes que mudam (cada uma com o tipo e o que fazer), as partes do autor, o que já
+  se sabe da base (card, perfil, cérebro, pesquisa, cards e referências guardadas), as perguntas que faltam,
+  o hook com as partes trocadas e o estilo tirado da referência. Não chame `referencia_ver`, `perfil_ver`
+  nem `cerebro_buscar` para o que o pacote já trouxe.
+- **Usar a base primeiro.** Preencha cada parte com o que a base já diz. **Pergunte só o essencial**: de 1 a
+  3 perguntas, numa mensagem só, e só o que a base não responde (em geral, o assunto do vídeo).
+- **Pesquisar sozinha quando precisar.** Se uma parte pede um fato (número, dado, citação) que o card não
+  tem, ou o assunto é novo para você, pesquise sem perguntar, como no brainstorm: avise em uma linha e salve
+  no card com uma chamada de `planejamento_salvar_pesquisa`. Ela traz o contexto principal, os fatos com
+  fonte, os equívocos × realidade e, quando combina de verdade com o assunto, uma referência bíblica,
+  filosófica ou científica com a citação exata e a fonte. Nada inventado. Se o card já tem a pesquisa do
+  assunto, use o que ela tem e não pesquise de novo.
+- **O que fica e o que muda.** Ficam o hook, a estrutura, a ordem, o ritmo, o tipo e o tamanho de cada
+  frase e o estilo. Muda cada coisa específica do autor (produto, nome, caso pessoal, números, citações,
+  lugares): vira a equivalente do aluno ou sai. O fato do autor nunca vira fato do aluno.
+- **UM roteiro.** Entregue um roteiro só. Uma segunda versão mais livre, só se o aluno pedir; aí vale a
+  regra dos 3 graus (literal, meio-termo e criativo).
+- **Salvar.** Um `sofia_salvar` guarda o roteiro, o hook e o estilo, com o selo do pacote, e leva o card
+  para Revisar. Mostre o roteiro inteiro e peça o OK do aluno; o que ele mudar vira ajuste.
 
 ## Fase 2: formato e estrutura
 

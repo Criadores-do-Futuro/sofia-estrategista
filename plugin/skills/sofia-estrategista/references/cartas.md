@@ -38,6 +38,7 @@ Nos seletores, FM quer dizer as regras de escrita do formato do card (FM.<format
 ### Pesquisador (pesquisador)
 - ideia (produz): cartas FT, PB, PM; peças fatos-e-fontes, pesquisa-de-bolha, pesquisa-manual, regras-universais.
 - pesquisa (produz): cartas FT, PB, PM; peças fatos-e-fontes, pesquisa-de-bolha, pesquisa-manual, regras-universais.
+- modelagem (produz): cartas FT, PM; peças fatos-e-fontes, pesquisa-manual, regras-universais.
 
 ### Redator de hook (redator-de-hook)
 - hook (produz): cartas P, FH, ZF, HQ, VZ, SS, LS, GL, FM.H; peças piso, fazer-hook, zona-de-fixacao, knowledge/hooks-que-funcionam, knowledge/arquetipos-nichos-bolhas, instrucoes/roteiro, @formato, @exemplo, @dominantes, voz-do-aluno, linguagem-simples, sem-slop-resumo, principios-resumo, furar-bolha-resumo.
@@ -51,6 +52,7 @@ Nos seletores, FM quer dizer as regras de escrita do formato do card (FM.<format
 - roteiro (confere): cartas P, SS, FH9-FH12, LS, GL; peças piso, sem-slop, fazer-hook, linguagem-simples, glossario.
 - ajuste (confere): cartas P, SS, LS, GL; peças piso, sem-slop, linguagem-simples, glossario.
 - critica (confere): cartas P, SS, FH9-FH12, LS, GL; peças piso, sem-slop, fazer-hook, linguagem-simples, glossario.
+- modelagem (confere): cartas P, SS, LS, GL; peças piso, sem-slop, linguagem-simples, glossario.
 
 ### Revisor de hook (revisor-de-hook)
 - hook (confere): cartas FH, ZF, HQ, FM.H; peças fazer-hook, zona-de-fixacao, knowledge/hooks-que-funcionam, @hook-do-formato.
@@ -71,6 +73,7 @@ Nos seletores, FM quer dizer as regras de escrita do formato do card (FM.<format
 ### Revisor de fatos (revisor-de-fatos)
 - roteiro (confere): cartas FT, RU1-RU10, PM, PB; peças fatos-e-fontes, regras-universais, pesquisa-manual.
 - critica (confere): cartas FT, RU1-RU10; peças fatos-e-fontes, regras-universais.
+- modelagem (confere): cartas FT, RU1-RU10, PM; peças fatos-e-fontes, regras-universais, pesquisa-manual.
 
 ### Crítico (critico)
 - critica (confere): cartas CR; peças instrucoes/critica, diagnostico, principios-resumo.

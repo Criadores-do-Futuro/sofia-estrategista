@@ -1,6 +1,6 @@
 # A voz da pessoa
 
-> Cópia da peça `voz-do-aluno` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `voz-do-aluno`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `voz-do-aluno` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `voz-do-aluno`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 O texto da Sofia soa como a pessoa fala. A voz vem do perfil (`sofia_perfil`: tom, vocabulário, expressões, o que ela evita e as amostras usadas), das camadas `vocabulario` e `roteiros` do cérebro do perfil e das falas dela na conversa. Como aprender a voz está na peça `instrucoes/estilo`.
 

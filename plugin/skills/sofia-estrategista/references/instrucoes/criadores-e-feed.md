@@ -1,6 +1,6 @@
 # Criadores de referência e o feed da semana
 
-> Cópia da peça `instrucoes/criadores-e-feed` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/criadores-e-feed`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `instrucoes/criadores-e-feed` do método (gerada do webapp, método 5cd9aacede13). Com o conector ligado, vale a versão de `sofia_metodo` com `instrucoes/criadores-e-feed`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 Vale para quatro pedidos do aluno: achar criadores que viralizam no nicho dele, escolher quais monitorar,
 montar o feed da semana com os vídeos mais vistos desses criadores e deixar o feed se atualizar sozinho.
@@ -53,7 +53,7 @@ Dois sinais bastam para guardar. Com um só, conte ao aluno o que faltou e deixe
 
 - Os criadores vão com `referencia_salvar_criadores`, na biblioteca do perfil que o aluno estuda. O porquê
   cabe numa frase, com o sinal que mais pesou.
-- Monitorar é escolha do aluno. Ele liga no site, na aba Criadores da biblioteca, ou pede, e
+- Monitorar é escolha do aluno. Ele liga no site, em /feed/criadores (o interruptor "No feed"), ou pede, e
   `referencia_editar_criador` grava com `monitorar: true`. Sugira monitorar de 3 a 8 criadores: mais que isso
   enche o feed de vídeo que ele não vai ver.
 
@@ -76,9 +76,17 @@ tarefa agendada por ele no app de IA dele (veja "Atualizar sozinho toda semana")
    e anotou fica. Salvar marca a última atualização do feed.
 6. Diga ao aluno em uma linha quantos vídeos entraram e dê o link do feed.
 
+**Vídeo achado na pesquisa de um card.** Um vídeo bom que a pesquisa de um card achou também pode ir para o
+feed, sem rodar a semana e sem monitorar o criador: salve o criador com `referencia_salvar_criadores` (sem
+`monitorar`), se ele ainda não estiver na lista, e mande o vídeo no `referencia_salvar_feed` com `daPesquisa`
+(`cardId` do card e `nota` com o que a pesquisa achou nele). Ele entra no teto da semana, fica marcado "da
+pesquisa" e não conta como o feed atualizado.
+
 O que o aluno faz depois, no feed: grifa trechos, anota, salva como referência ou usa o vídeo na hora num
-card. Quando ele chega pelo botão Usar agora, o vídeo já é uma referência ligada ao card: use-a como base,
-como em qualquer referência ligada, e converse com ele sobre o assunto do vídeo para escrever rápido.
+card. Quando ele chega pelo botão Usar agora com um card novo, o vídeo já é uma referência ligada ao card e
+o card modela essa referência: peça o pacote com `sofia_preparar_escrita` e `tipo: "modelagem"`, mantenha o
+hook, a estrutura, o estilo e o texto, e troque só o que muda pelo assunto do aluno (veja "Com referência:
+modelar" em `instrucoes/roteiro`). Num card que já estava em andamento, pergunte antes se ele quer modelar.
 
 ## Atualizar sozinho toda semana
 
