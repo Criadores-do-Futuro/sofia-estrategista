@@ -4,7 +4,8 @@
 
 | Quando | Leia |
 |---|---|
-| Ideias de vídeo e pesquisa (o brainstorm), passo a passo | [references/caminho-ideias.md](caminho-ideias.md) |
+| Modelar uma referência (o card com referência: o texto dela com só as partes que mudam trocadas), passo a passo | [references/caminho-modelar.md](caminho-modelar.md) |
+| Ideias de vídeo e pesquisa (o brainstorm, com a pesquisa da bolha no navegador), passo a passo | [references/caminho-ideias.md](caminho-ideias.md) |
 | O pacote e o selo, estrutura, hook e estilo, roteiro, ajuste e lapidar, passo a passo | [references/caminho-roteiro.md](caminho-roteiro.md) |
 | Gravar, guia de cena, depois de postar, consolidar no cérebro e reaproveitar, passo a passo | [references/caminho-gravar.md](caminho-gravar.md) |
 | Analisar vídeo ou perfil, portfólio e ranking e evolução do perfil, passo a passo | [references/caminho-perfil-e-clientes.md](caminho-perfil-e-clientes.md) |

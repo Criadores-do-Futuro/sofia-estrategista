@@ -8,6 +8,8 @@ O feed fica no site, na página `/feed`: os vídeos mais vistos da semana dos cr
 
 Achar criadores e escolher quais monitorar seguem a peça `instrucoes/criadores-e-feed`. Este caminho cobre duas coisas: atualizar o feed agora e deixar o feed atualizando sozinho toda semana.
 
+Dois usos do feed ficam em outros caminhos. O vídeo usado pelo botão "Usar agora" vira a referência de um card que a modela: siga [caminho-modelar.md](caminho-modelar.md). Os vídeos que a pesquisa da bolha no navegador acha entram no feed com `daPesquisa`, sem monitorar o criador e sem contar como o feed atualizado: veja "A pesquisa da bolha no navegador" em [caminho-ideias.md](caminho-ideias.md).
+
 #### Atualizar o feed (a rotina)
 
 Os mesmos passos valem quando a pessoa pede e quando a tarefa agendada dispara. Repetir não estraga nada: o vídeo que já está no feed fica de fora, e o mesmo link salvo de novo só é atualizado.

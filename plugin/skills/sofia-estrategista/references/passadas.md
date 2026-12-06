@@ -66,7 +66,9 @@ Se o pacote não trouxer a seção "Passos e equipe desta etapa", ou disser que 
 
 ## 5. Roteiro
 
-Igual ao hook, com estas trocas:
+No card que modela uma referência, a passada é outra e mais curta, sem hook e sem 2 ou 3 versões: o pacote com `tipo: "modelagem"`, UM roteiro escrito na conversa, um `sofia_briefing` com `papel: ["revisor-o-que-nao-fazer", "revisor-de-fatos"]`, `etapa: "modelagem"` e `modo: "cartas"`, só nos trechos trocados, um `sofia_conferir` com `etapa: "modelagem"` e os vereditos, e um `sofia_salvar`. O passo a passo está em `caminho-modelar.md`.
+
+Sem referência para modelar, igual ao hook, com estas trocas:
 
 - `sofia_preparar_escrita` com `tipo: "roteiro"` e `entrega: "orquestrar"`.
 - O escritor é o `roteirista`, com 2 ou 3 versões (uma, se a pessoa pediu). O briefing dele vem em até 4 partes: leia todas.

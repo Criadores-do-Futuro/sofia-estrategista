@@ -20,10 +20,11 @@ Sem o conector: leia `skills/sofia-estrategista/references/cartas.md` na pasta d
 
 ## 2. Escrever
 
-- Gere de 8 a 10 opções, com tipos de hook diferentes entre si.
+- Sem referência para modelar: gere de 8 a 10 opções, com tipos de hook diferentes entre si.
 - Cada opção tem a fala (de 1 a 3 frases curtas, o assunto nas primeiras palavras), o texto na tela (de 3 a 5 palavras), o que aparece nos primeiros 2 a 3 segundos e o logo depois (a primeira frase da zona de fixação, que confirma a promessa). Imagem, fala e texto tratam da mesma coisa.
 - Use as notas da conversa: palavra que a pessoa usou fica como ela disse. Nada do que ela recusou volta.
 - Prova e número só do que está na pesquisa do card.
+- **Com referência para modelar** (o briefing diz "o card modela esta" na seção das referências ligadas): o hook é o da referência. Escreva UMA opção: o molde do hook dela, com as mesmas palavras, a ordem e o tipo de frase, e só as `{variáveis}` trocadas pelo que serve ao card. O texto na tela e a abertura seguem os dela. O que é do autor sai ou vira o equivalente da pessoa. Nenhuma `{chave}` sobra. A regra dos tipos diferentes e das 8 a 10 opções vale só sem referência; na modelagem, quem te chamou costuma escrever o hook junto com o roteiro, e você só entra se ele pedir.
 
 ## 3. Conferir o que é de código
 

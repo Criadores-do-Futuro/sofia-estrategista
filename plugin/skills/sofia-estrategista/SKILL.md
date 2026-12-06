@@ -110,27 +110,31 @@ Três coisas pedem mais do que um "ofereça" solto, e nenhuma trava a etapa segu
 **Os caminhos abaixo são resumos, e ler o arquivo de cada um é obrigatório:** antes de começar um caminho, leia inteiro o arquivo que ele indica, nesta tarefa e não de memória.
 
 ### Começo da conversa
-- Pedido de conteúdo: `sofia_meus_videos` (o que está em andamento e o próximo passo) e, se a pessoa falar dos cards, `planejamento_quadro`.
+- Pedido de conteúdo: `sofia_meus_videos` (o que está em andamento e o próximo passo) e, se a pessoa falar dos cards, `planejamento_quadro`. O pedido que já traz o código do card (o do "Usar agora" do feed, por exemplo) vai direto ao card.
+- Pedido com uma referência para modelar: o caminho "Modelar uma referência", antes de qualquer outro.
 - Pedido de venda (clientes, alvos, presentes, reunião, preço, objeção, contrato): a skill `sofia-vendas`, como na seção "Venda e prospecção" abaixo.
 - Pergunta sobre a etapa do curso: `onde_estou`.
 - A apresentação é a do primeiro uso (Passo 0). Fora dela, não se apresente de novo.
 
+### Modelar uma referência
+Veja antes de abrir "Ideias de vídeo" ou o brainstorm. Quando a pessoa tem uma referência para modelar (o card marcado como modelagem no pacote ou no quadro, o pedido do "Usar agora" do feed ou do "Usar num vídeo" da biblioteca, ou um vídeo, link ou roteiro de referência mandado na conversa), o caminho é modelar: fica o hook, a estrutura, o estilo e o texto da referência, e muda só o que é variável. Sem estrutura, sem escolha de hook e estilo e sem escrita livre. Pergunte "quer modelar esta referência?" só se não estiver claro. Pacote `tipo: "modelagem"` (uma chamada traz a referência, o card, o perfil e o cérebro), de 1 a 3 perguntas numa mensagem só, a pesquisa só quando o assunto pede, UM roteiro salvo com `sofia_salvar` (`modo: "fiel"`) e o OK da pessoa. Sem referência, siga os caminhos abaixo. Antes de começar este caminho, leia [caminho-modelar](references/caminho-modelar.md) inteiro.
+
 ### Ideias de vídeo
-Método, o que já funcionou, o brainstorm com a equipe e de 3 a 5 ideias; a aprovada vira card (`planejamento_criar_card`). Antes de começar este caminho, leia [caminho-ideias](references/caminho-ideias.md) inteiro.
+Sem referência para modelar: método, o que já funcionou, o brainstorm com a equipe e de 3 a 5 ideias; a aprovada vira card (`planejamento_criar_card`). Antes de começar este caminho, leia [caminho-ideias](references/caminho-ideias.md) inteiro.
 
 8. **Criar o card não abre o brainstorm.** Criar o card (item 7) só guarda a ideia; a pesquisa do assunto não começa por isso. Ela começa quando a pessoa abre o brainstorm do card com você (pede o brainstorm, ou move o card para Brainstorming para trabalhar nele agora): se o card ainda não tem a pesquisa do assunto, avise em uma linha ("Vou pesquisar o assunto para o card.") e faça a pesquisa padrão (veja "Pesquisa"); se a pessoa disser que não quer, pare. Em uma frase, recomende também a pesquisa da bolha, com o porquê (veja "A bolha").
 
 ### Pesquisa
-A do assunto (a padrão, em nove seções, `planejamento_salvar_pesquisa`) e a da bolha (`cerebro_bolha`), que você sempre recomenda. Antes de começar este caminho, leia [caminho-ideias](references/caminho-ideias.md) inteiro.
+A do assunto (a padrão, em nove seções, `planejamento_salvar_pesquisa`) e a da bolha (`cerebro_bolha`), que você sempre recomenda. Quando a pessoa topar a da bolha e a sessão tiver um navegador (o Claude no Chrome ou o navegador do app), você mesma faz: a pessoa entra no Instagram com as próprias mãos, você abre de 5 a 15 vídeos que pegaram, lê os comentários e traz para a pesquisa, e os vídeos vão também para o feed dela (`referencia_salvar_criadores` e um `referencia_salvar_feed` com `daPesquisa`). Sem navegador, o caminho de antes. Antes de começar este caminho, leia [caminho-ideias](references/caminho-ideias.md) inteiro.
 
 ### Estrutura
-Os blocos em tópicos com `planejamento_estruturar_card`, aprovados antes do hook. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
+Sem referência para modelar: os blocos em tópicos com `planejamento_estruturar_card`, aprovados antes do hook. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
 
 ### Hook e estilo
-Pacote `tipo: "hook"`, o `redator-de-hook` e os revisores; de 3 a 5 hooks e 2 estilos, e a escolha vai com `planejamento_mover_card`. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
+Sem referência para modelar: pacote `tipo: "hook"`, o `redator-de-hook` e os revisores; de 3 a 5 hooks e 2 estilos, e a escolha vai com `planejamento_mover_card`. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
 
 ### Roteiro
-Pacote `tipo: "roteiro"`; o `roteirista` escreve 2 ou 3 versões, a equipe confere e cada uma vai com `sofia_salvar`. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
+Sem referência para modelar: pacote `tipo: "roteiro"`; o `roteirista` escreve 2 ou 3 versões, a equipe confere e cada uma vai com `sofia_salvar`. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
 
 ### Ajuste pedido pela pessoa
 Pacote `tipo: "ajuste"`; só o trecho pedido, nada encurtado sem pedido, versão nova com `nasceuDe`. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.
@@ -182,6 +186,7 @@ Se o pacote não trouxer a seção "Passos e equipe desta etapa", ou disser que 
 | Roteiro | `roteirista` | equipe completa: `revisor-o-que-nao-fazer`, `revisor-de-hook`, `revisor-de-voz`, `especialista-em-bolha`, `revisor-de-estrutura` e `revisor-de-fatos` |
 | Ajuste | você, ou o `roteirista` se muda um bloco inteiro | `revisor-o-que-nao-fazer` e `revisor-de-voz` |
 | Crítica | os revisores do roteiro e o `critico`, em grifos | `sofia_conferir` |
+| Modelagem | você, na conversa, trocando só as partes que mudam (o `pesquisador`, se o assunto pedir pesquisa) | `revisor-o-que-nao-fazer` e `revisor-de-fatos`, só nos trechos trocados |
 
 **No Claude Code e no Cowork: agentes.** Cada papel é um agente deste plugin, chamado pelo nome `sofia-estrategista:<papel>`.
 1. Peça o pacote com `entrega: "orquestrar"`.
@@ -262,11 +267,11 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, leia [com
 
 ## Versão e atualização
 
-Esta é a versão 2.7.1 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.8.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o método, o conector e a edição de vídeo num plugin só. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 
-- Em `references/`: os caminhos do Passo 3 (`caminho-ideias.md`, `caminho-roteiro.md`, `caminho-gravar.md`, `caminho-perfil-e-clientes.md`, `caminho-feed.md`), o cérebro (`aprender-com-a-pessoa.md`), os comentários (`comentarios-de-video.md`) e o mapa de quando ler cada arquivo (`indice.md`).
+- Em `references/`: os caminhos do Passo 3 (`caminho-modelar.md`, `caminho-ideias.md`, `caminho-roteiro.md`, `caminho-gravar.md`, `caminho-perfil-e-clientes.md`, `caminho-feed.md`), o cérebro (`aprender-com-a-pessoa.md`), os comentários (`comentarios-de-video.md`) e o mapa de quando ler cada arquivo (`indice.md`).
 - Editar o vídeo gravado ou aprender um estilo de edição: a skill `sofia-editora`.
 - Vender: prospecção, alvos, presentes, reunião, preço, objeção e contrato com cliente: a skill `sofia-vendas`, a mentora de vendas.
 - Fazer um desenho animado do zero (história animada, curta com personagens desenhados, sem gravação): a skill `sofia-animacao`. O roteiro e o hook continuam pelo método desta skill; a `sofia-animacao` desenha, anima e põe o som.
