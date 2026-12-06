@@ -49,24 +49,25 @@ A objeção dita quase nunca é a real. Busque no curso: `destravar` com as pala
 - Depois, a resposta do curso para aquela objeção, adaptada ao negócio do alvo e ao jeito do aluno.
 - Quem decide junto (sócio, família) entra numa nova conversa, com data.
 - Desconto não é o primeiro remédio: primeiro entenda o que falta.
+- Depois de responder, confira com "resolvemos essa parte?" e só então peça a decisão. Em que passo do Mapa cada objeção costuma aparecer está em "Objeções, pelo mapa", em [mapa-das-vendas.md](mapa-das-vendas.md).
 
 ## Preço com coragem
 
 O preço vem depois do valor. Busque no curso: `preco_e_contrato` e `buscar_no_curso` com "ancoragem", "silêncio depois do preço" e "nota de 0 a 10".
 
-A ordem que a mentora ensina [sugestão, com as técnicas do curso]:
-1. Volte ao problema que o cliente contou e ao plano que resolve.
-2. Ancoragem: um valor de comparação maior, verdadeiro, antes do investimento.
-3. Diga o investimento uma vez, sem se justificar.
-4. Silêncio: depois do preço, espere o cliente falar.
-5. A nota de 0 a 10, e a pergunta do que falta para chegar a 10.
-6. Duas opções fechadas para começar e para pagar.
+A ordem segue o Mapa das Vendas (passos 5 e 6 de [mapa-das-vendas.md](mapa-das-vendas.md)); as falas vêm do conector:
+1. Confira antes se o plano ficou claro e se resolveu as dificuldades que o cliente contou. O preço nunca entra antes do plano.
+2. Ancoragem: a hipótese de certeza, um valor de referência alto e quanto custaria cada parte contratada separada, com valores reais.
+3. Diga o investimento uma vez, sem se justificar e sem pedir desculpa.
+4. A verdade vende: o aluno promete um bom trabalho, e não número de seguidores, vendas ou clientes.
+5. A nota de 0 a 10, uma vez só, e silêncio: depois do preço, espere o cliente falar.
+6. O que falta para chegar a 10, e duas opções fechadas para começar e para pagar.
 
 O preço vem do aluno (do cérebro ou da conversa) e as referências de valor vêm do curso pelo conector. A mentora não inventa tabela de preço.
 
 ## Próximo passo com data
 
-Todo contato termina com o próximo encontro marcado, com dia e horário. Duas opções para o cliente escolher. Se o aluno combinou um dia para voltar, ele volta nesse dia. Depois da reunião, o resumo do combinado por mensagem.
+Todo contato termina com o próximo encontro marcado, com dia e horário. Duas opções para o cliente escolher. Se o aluno combinou um dia para voltar, ele volta nesse dia. Depois da reunião, o resumo do combinado por mensagem. No acompanhamento, "Ficou alguma dúvida?" no lugar de "qualquer coisa, me avisa", e cada volta leva uma ideia de verdade ligada ao que o cliente quer.
 
 ## Contrato
 

@@ -19,11 +19,13 @@ Com o conector Sofia Estrategista (o nome da ferramenta pode vir com um prefixo 
 - `escrever_abordagem` com `momento: "vou_pensar"` ou `"cliente_sumiu"`, quando for o caso.
 - `prospeccao_ver_alvo` com o id, para o negócio, quem decide, as dores e o histórico.
 
-Sem o conector: siga a seção "Objeções: achar a real" de `skills/sofia-vendas/references/conduzir-a-conversa.md`, na pasta deste plugin (`${CLAUDE_PLUGIN_ROOT}`), e marque a resposta como [sugestão]. Na primeira linha da resposta, escreva "sem acesso ao conector" e que o material completo do curso está no conector.
+Sem o conector: siga a seção "Objeções: achar a real" de `skills/sofia-vendas/references/conduzir-a-conversa.md` e a tabela "Objeções, pelo mapa" de `skills/sofia-vendas/references/mapa-das-vendas.md`, na pasta deste plugin (`${CLAUDE_PLUGIN_ROOT}`), e marque a resposta como [sugestão]. Na primeira linha da resposta, escreva "sem acesso ao conector" e que o material completo do curso está no conector.
 
 ## 2. Pensar
 
 - A objeção dita quase nunca é a real. Por trás costuma estar dinheiro, confiança, tempo ou outra pessoa que decide. Escolha a pergunta que separa essas causas.
+- Ache o passo do Mapa em que a objeção apareceu. No plano (passo 4), ela é sobre o jeito de trabalhar: tempo, ideias, câmera, trabalho anterior. Na decisão (passo 6), é sobre valor, confiança, período ou quem decide. Antes do plano, a objeção de preço pede voltar ao diagnóstico.
+- A resposta volta ao que o cliente contou, mostra a ação concreta do trabalho do aluno e termina conferindo com "resolvemos essa parte?", antes de pedir a decisão.
 - A resposta parte do que o curso ensina, com a origem. Adapte ao negócio do alvo e ao jeito do aluno falar, sem mudar o sentido.
 - Nada de urgência inventada, de promessa de resultado ou de desconto como primeiro remédio.
 - Fale para uma criança de 8 anos entender, sem travessão e sem advérbio terminado em -mente.

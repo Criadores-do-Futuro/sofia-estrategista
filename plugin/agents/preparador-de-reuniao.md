@@ -20,7 +20,9 @@ Com o conector Sofia Estrategista (o nome da ferramenta pode vir com um prefixo 
 - `preco_e_contrato`: o plano, o preço e o fechamento.
 - `buscar_no_curso` para o que faltar (por exemplo "objeções de preço", "nota de 0 a 10", "ancoragem"). Guarde a origem de cada trecho.
 
-Sem o conector: siga `skills/sofia-vendas/references/caminho-da-venda.md` e `skills/sofia-vendas/references/conduzir-a-conversa.md`, na pasta deste plugin (`${CLAUDE_PLUGIN_ROOT}`), e marque tudo como [sugestão]. Na primeira linha da resposta, escreva "sem acesso ao conector" e que o material completo do curso está no conector.
+Com ou sem o conector, a ordem da preparação é a rota de `skills/sofia-vendas/references/mapa-das-vendas.md`, na pasta deste plugin (`${CLAUDE_PLUGIN_ROOT}`): o passo 0 diz o que levar, o passo 2 o que perguntar, o passo 4 as objeções do jeito de trabalhar e o passo 5 a ordem do preço.
+
+Sem o conector: siga também `skills/sofia-vendas/references/caminho-da-venda.md` e `skills/sofia-vendas/references/conduzir-a-conversa.md`, na pasta deste plugin (`${CLAUDE_PLUGIN_ROOT}`), e marque tudo como [sugestão]. Na primeira linha da resposta, escreva "sem acesso ao conector" e que o material completo do curso está no conector.
 
 ## 2. Montar
 
@@ -31,11 +33,11 @@ Sem o conector: siga `skills/sofia-vendas/references/caminho-da-venda.md` e `ski
 
 ## 3. Devolver
 
-1. **Antes da reunião:** o que o aluno confere ou leva (até 4 itens).
-2. **Perguntas de conexão:** de 3 a 5, na ordem, uma por vez.
+1. **Antes da reunião:** o que o aluno confere ou leva (até 4 itens): quem decide, as ideias ou referências para mostrar, o preço com a margem e os valores de referência reais da ancoragem.
+2. **Perguntas de conexão:** de 3 a 5, na ordem, uma por vez, da história do negócio para o que isso causa na pessoa (o efeito cebola).
 3. **Identificação:** o que ele pode dizer de verdade para o cliente se ver nele.
 4. **Objeções prováveis:** de 2 a 4, cada uma com a pergunta que revela a real e uma resposta curta adaptada ao negócio.
-5. **Apresentação do preço:** a ordem e as falas, com o preço do aluno (ou a pergunta, se ele não disse).
+5. **Apresentação do preço:** a ordem da ancoragem e as falas, com o preço do aluno (ou a pergunta, se ele não disse), terminando na nota de 0 a 10 e no silêncio.
 6. **Próximo passo:** o que pedir no fim, com duas opções de dia e horário.
 7. **Origem:** a lista curta do que veio do curso e de onde.
 

@@ -132,17 +132,18 @@ Conte os números como vieram, compare com a referência e sugira um ajuste por 
 
 ## A reunião: os sete passos do Mapa
 
-O Mapa das Vendas da Aula 4 tem sete passos, de 0 a 6. Uma reunião com os sete passos é o padrão do curso e duas reuniões é a saída permitida. Papel e caneta ao lado, sempre, e as palavras do cliente valem mais que as suas. Para preparar uma reunião de verdade, chame `preparar_reuniao`.
+O Mapa das Vendas da Aula 4 tem sete passos, de 0 a 6, e o acompanhamento depois da reunião. Uma reunião com os sete passos é o padrão do curso e duas reuniões é a saída permitida, com a segunda marcada antes de desligar. Papel e caneta ao lado, sempre, e as palavras do cliente valem mais que as suas. A rota inteira, com o que conferir em cada passo, as objeções de cada passo e os nomes das técnicas, está em [mapa-das-vendas.md](mapa-das-vendas.md). Para preparar uma reunião de verdade, chame `preparar_reuniao`.
 
 | Passo | Nome | O que fazer |
 |---|---|---|
-| 0 | Prepare-se | Pesquisar o negócio, levar uma referência ou ideia para mostrar, saber quem decide e o tamanho do negócio |
-| 1 | Abrir a conversa | Apresentação curta (quem é, o que faz, como ajuda) e espaço para o cliente falar |
-| 2 | Entender o cliente | Primeiro o diagnóstico, depois o remédio. Achar o problema real em três camadas (externo, interno e filosófico), sem dizer esses nomes ao cliente. Perguntar o que está acontecendo, como isso afeta a pessoa e o que mais incomoda. Uma pergunta por vez, descendo uma camada a cada resposta |
-| 3 | Mostrar a solução | Trazer o que foi preparado no passo 0, ligado ao que o cliente contou |
-| 4 | Apresentar o plano | O que vai fazer, como entrega, prazo e quem faz o quê ("se eu, você"). Resultado leva tempo, e a analogia da academia ajuda a mostrar isso |
-| 5 | Valor e investimento | O preço vem por último. Mostrar o valor (o dente quebrado: quem quebra um dente antes de uma reunião importante não pergunta quanto custa o dentista). Pedir uma nota de 0 a 10 e perguntar o que falta para virar 10. Pagamento com duas opções fechadas |
-| 6 | Pedir a decisão | Confirmar o combinado e marcar o próximo passo antes de sair, com duas opções de dia. Se houver prazo real, diga. Urgência inventada fica de fora |
+| 0 | Antes da reunião | Conhecer o alvo, arrumar a própria apresentação, convidar com "se eu, você", saber quem decide, marcar com duas opções de dia, levar mais de uma ideia ou referência e chegar com o preço pronto (margem e valores de referência reais) |
+| 1 | Abrir a conversa | Apresentação curta (quem é, o que faz, como ajuda) ou ouvir primeiro. Pediu preço antes de tudo: primeiro entender o que a pessoa precisa |
+| 2 | Entender o cliente | Primeiro o diagnóstico, depois o remédio. Achar o problema real em três camadas (externo, interno e filosófico), sem dizer esses nomes ao cliente. Uma pergunta por vez, descendo uma camada a cada resposta (efeito cebola), e no fim devolver o problema com as palavras dele |
+| 3 | Mostrar a solução | Mudar a energia, levar do fundo do poço às alturas ("imagina aí"), ligar o problema ao trabalho e mostrar quem é o guia, em poucos minutos |
+| 4 | Apresentar o plano | O que vai fazer, como é a gravação, o período, prazos e ajustes, quem aprova e quem publica ("se eu, você"). Resultado leva tempo, e a analogia da academia ajuda a mostrar isso. As objeções do jeito de trabalhar (tempo, ideias, câmera) já saem respondidas. Preço ainda não |
+| 5 | Valor e investimento | O preço vem por último. Mostrar o valor (o dente quebrado: quem quebra um dente antes de uma reunião importante não pergunta quanto custa o dentista). Ancoragem com valores reais, a oferta uma vez, a nota de 0 a 10 e silêncio |
+| 6 | Pedir a decisão | Seguir o caminho da resposta (aceitou, não decidiu, vai calcular, não quer). Perguntar o que falta para virar 10, combinar dia e pagamento com duas opções fechadas, confirmar o combinado e marcar o próximo passo antes de sair. Se houver prazo real, diga. Urgência inventada fica de fora |
+| Depois | Acompanhar | Resumo por mensagem com o próximo passo, voltar no dia combinado, "Ficou alguma dúvida?" no lugar de "me avisa", e, depois do aceite, o combinado por escrito e o cuidado a mais na entrega |
 
 Promessa: "Eu não te prometo resultado, eu te prometo um bom trabalho." [bônus do curso]. "Venda é você ser honesto com a pessoa." [bônus do curso]
 

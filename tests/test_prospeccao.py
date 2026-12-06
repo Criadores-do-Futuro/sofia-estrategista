@@ -229,7 +229,7 @@ class VendaSeparadaDoRoteiroTest(unittest.TestCase):
         # O repositório é público: o material do curso (falas da equipe, valores, aulas) vem do conector, com login.
         # O que foi escrito para a mentora não traz preço nem a marca de origem das falas da equipe.
         arquivos = [VENDAS / 'SKILL.md', REF_VENDAS / 'caminho-da-venda.md', REF_VENDAS / 'conduzir-a-conversa.md',
-                    ROOT / 'commands/vendas.md', *(ROOT / 'agents' / f'{n}.md' for n in AGENTES_DE_VENDAS)]
+                    REF_VENDAS / 'mapa-das-vendas.md', ROOT / 'commands/vendas.md', *(ROOT / 'agents' / f'{n}.md' for n in AGENTES_DE_VENDAS)]
         for arquivo in arquivos:
             texto = ler(arquivo)
             with self.subTest(arquivo=arquivo.name):
@@ -237,6 +237,21 @@ class VendaSeparadaDoRoteiroTest(unittest.TestCase):
                 self.assertNotRegex(texto, r'\[(equipe|material oficial|resumo de aula)')
                 self.assertNotRegex(texto, r'\[Aula \d')
 
+
+    def test_a_rota_do_mapa_das_vendas(self):
+        # A reunião segue o Mapa das Vendas: passos 0 a 6 e o depois, com o preço só no passo 5.
+        mapa = ler(REF_VENDAS / 'mapa-das-vendas.md')
+        for passo in ('### Passo 0', '### Passo 1', '### Passo 2', '### Passo 3', '### Passo 4', '### Passo 5',
+                      '### Passo 6', '### Depois da reunião', '## Objeções, pelo mapa', '## Os nomes do mapa'):
+            with self.subTest(passo=passo):
+                self.assertIn(passo, mapa)
+        self.assertIn('**Preço aqui não.**', mapa)
+        self.assertIn('uma vez só', mapa)
+        self.assertIn('](references/mapa-das-vendas.md)', ler(VENDAS / 'SKILL.md'))
+        self.assertIn('](mapa-das-vendas.md)', ler(REF_VENDAS / 'prospeccao.md'))
+        for nome in ('preparador-de-reuniao', 'quebrador-de-objecoes'):
+            with self.subTest(agente=nome):
+                self.assertIn('`skills/sofia-vendas/references/mapa-das-vendas.md`', ler(ROOT / 'agents' / f'{nome}.md'))
 
 if __name__ == '__main__':
     unittest.main()
