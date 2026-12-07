@@ -148,6 +148,14 @@ revise primeiro corte, depois visuais e acabamento, preservando as aprovações 
 recebidas. Pedido direto de ajuste ou legenda não exige um novo ciclo de aprovação.
 Cards de plano e de cobrança seguem o protocolo próprio do plugin.
 
+**Ajuste muda só o item afetado.** Num rascunho do CapCut, altere o elemento
+existente (texto, clipe, faixa de áudio) e releia só ele; não refaça o rough cut
+nem remonte a timeline. Num projeto do formato `analise` (com `edicao/plano.json`),
+use `scripts/ajustar.py`, uma chamada por pedido: ele muda o item pelo endereço,
+recompõe só os trechos tocados (som nunca recompõe imagem), monta o master por
+concatenação sem recodificar e mede o trecho que mudou. Regras e prova com números
+em [eficiencia.md](referencias/eficiencia.md).
+
 Revise também a pertinência segundo Sofia: o público entende a ideia, a imagem
 acrescenta algo e a promessa encontra entrega no material? Validação estrutural
 não responde a isso. Registre a correção no projeto; para transformá-la em regra

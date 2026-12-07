@@ -53,11 +53,13 @@ chamada, e nunca mais?»**
    pasta de rascunho. O formato `analise` tem `transcrever.py` →
    `silencio.py` → `render_analise.py` → `qa_analise.py`. O que faltar entra
    **no plugin**, com docstring do porquê, e é commitado — não some com a sessão.
-2. **Ajuste é edição de JSON, e o render decide o que refazer.** Mudou o
-   ganho da música: edite `plano.json` e rode `render_analise.py`. Ele refaz
+2. **Ajuste é uma chamada do `ajustar.py`, e o render decide o que refazer.**
+   Mudou o ganho da música: `ajustar.py <projeto> --set ganho=0.02`. Ele refaz
    a mistura (3 s) e zero segmentos de imagem. Mudou um insert: refaz os
-   segmentos daquele insert. O `manifesto.json` diz o que foi refeito; se ele
-   diz que refez tudo, alguma chave está errada — investigue antes de esperar.
+   segmentos daquele insert. O `manifesto.json` e a última linha do script
+   dizem o que foi refeito; se dizem que refez tudo, alguma chave está errada,
+   investigue antes de esperar. Nunca um script de ajuste na pasta de rascunho
+   e nunca `--limpar` para ajustar: veja "Ajustar sem refazer o vídeo inteiro".
 3. **Número antes de imagem.** `qa_analise.py` sem `--folha` primeiro. A folha
    entra quando um número reprova e é preciso ver ONDE, ou para a conferência
    final de um cartão novo. Uma imagem por pergunta, nunca uma por dúvida.
@@ -88,8 +90,8 @@ chamada, e nunca mais?»**
 | Peça | Antes | Agora |
 | --- | --- | --- |
 | composição | 1 processo, PNG por quadro, recodifica tudo | N processos, pipe direto ao ffmpeg, segmentos de 2 s com chave de conteúdo, master por concatenação sem recodificar |
-| ajuste de música | render inteiro (~10 min) | só a mistura (~3 s) |
-| ajuste de um insert | render inteiro | os segmentos daquele insert (~1–2 min) |
+| ajuste de música | render inteiro (~10 min) | só a mistura (~3 s), em `ajustar.py --set ganho=…` |
+| ajuste de um insert | render inteiro | os segmentos daquele insert, por endereço (`ajustar.py --set M03_1.ate=…`) |
 | entrega com capa | recodificar o corpo (18 min no 14) | capa vira segmento; concatenação (segundos) |
 | A-roll | extraído por posição no corte | por quadro LOCAL do take: mudar o corte não invalida |
 | transcrição | sempre do zero, CPU FP32 | cache por conteúdo; MLX na GPU quando existe |
@@ -100,6 +102,91 @@ chamada, e nunca mais?»**
 O ganho não é só de relógio. É de **turnos**: um ajuste que antes eram
 «editar o script → rodar → vigiar → ler a folha → corrigir → rodar de novo»
 vira «editar o JSON → rodar → ler seis linhas».
+
+## Ajustar sem refazer o vídeo inteiro (versão 2.11.0)
+
+O pedido do dono: quando a pessoa pede um ajuste, a Sofia não refaz o vídeo inteiro. Muda só o
+item afetado, de um jeito que gaste pouco token e pouco tempo.
+
+**O que já existia, e o que era só texto.** Das nove regras acima, o motor já cumpria as de cache
+(7), de paralelo (8) e de master sem recodificar. A regra 2 («ajuste é edição de JSON») era só
+texto: a Sofia abria o `plano.json`, achava o item pela posição, editava, rodava o render, rodava o
+QA e olhava a folha do vídeo inteiro. Cinco ou mais chamadas por ajuste, e cada uma dependia dela
+lembrar o comando. Faltava também endereço fixo para os itens (a posição muda quando entra um
+item), ganho da voz e efeito sonoro (só o ganho da música existia), um jeito de desfazer, uma
+conta do custo antes de gastar e uma folha só do trecho que mudou.
+
+**O que mudou (tudo em `scripts/ajustar.py`, uma chamada por pedido).**
+
+| Peça | Como funciona |
+| --- | --- |
+| item com endereço | cada insert, efeito, capítulo e faixa tem um `id` (`M03_1`, `fx1`, `cap1`, `musica.cama`). O id é gravado no `plano.json` na primeira vez e fica; pôr um item antes de outro não renomeia ninguém |
+| ajuste por endereço | `--set M03_1.ate=14.2`, `--remover`, `--adicionar`, `--ops`; o script confere endereço, campo, tempo e número antes de compor e diz os endereços parecidos quando há erro de digitação |
+| o que o ajuste toca | compara o plano novo com o do último vídeo e diz se mexeu em imagem, em som ou só numa nota (`porque`); só a imagem recompõe quadros |
+| som nunca recompõe imagem | `ganho`, `vozGanho`, `cruzada`, troca de faixa e `efeitos` entram só na chave da mistura de áudio |
+| só o que mudou | o render é o mesmo de antes (chave de conteúdo por trecho, concatenação `-c copy`); a capa e a entrega também não recodificam o corpo |
+| medir em vez de olhar | `manifesto.json` ganhou `quadrosRecompostos` e `trechos` (de, até, em segundos); a última linha do script diz «refeito: X de Y trechos · N de M quadros»; a folha é só do trecho que mudou (`oficina/ajuste/folha.jpg`) |
+| conta antes, volta depois | `--simular` diz quantos quadros vai compor, sem gravar nada (nem com `--desfazer`); `--desfazer` volta ao plano anterior e o vídeo anterior sai da cache, sem compor, já depois do primeiro ajuste |
+| confere tudo antes de gravar | endereço, campo, número, tempo e se cada arquivo citado (`arq` de fonte, faixa e efeito) existe; o `plano.json` só muda para renderizar e volta byte a byte se o render falhar; o histórico só avança com o vídeo pronto |
+| todo campo na chave certa | cada campo que o render lê entra na chave do trecho (imagem) ou na da mistura (áudio); `test_cada_campo_do_plano_toca_a_chave_certa` percorre `CAMPOS` e falha se um campo novo ficar sem chave |
+
+Tudo isso vale para o formato `analise`. No CapCut e no DaVinci a regra é a mesma (mudar só o
+clipe, o texto ou a faixa afetada e reler só ele), mas sem cache de trecho: lá a montagem fica na
+timeline do editor.
+
+### Prova com números
+
+Projeto sintético (`tests/projeto_demo.py`, sem mídia de terceiros): um take de 12 s a 1080×1920
+feito pelo `lavfi` do ffmpeg, três momentos, cinco cartões, um capítulo, música de fundo e um
+efeito sonoro. Medição repetível: `python3 tests/prova_ajuste.py <pasta> [--segundos N]`.
+Os quadros e os trechos são contas exatas (os três ensaios deram o mesmo número); o tempo é a
+mediana de três ensaios, numa máquina com carga de outras sessões (a carga variou de 15 a 100),
+então vale como ordem de grandeza.
+
+| Ajuste pedido (vídeo de 12 s, 360 quadros) | Quadros recompostos | Trechos refeitos | Tempo |
+| --- | --- | --- | --- |
+| primeira rodada (tudo é novo) | 360 (100%) | 13 de 13 | 39,0 s |
+| um insert: cartão do modo 3 para o 2 | 45 (12%) | 1 de 14 | 16,4 s |
+| um insert: o cartão entra 0,3 s depois | 62 (17%) | 3 de 17 | 18,1 s |
+| insert novo, antes de outro (M03) | 36 (10%) | 3 de 20 | 8,7 s |
+| volume da música (`ganho` 0,034 para 0,02) | 0 | 0 | 2,6 s |
+| volume do efeito sonoro | 0 | 0 | 2,3 s |
+| desfazer o ajuste anterior | 0 | 0 | 1,8 s |
+| entrega com capa (capa vira um trecho a mais) | 24 (a capa) | 1 de 21 | 3,8 s |
+| controle: refazer tudo (`--limpar`) | 360 (100%) | 13 de 13 | 27,9 s |
+
+O mesmo projeto com 36 s (1 080 quadros, um ensaio): primeira rodada 1 080 quadros e 66,3 s; refazer
+tudo, 1 080 quadros e 43,6 s; um insert, 45 quadros e 21,2 s; volume, 0 quadros e 8,0 s; efeito
+sonoro, 0 quadros e 5,1 s; desfazer, 0 quadros e 3,7 s. O ajuste de insert continua em torno de
+20 s, e o vídeo inteiro passou de 28 s para 44 s (a primeira rodada, de 39 s para 66 s): o ganho
+cresce com o tamanho do vídeo, porque o ajuste custa o trecho e o vídeo inteiro custa tudo. O corpo do vídeo não foi
+recodificado em nenhum ajuste (o vídeo do master sai com o mesmo hash depois de um ajuste de som e
+depois de um desfazer; `tests/test_ajustar.py`).
+
+**Um achado que o número obriga a dizer.** O motor de antes, medido do mesmo jeito
+(`prova_ajuste.py --antes <scripts antigos>`), já recompunha os mesmos 45 quadros num insert (14,0 s)
+e 0 no volume da música (3,9 s). Ou seja: a economia de quadros e de relógio já estava no motor. O
+que esta versão acrescenta é o que o motor não fazia: endereço fixo, o ajuste em uma chamada, o
+som que antes não tinha ganho próprio (voz e efeito), a conta antes (`--simular`), o desfazer de
+graça, a medição de quadros recompostos, a folha só do trecho (87 KB e 1 568×714 px, contra 217 KB
+e 1 568×1 098 px da folha do vídeo inteiro de 12 s; num vídeo de minutos a folha inteira cresce, a do
+trecho não) e a extração do A-roll, que refazia a última linha do corte em toda rodada (1,3 s a mais
+por ajuste). Cada ajuste passou de «ler o plano, editar, rodar o render, rodar o QA, abrir a folha
+inteira» (5 chamadas ou mais) para uma.
+
+**Copiar ou mover o projeto não invalida a cache.** A chave de cada trecho não leva mais o caminho
+absoluto dos quadros: cada arquivo entra pelo caminho relativo à pasta do projeto mais o conteúdo
+(tamanho e cabeça e cauda de 8 MB, que num JPEG de quadro é o arquivo inteiro). Numa cópia do projeto
+para outra pasta, o render refaz 0 quadros e um ajuste de volume também (teste
+`test_projeto_copiado_para_outra_pasta_nao_recompoe_nada`). Custo único: a primeira rodada depois de
+atualizar recompõe os projetos antigos, porque a chave mudou de formato.
+
+**Próximos passos (registrados, não feitos).** (1) Legenda, cena e zoom ainda não têm endereço próprio
+no `ajustar.py`: a legenda só pela grafia (`grafia.PALAVRA`) e o zoom vem do `cartao.py`. (2) A chave do
+trecho lê e faz o hash de cada JPEG de quadro a cada chamada: no vídeo de 12 s são 361 arquivos, 50 MB e
+0,3 s; o custo cresce com o vídeo (um vídeo de 4 600 quadros fica em torno de 4 s e 0,6 GB lidos por
+ajuste, mesmo no de volume), longe dos minutos de refazer tudo, mas é custo por vídeo, não por ajuste.
+Guardar a assinatura em disco por (caminho, tamanho, data) zera isso.
 
 ## Como se mede, hoje
 

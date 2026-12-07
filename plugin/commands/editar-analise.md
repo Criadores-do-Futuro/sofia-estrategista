@@ -59,11 +59,38 @@ plugin em uma chamada.** Nada de pipeline na pasta de rascunho.
    `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/custos.py --projeto <projeto>`
    (`--por-pedido` abre por pedido do dono; `--desde <ISO>` recorta o dia.)
 
-**Ajuste pedido pelo dono** («abaixa a música», «troca o insert de 1:48»): edite
-`plano.json` (ou `dados.json`, se for corte), rode o passo 3 e o passo 4 com
-`--comparar`. Não releia o vídeo inteiro; leia o manifesto e a comparação.
+**Ajuste pedido pelo dono** («abaixa a música», «troca o insert de 1:48», «tira esse
+cartão»): **uma chamada do `ajustar.py`, em todo ajuste.** Nunca refaça o vídeo
+inteiro e nunca escreva script na pasta de rascunho.
+`python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/ajustar.py <projeto> listar`
+mostra o endereço de cada item do plano (`M03_1` é um insert, `fx1` um efeito sonoro,
+`cap1` um capítulo, `musica.cama` uma faixa). O endereço é fixo: pôr um item novo antes
+de outro não muda o nome dos que já existem. Depois, o pedido inteiro em uma chamada:
+
+```
+ajustar.py <projeto> --set M03_1.ate=14.2 --set ganho=0.02     # muda campos
+ajustar.py <projeto> --remover M05_0                           # tira um insert ou efeito
+ajustar.py <projeto> --adicionar M03 '{"tipo":"frase","de":9,"ate":10,"linhas":["..."]}'
+ajustar.py <projeto> --set M03_1.ate=14.2 --simular            # só conta o custo, não grava
+ajustar.py <projeto> --desfazer                                # volta ao vídeo anterior
+```
+
+O script confere o pedido antes de compor (endereço, campo, tempo, número), diz o que o
+ajuste toca (imagem, som ou só uma nota) e refaz só isso: ajuste de **som** (volume da
+música `ganho`, `vozGanho`, `cruzada`, efeito sonoro, troca de faixa) nunca recompõe um
+quadro; ajuste de **insert** recompõe só os trechos dele; o master é montado por
+concatenação sem recodificar, e a capa e a entrega também (`--entrega N`). No fim ele
+mede (os mesmos números do passo 4) e imprime quantos trechos e quadros foram refeitos.
+Se o trecho mudou, gera uma folha pequena só dele (`edicao/oficina/ajuste/folha.jpg`,
+`--quadros N`, `--sem-folha` para não gerar): é a única imagem a abrir, nunca o vídeo
+inteiro. Se o número de quadros refeitos for muito maior do que o ajuste explica,
+investigue a chave antes de repetir. Corte (`dados.json`) ainda é com `decupar.py` e
+`silencio.py`; depois, passo 3 e passo 4.
 
 **Entrega**: escolhido o quadro limpo da capa (N) e escrito `publicacao.json`,
-`render_analise.py <projeto> --entrega N` gera `edicao/entrega/master-final.mp4`
-sem recodificar o corpo. Publicar segue `referencias/publicacao.md` — nunca sem
+`python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/render_analise.py <projeto> --entrega N`
+gera `edicao/entrega/master-final.mp4` sem recodificar o corpo. Num projeto que já tem
+ajustes, use `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/ajustar.py <projeto> --set <campo>=<valor> --entrega N`
+(o `--set` pode repetir o valor que já está no plano; sozinho, `--entrega N` não faz
+nada no `ajustar.py`), para o histórico do `--desfazer` acompanhar. Publicar segue `referencias/publicacao.md` — nunca sem
 o sim explícito na conversa.
