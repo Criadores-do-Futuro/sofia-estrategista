@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover - sem o PyYAML (pip install pyyaml), os 
 # administradores do site; as quatro agenda_*_compromisso(s) são a agenda pessoal de cada aluno.
 FERRAMENTAS_DO_CONECTOR = set('''
 agenda_apagar_compromisso agenda_criar_evento agenda_editar_compromisso agenda_editar_evento agenda_listar_eventos
-agenda_marcar_compromisso agenda_meus_compromissos avatar_apagar avatar_editar avatar_listar avatar_salvar avatar_ver
+agenda_marcar_compromisso agenda_meus_compromissos aulas_buscar_cortes aulas_montar_feed avatar_apagar avatar_editar avatar_listar avatar_salvar avatar_ver
 buscar_no_curso cerebro_bolha cerebro_buscar
 cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_habilidade_apagar cerebro_habilidade_criar
 cerebro_habilidade_evoluir cerebro_habilidade_ligar cerebro_habilidades cerebro_indice cerebro_ler
