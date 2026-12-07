@@ -92,13 +92,15 @@ lado, cabeça inclinada): use antes de fazer o avatar falar.
 Com o conector ligado, carregue `avatares` do conector uma vez na conversa (nos apps sem skills do conector,
 `sofia_metodo` com `guias/avatares`) e chame `avatar_salvar` com um item por
 estilo escolhido: `nome` (ex.: "Ana, flat"), `tipo: "codigo"`, `estilo`, `origem`, `ficha`, `receita` e
-`enviarImagem: true`. A resposta traz um comando por avatar, com um link que vale 15 minutos:
+`enviarImagem: true`. Com `origem: fotos-com-autorizacao`, pergunte ao aluno, antes de chamar, se a pessoa
+autorizou por escrito o uso da imagem dela e, só com o sim dele, mande `autorizacaoConfirmada: true`: sem isso o
+site não guarda. A resposta traz um comando por avatar, com um link que vale 15 minutos e serve para um envio só:
 
 ```sh
 curl -sS -X PUT --data-binary @<pasta>/desenhos/flat-envio.webp "<link da resposta>"
 ```
 
-Rode cada comando com o arquivo do estilo certo e confira a resposta ("Imagem recebida"). O primeiro avatar
+Rode cada comando com o arquivo do estilo certo e confira a resposta (`Imagem guardada no avatar "<nome>".`). Se o link já foi usado ou venceu, peça outro com `avatar_editar` e `enviarImagem: true`. O primeiro avatar
 vira o principal; se a pessoa quiser outro, `principal: true`. Para mudar depois um avatar guardado (o nome,
 a receita ajustada, a imagem nova ou virar o principal), `avatar_editar` com só o que muda. Diga em uma linha o que guardou, com o link
 `/avatares`. Sem o conector, a pasta local é o guardado: diga isso e que, com o conector, o avatar fica no site.

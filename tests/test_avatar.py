@@ -70,12 +70,32 @@ class ArquivosDaSkill(unittest.TestCase):
         fotos = (SKILL / 'referencias/fotos.md').read_text(encoding='utf-8')
         self.assertIn('não vão para o site', fotos)
 
+    def test_skill_confere_a_resposta_real_do_site_e_a_autorizacao(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertNotIn('Imagem recebida', skill)
+        self.assertIn('Imagem guardada no avatar', skill)  # o texto de receberImagem.ts do site
+        self.assertIn('autorizacaoConfirmada: true', skill)
+        self.assertIn('um envio só', skill)
+
+    def test_navegador_sem_no_sandbox_fixo_nem_caminho_de_versao(self):
+        texto = (SKILL / 'scripts/navegador.mjs').read_text(encoding='utf-8')
+        self.assertNotIn('chromium-1243', texto)
+        self.assertNotIn("args: ['--no-sandbox']", texto)
+
 
 @unittest.skipUnless(TEM_NODE, 'Node necessário')
 class Scripts(unittest.TestCase):
     def test_javascript_sem_erro_de_sintaxe(self):
         for arquivo in [SKILL / 'desenhista/avatar.js', *SKILL.glob('scripts/*.mjs')]:
             node('--check', arquivo)
+
+    def test_sandbox_do_chrome_so_some_no_linux_como_root(self):
+        codigo = (
+            "import { argumentosDoChrome as a } from '" + (SKILL / 'scripts/navegador.mjs').as_uri() + "';"
+            "console.log(JSON.stringify([a('linux', 0), a('linux', 501), a('darwin', 0), a('win32', undefined)]));"
+        )
+        r = node('--input-type=module', '-e', codigo)
+        self.assertEqual(json.loads(r.stdout), [['--no-sandbox'], [], [], []])
 
     def test_pede_os_argumentos(self):
         self.assertNotEqual(node(SKILL / 'scripts/desenhar.mjs', ok=False).returncode, 0)
