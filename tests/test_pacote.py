@@ -193,8 +193,8 @@ class TextoDoPacoteTest(unittest.TestCase):
         self.assertIn('Customize › Connectors › Sofia › Tool permissions', secao)
         self.assertIn('Needs approval', secao)
         pedem = set(re.findall(r'mcp__plugin_sofia-estrategista_sofia-estrategista__([a-z_]+)"', secao.split('"ask"', 1)[1]))
-        self.assertEqual(len(pedem), 10)
-        self.assertIn('Deixe as dez que apagam', secao)
+        self.assertEqual(len(pedem), 11)
+        self.assertIn('Deixe as onze que apagam', secao)
         # A lista vem do servidor quando o checkout do site está à mão (SOFIA_WEBAPP); sem ele, só a conta.
         servidor = anotacoes_do_servidor()
         if servidor:
@@ -223,7 +223,7 @@ class TextoDoPacoteTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r'`([a-z_]+)`', linha_muda)) - {'destructiveHint', 'true'}, set(servidor['pedem_confirmacao']))
         outras = len(servidor['muda']) - len(servidor['pedem_confirmacao'])
         self.assertIn(f'As outras {outras} gravam', linha_muda)
-        numeros = {3: 'três', 6: 'seis', 9: 'nove', 10: 'dez', 12: 'doze'}
+        numeros = {3: 'três', 6: 'seis', 9: 'nove', 10: 'dez', 11: 'onze', 12: 'doze'}
         self.assertIn(f"Deixe as {numeros[len(servidor['pedem_confirmacao'])]} que apagam", secao)
         self.assertIn(f"as {len(servidor['muda'])} estão marcadas", secao)
 

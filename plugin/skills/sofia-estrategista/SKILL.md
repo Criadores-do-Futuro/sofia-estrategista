@@ -99,7 +99,7 @@ O que falta de uma etapa não trava a seguinte: diga em uma frase por que aquilo
 - **Lapidar antes de Gravar você sugere**, em uma frase, com o porquê e o link do Lapidar. A escolha é dela.
 
 ### Começo da conversa
-`sofia_meus_videos` (o que está em andamento e o caminho de cada coluna) e, se a pessoa falar dos cards, `planejamento_quadro`. Pedido com o código do card vai direto ao card. Pedido com uma referência para modelar vai para "Modelar uma referência". Pedido de venda vai para a skill `sofia-vendas`. Pergunta sobre a etapa do curso: `onde_estou`.
+`sofia_meus_videos` (o que está em andamento e o caminho de cada coluna) e, se a pessoa falar dos cards, `planejamento_quadro`. Pedido com o código do card vai direto ao card. Pedido com uma referência para modelar vai para "Modelar uma referência". Pedido de venda vai para a skill `sofia-vendas`. Pedido de avatar (um avatar para os vídeos, um vídeo com avatar, "um desenho meu", avatar feito por IA) vai para a skill `sofia-avatar`; o roteiro que o avatar fala continua por esta skill. Pergunta sobre a etapa do curso: `onde_estou`.
 
 ### Modelar uma referência
 Antes de "Ideias de vídeo": o card que modela uma referência, ou um vídeo, link ou roteiro de referência mandado na conversa. Pergunte "quer modelar esta referência?" só se não estiver claro. Pacote `tipo: "modelagem"` e UM roteiro. Carregue `caminho-modelar` do conector (skill; sem skills, `sofia_metodo` com `caminhos/modelar`) antes do pacote: o pacote da modelagem não traz o caminho.
@@ -191,7 +191,7 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, carregue 
 
 ## Versão e atualização
 
-Esta é a versão 2.10.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o conector, a escrita e a edição de vídeo num plugin só, com o método do curso só no conector, depois do login. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.11.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o conector, a escrita e a edição de vídeo num plugin só, com o método do curso só no conector, depois do login. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 
@@ -199,3 +199,4 @@ Esta é a versão 2.10.0 da Sofia Estrategista (plugin `sofia-estrategista`, do 
 - Editar o vídeo gravado ou aprender um estilo de edição: a skill `sofia-editora`.
 - Vender: prospecção, alvos, presentes, reunião, preço, objeção e contrato com cliente: a skill `sofia-vendas`, a mentora de vendas.
 - Fazer um desenho animado do zero: a skill `sofia-animacao`. O roteiro e o hook continuam por esta skill; a `sofia-animacao` desenha, anima e põe o som.
+- Criar o avatar da pessoa para os vídeos (desenhado pela Sofia em todos os estilos, ou realista num serviço), guardar no site e fazer o avatar falar: a skill `sofia-avatar`.

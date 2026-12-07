@@ -103,7 +103,7 @@ O ganho não é só de relógio. É de **turnos**: um ajuste que antes eram
 «editar o script → rodar → vigiar → ler a folha → corrigir → rodar de novo»
 vira «editar o JSON → rodar → ler seis linhas».
 
-## Ajustar sem refazer o vídeo inteiro (versão 2.10.0)
+## Ajustar sem refazer o vídeo inteiro (versão 2.11.0)
 
 O pedido do dono: quando a pessoa pede um ajuste, a Sofia não refaz o vídeo inteiro. Muda só o
 item afetado, de um jeito que gaste pouco token e pouco tempo.

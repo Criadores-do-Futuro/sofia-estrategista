@@ -30,7 +30,7 @@ trabalho grandes (projeto, quadros, MP4) vão para uma pasta da pessoa, fora do 
 
 Antes de desenhar, a Sofia precisa de quatro coisas. Pergunte só o que faltar, em uma mensagem curta:
 
-1. **Quem**: os personagens (quantos, jeito, roupa, cor do cabelo), ou "pode criar".
+1. **Quem**: os personagens (quantos, jeito, roupa, cor do cabelo), ou "pode criar". Se a pessoa quer ela mesma no filme, use o avatar dela (skill `sofia-avatar`: `avatar_ver` traz a receita e o `desenhista/avatar.js` desenha o mesmo rosto em qualquer pose).
 2. **Onde e quando**: o lugar e a hora do dia. A hora decide a luz do filme inteiro.
 3. **O que acontece e o que muda**: a ação e a virada (o gesto, o olhar, a surpresa).
 4. **Duração e formato**: o padrão é 10 a 15 s, vertical 1080x1920 para Reels e TikTok. Horizontal 1920x1080 para YouTube.
