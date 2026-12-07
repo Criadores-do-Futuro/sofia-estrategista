@@ -151,7 +151,7 @@ docs/manual.html             o template do manual interativo que o setup preench
 **Formato `analise`** (comentário sobre a peça de outra pessoa): `/sofia-estrategista:editar-analise
 <projeto>` roda transcrever → cortar (`dados.json`, `silencio.py`) → renderizar
 (`plano.json`, `render_analise.py`) → medir (`qa_analise.py`) → entrega, e um ajuste
-refaz só o que tocou.
+refaz só o que tocou, em uma chamada de `ajustar.py` (`--entrega N` também).
 
 **Do transcript ao MP4 em Remotion:**
 

@@ -89,5 +89,7 @@ investigue a chave antes de repetir. Corte (`dados.json`) ainda é com `decupar.
 
 **Entrega**: escolhido o quadro limpo da capa (N) e escrito `publicacao.json`,
 `render_analise.py <projeto> --entrega N` gera `edicao/entrega/master-final.mp4`
-sem recodificar o corpo. Publicar segue `referencias/publicacao.md` — nunca sem
+sem recodificar o corpo. Num projeto que já tem ajustes, use `ajustar.py <projeto>
+--entrega N` junto de um `--set` (pode repetir o valor que já está no plano), para
+o histórico do `--desfazer` acompanhar. Publicar segue `referencias/publicacao.md` — nunca sem
 o sim explícito na conversa.

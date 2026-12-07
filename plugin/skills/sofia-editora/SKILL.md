@@ -54,7 +54,7 @@ O passo a passo de cada etapa, a direção editorial (cortes, J-cut e L-cut, leg
 
 ## Ajustar um vídeo já montado (sem refazer o vídeo inteiro)
 
-Quando a pessoa pede um ajuste ("abaixa a música", "troca esse cartão", "tira esse zoom", "a legenda está atrasada"), mude **só o item afetado**. Refazer o vídeo inteiro gasta tempo e tokens à toa. Cada ajuste é uma chamada, e o que não foi tocado fica como estava.
+Quando a pessoa pede um ajuste ("abaixa a música", "troca esse cartão", "tira esse efeito sonoro", "muda o texto do capítulo"), mude **só o item afetado**. No formato `analise`, zoom e o tempo da legenda não têm endereço no `ajustar.py` (a legenda só pela grafia das palavras, `grafia.PALAVRA`): para esses, diga a limitação em vez de refazer o vídeo. Refazer o vídeo inteiro gasta tempo e tokens à toa. Cada ajuste é uma chamada, e o que não foi tocado fica como estava.
 
 1. **Projeto do formato `analise`** (tem `edicao/plano.json` e `edicao/dados.json`, montado por `/sofia-estrategista:editar-analise`): use sempre o mesmo script, em uma chamada.
    - `python3 "$RAIZ/skills/beditor/scripts/ajustar.py" PROJETO listar` mostra o endereço de cada item (`M03_1` insert, `fx1` efeito sonoro, `cap1` capítulo, `musica.cama` faixa). O endereço não muda quando entra um item novo.

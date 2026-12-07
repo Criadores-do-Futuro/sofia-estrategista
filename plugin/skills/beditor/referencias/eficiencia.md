@@ -126,7 +126,9 @@ conta do custo antes de gastar e uma folha só do trecho que mudou.
 | som nunca recompõe imagem | `ganho`, `vozGanho`, `cruzada`, troca de faixa e `efeitos` entram só na chave da mistura de áudio |
 | só o que mudou | o render é o mesmo de antes (chave de conteúdo por trecho, concatenação `-c copy`); a capa e a entrega também não recodificam o corpo |
 | medir em vez de olhar | `manifesto.json` ganhou `quadrosRecompostos` e `trechos` (de, até, em segundos); a última linha do script diz «refeito: X de Y trechos · N de M quadros»; a folha é só do trecho que mudou (`oficina/ajuste/folha.jpg`) |
-| conta antes, volta depois | `--simular` diz quantos quadros vai compor, sem gravar; `--desfazer` volta ao plano anterior e o vídeo anterior sai da cache, sem compor |
+| conta antes, volta depois | `--simular` diz quantos quadros vai compor, sem gravar nada (nem com `--desfazer`); `--desfazer` volta ao plano anterior e o vídeo anterior sai da cache, sem compor, já depois do primeiro ajuste |
+| confere tudo antes de gravar | endereço, campo, número, tempo e se cada arquivo citado (`arq` de fonte, faixa e efeito) existe; o `plano.json` só muda para renderizar e volta byte a byte se o render falhar; o histórico só avança com o vídeo pronto |
+| todo campo na chave certa | cada campo que o render lê entra na chave do trecho (imagem) ou na da mistura (áudio); `test_cada_campo_do_plano_toca_a_chave_certa` percorre `CAMPOS` e falha se um campo novo ficar sem chave |
 
 Tudo isso vale para o formato `analise`. No CapCut e no DaVinci a regra é a mesma (mudar só o
 clipe, o texto ou a faixa afetada e reler só ele), mas sem cache de trecho: lá a montagem fica na
@@ -178,6 +180,13 @@ absoluto dos quadros: cada arquivo entra pelo caminho relativo à pasta do proje
 para outra pasta, o render refaz 0 quadros e um ajuste de volume também (teste
 `test_projeto_copiado_para_outra_pasta_nao_recompoe_nada`). Custo único: a primeira rodada depois de
 atualizar recompõe os projetos antigos, porque a chave mudou de formato.
+
+**Próximos passos (registrados, não feitos).** (1) Legenda, cena e zoom ainda não têm endereço próprio
+no `ajustar.py`: a legenda só pela grafia (`grafia.PALAVRA`) e o zoom vem do `cartao.py`. (2) A chave do
+trecho lê e faz o hash de cada JPEG de quadro a cada chamada: no vídeo de 12 s são 361 arquivos, 50 MB e
+0,3 s; o custo cresce com o vídeo (um vídeo de 4 600 quadros fica em torno de 4 s e 0,6 GB lidos por
+ajuste, mesmo no de volume), longe dos minutos de refazer tudo, mas é custo por vídeo, não por ajuste.
+Guardar a assinatura em disco por (caminho, tamanho, data) zera isso.
 
 ## Como se mede, hoje
 
