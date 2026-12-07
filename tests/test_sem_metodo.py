@@ -80,12 +80,13 @@ PERMITIDOS = {
     'sofia-vendas': set(),
 }
 
-# O que o site serve (origin/main em a6d8b59, depois do PR 197, mais o guia avatares da 2.10.0). Com SOFIA_WEBAPP,
-# vale o checkout.
+# O que o site serve (origin/main em d7bc980, depois do PR 212, com as habilidades video-* do PR 211, mais o guia
+# avatares da 2.10.0). Com SOFIA_WEBAPP, vale o checkout.
 SKILLS_DO_CONECTOR = set("""
 sofia quadro vendas perfis referencias cerebro avatares caminho-ideias caminho-roteiro caminho-modelar equipe-sem-agentes
 caminho-edicao venda-cobrar-mais venda-montar-a-oferta venda-conduzir-a-reuniao venda-identificacao-e-urgencia
 venda-objecoes-e-sumiu venda-renovar-indicar-e-crescer caminho-gravar caminho-perfil caminho-feed caminho-da-venda
+video-pedido video-direcao video-por-codigo video-personagem video-previa-low-poly video-conector-pago
 """.split())
 GUIAS = {'sofia', 'quadro', 'vendas', 'perfis', 'referencias', 'cerebro', 'avatares'}
 PECAS_DO_METODO = set("""
