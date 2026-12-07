@@ -1,6 +1,6 @@
 ---
 name: sofia-editora
-description: A Sofia como editora de vídeo. Edita gravações brutas direto na timeline do CapCut ou do DaVinci Resolve, do card do planejamento até o projeto salvo, e aprende um estilo de edição a partir de um vídeo já editado (todos os quadros, o som, os cortes, os movimentos, a legenda e o lettering) para virar um guia que ela aplica nos próximos brutos. Use quando a pessoa pedir para editar, cortar, decupar, montar, legendar, pôr lettering, zoom, motion ou trilha, aplicar ou criar um estilo de edição, aprender a edição de uma referência, ver os estilos guardados, ou mexer num projeto do CapCut ou do DaVinci. Para ideia, pesquisa, hook e roteiro, use a skill sofia-estrategista.
+description: A Sofia como editora de vídeo. Edita gravações brutas direto na timeline do CapCut ou do DaVinci Resolve, do card do planejamento até o projeto salvo, e aprende um estilo de edição a partir de um vídeo já editado (todos os quadros, o som, os cortes, os movimentos, a legenda e o lettering) para virar um guia que ela aplica nos próximos brutos. Use quando a pessoa pedir para editar, cortar, decupar, montar, legendar, pôr lettering, zoom, motion ou trilha, ajustar um vídeo já montado (abaixar a música, trocar ou tirar um cartão) sem refazer tudo, aplicar ou criar um estilo de edição, aprender a edição de uma referência, ver os estilos guardados, ou mexer num projeto do CapCut ou do DaVinci. Para ideia, pesquisa, hook e roteiro, use a skill sofia-estrategista.
 ---
 
 # Sofia Editora
@@ -51,6 +51,19 @@ O passo a passo de cada etapa, a direção editorial (cortes, J-cut e L-cut, leg
 7. **Montar no editor.** CapCut Web, CapCut Desktop ou DaVinci Resolve, pelo caminho de [references/editores.md](references/editores.md). Motion pelo caminho de [references/motion.md](references/motion.md).
 8. **Conferir.** Releia o projeto salvo (read-back) e compare com o plano. Compare a prévia com o guia de estilo, bloco a bloco, e corrija o que destoa. Revise fala, sincronia da boca, legenda, texto na tela pelo Piso e som.
 9. **Entregar.** Diga onde ficou o projeto, o que ficou para fazer à mão e o que não deu para conferir. Exportar só se a pessoa pedir.
+
+## Ajustar um vídeo já montado (sem refazer o vídeo inteiro)
+
+Quando a pessoa pede um ajuste ("abaixa a música", "troca esse cartão", "tira esse zoom", "a legenda está atrasada"), mude **só o item afetado**. Refazer o vídeo inteiro gasta tempo e tokens à toa. Cada ajuste é uma chamada, e o que não foi tocado fica como estava.
+
+1. **Projeto do formato `analise`** (tem `edicao/plano.json` e `edicao/dados.json`, montado por `/sofia-estrategista:editar-analise`): use sempre o mesmo script, em uma chamada.
+   - `python3 "$RAIZ/skills/beditor/scripts/ajustar.py" PROJETO listar` mostra o endereço de cada item (`M03_1` insert, `fx1` efeito sonoro, `cap1` capítulo, `musica.cama` faixa). O endereço não muda quando entra um item novo.
+   - `... PROJETO --set M03_1.ate=14.2 --set ganho=0.02` muda campos. `--remover ID` tira um item. `--adicionar MOMENTO 'JSON'` põe um novo. `--simular` só conta o custo. `--desfazer` volta ao vídeo anterior.
+   - Som (volume, música, efeito sonoro) nunca recompõe a imagem. Insert recompõe só os trechos dele. O master sai por concatenação sem recodificar, e a capa e a entrega também.
+   - No fim o script mede e diz quantos trechos e quadros refez. Se mudou imagem, gera uma folha pequena só do trecho que mudou. Essa folha é a única imagem para olhar: não releia o vídeo inteiro.
+   - Não escreva script novo para um ajuste. Se o script não faz o que a pessoa pediu, conte a limitação e proponha a alternativa.
+2. **Projeto na timeline do CapCut ou do DaVinci:** mude só o clipe, o texto ou a faixa afetada, pela integração do editor. Releia só o item que você mexeu (read-back) e compare com o plano. Não recrie o projeto nem remonte a timeline por causa de um ajuste.
+3. **Diga o que mudou em uma linha**, com o tempo do trecho, e o que ficou igual.
 
 ## Caminho 2: aprender a edição de um vídeo editado
 
