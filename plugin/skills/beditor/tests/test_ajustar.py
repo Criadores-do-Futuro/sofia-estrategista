@@ -110,6 +110,22 @@ class TestAplicar(unittest.TestCase):
             with self.assertRaises(ajustar.ErroDeAjuste, msg=ops):
                 ajustar.aplicar(PLANO, ops)
 
+    def test_fonte_de_hook_triptico_e_logo_tambem_e_conferida_antes_de_compor(self):
+        base = copy.deepcopy(PLANO)
+        base["hook"] = {"ateMs": 1500, "linhas": ["a", "b"], "destaque": 0, "fonte": "prova", "src": 0}
+        base["plano"]["M01"][1].update(tipo="triptico", paineis=[["prova", 0, 1.0]] * 3)
+        base["plano"]["M01"][1].pop("fonte"), base["plano"]["M01"][1].pop("src"), base["plano"]["M01"][1].pop("dur")
+        base["plano"]["M02"][0].update(tipo="logo")
+        ajustar.aplicar(base, _ops(ganho=0.02))                       # tudo certo: passa
+        ruins = [(_ops(hook__fonte="nao-existe"), "hook"),
+                 (_ops(M01_1__paineis=[["prova", 0, 1.0], ["nao-existe", 0, 1.0], ["prova", 0, 1.0]]), "M01_1"),
+                 (_ops(M01_1__paineis="prova"), "paineis"),
+                 (_ops(M02_0__fonte="nao-existe"), "M02_0")]
+        for ops, quem in ruins:
+            with self.assertRaises(ajustar.ErroDeAjuste, msg=ops) as e:
+                ajustar.aplicar(base, ops)
+            self.assertIn(quem, str(e.exception))
+
     def test_adicionar_recusa_id_repetido_e_aceita_o_que_sai_sozinho(self):
         item = {"tipo": "frase", "de": 8.0, "ate": 8.5, "linhas": ["x"]}
         with self.assertRaises(ajustar.ErroDeAjuste) as e:

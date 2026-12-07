@@ -88,8 +88,9 @@ investigue a chave antes de repetir. Corte (`dados.json`) ainda é com `decupar.
 `silencio.py`; depois, passo 3 e passo 4.
 
 **Entrega**: escolhido o quadro limpo da capa (N) e escrito `publicacao.json`,
-`render_analise.py <projeto> --entrega N` gera `edicao/entrega/master-final.mp4`
-sem recodificar o corpo. Num projeto que já tem ajustes, use `ajustar.py <projeto>
---entrega N` junto de um `--set` (pode repetir o valor que já está no plano), para
-o histórico do `--desfazer` acompanhar. Publicar segue `referencias/publicacao.md` — nunca sem
+`python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/render_analise.py <projeto> --entrega N`
+gera `edicao/entrega/master-final.mp4` sem recodificar o corpo. Num projeto que já tem
+ajustes, use `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/ajustar.py <projeto> --set <campo>=<valor> --entrega N`
+(o `--set` pode repetir o valor que já está no plano; sozinho, `--entrega N` não faz
+nada no `ajustar.py`), para o histórico do `--desfazer` acompanhar. Publicar segue `referencias/publicacao.md` — nunca sem
 o sim explícito na conversa.

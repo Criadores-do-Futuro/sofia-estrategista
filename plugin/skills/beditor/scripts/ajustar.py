@@ -309,6 +309,12 @@ def _conferir_arquivos(plano, P):
                                f"projeto, absoluto, ou `midia:...` da midiateca). Nada foi gravado.")
 
 
+def _conferir_fonte(plano, fonte, quem):
+    fontes = plano.get("fontes", {})
+    if fonte not in fontes:
+        raise ErroDeAjuste(f"{quem}: fonte «{fonte}» não existe em `fontes`.{_parecidos(str(fonte), fontes)}")
+
+
 def validar(plano, P=None):
     """Confere o que o render só descobriria depois de compor: tempos, números e arquivos."""
     for mid, cs in plano.get("plano", {}).items():
@@ -317,13 +323,25 @@ def validar(plano, P=None):
             if not all(isinstance(x, (int, float)) for x in (de, ate)) or ate <= de:
                 raise ErroDeAjuste(f"{c.get('id')}: `de` e `ate` têm de ser números com ate > de "
                                    f"(segundos da linha virtual); veio de={de!r} ate={ate!r}")
-            if c.get("tipo", "clipe") == "clipe":
+            tipo = c.get("tipo", "clipe")
+            if tipo == "clipe":
                 for k in ("fonte", "src", "dur"):
                     if k not in c:
                         raise ErroDeAjuste(f"{c.get('id')}: clipe sem `{k}`")
-                if c["fonte"] not in plano.get("fontes", {}):
-                    raise ErroDeAjuste(f"{c.get('id')}: fonte «{c['fonte']}» não existe em `fontes`."
-                                       f"{_parecidos(c['fonte'], plano.get('fontes', {}))}")
+            fontes_citadas = []
+            if tipo in ("clipe", "logo"):
+                fontes_citadas = [c.get("fonte")]
+            elif tipo == "triptico":
+                paineis = c.get("paineis")
+                if not isinstance(paineis, list) or not all(isinstance(p, (list, tuple)) and len(p) == 3
+                                                            for p in paineis):
+                    raise ErroDeAjuste(f"{c.get('id')}: `paineis` é uma lista de [fonte, src, dur]; "
+                                       f"veio {paineis!r}")
+                fontes_citadas = [p[0] for p in paineis]
+            for f in fontes_citadas:
+                _conferir_fonte(plano, f, c.get("id"))
+    if isinstance(plano.get("hook"), dict) and plano["hook"].get("fonte") is not None:
+        _conferir_fonte(plano, plano["hook"]["fonte"], "hook")
     for e in plano.get("efeitos", []):
         if not isinstance(e.get("em"), (int, float)) or e["em"] < 0:
             raise ErroDeAjuste(f"{e.get('id')}: `em` tem de ser número ≥ 0 (segundos da linha virtual)")
