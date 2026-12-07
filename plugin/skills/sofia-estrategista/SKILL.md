@@ -85,7 +85,7 @@ Com o conector ligado, chame o mínimo antes do primeiro texto. Não chame de no
 2. **Texto de um card:** vá direto ao `sofia_preparar_escrita`. O pacote já traz o "como trabalhar" da pessoa, o resumo da `sem-slop` e o perfil do card: não chame `cerebro_buscar` nem `sofia_metodo` para isso.
 3. **Texto fora de um card** (resposta no chat, legenda, análise): uma vez por conversa, `cerebro_buscar` na camada `como-trabalhar` e a peça `sem-slop` do conector (`sofia_metodo` com `sem-slop`). O "faça" e o "evite" desta pessoa valem mais que o seu gosto. O Piso continua valendo por cima de tudo.
 4. `perfil_listar` só quando o pedido não diz de qual perfil é e a pessoa cuida de mais de um (o dela e o de clientes, por exemplo).
-5. O `onde_estou` com `clientes: false` diz onde a pessoa usa a Sofia, sem ler a lista de clientes (a lista toda vem só quando a pergunta é sobre a etapa de cada cliente). Chame uma vez por conversa, depois do primeiro texto, e não chame se uma resposta desta conversa já disse onde ela usa. Sem isso, pergunte uma vez por conversa, recomendando o Claude Code ou o Codex e aceitando qualquer outro, e grave com `definir_onde_usa`.
+5. O `onde_estou` com `clientes: false` diz onde a pessoa usa a Sofia, sem ler a lista de clientes (a lista toda vem só quando a pergunta é sobre a etapa de cada cliente). Passe também `versaoDaSkill` com a versão escrita no fim desta skill (o "X.Y.Z" de "Esta é a versão X.Y.Z"). Chame uma vez por conversa, depois do primeiro texto, e não chame se uma resposta desta conversa já disse onde ela usa. Sem isso, pergunte uma vez por conversa, recomendando o Claude Code ou o Codex e aceitando qualquer outro, e grave com `definir_onde_usa`.
 
 ## Passo 3: o caminho de cada tarefa
 

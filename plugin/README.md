@@ -42,6 +42,12 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 - **O `sofia-painel` 1.1.4** põe a skill `sofia-avatar` e o atalho `avatar` na lista do interruptor.
 - **Depende do site.** O site precisa das cinco ferramentas `avatar_*`, do guia `avatares`, da página `/avatares`, do Mapa das Vendas na habilidade de venda e de anunciar a `2.10.0` como a versão mais nova. O pull request do site entra primeiro, e este plugin só depois. Sem o conector, o avatar fica na pasta da pessoa.
 
+## Versão 2.9.1: a Sofia avisa a plataforma qual versão está em uso
+
+- **O que mudou.** A Sofia avisa a plataforma qual versão está em uso, para o site mostrar quando há atualização. No Passo 2 da skill, o `onde_estou` com `clientes: false` passou a levar também o `versaoDaSkill`, com a versão escrita no fim do SKILL.md. O `/atualizar` faz o mesmo ao comparar as versões. Não entrou chamada nova: continua uma vez por conversa.
+- **Arquivos.** Mudaram o `SKILL.md` e o atalho `atualizar`, mais a versão nos manifestos.
+- **Depende do site.** O conector precisa aceitar o argumento opcional `versaoDaSkill` no `onde_estou`. Sem ele, o argumento é ignorado e nada quebra; a skill antiga, sem o argumento, só fica sem o aviso no site.
+
 ## Versão 2.9.0: o método só no conector, depois do login
 
 - **O que mudou.** O método do curso saiu do plugin. As fichas de formato e de estrutura, os princípios, os hooks, a crítica, os caminhos de cada etapa, as cartas da equipe, o método de venda e as peças da edição agora só chegam pelo conector Sofia Estrategista, depois do login com o e-mail do curso. Este repositório é público, e o método é do curso.
