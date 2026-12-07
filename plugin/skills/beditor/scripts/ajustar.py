@@ -310,9 +310,11 @@ def _conferir_arquivos(plano, P):
 
 
 def _conferir_fonte(plano, fonte, quem):
-    fontes = plano.get("fontes", {})
-    if fonte not in fontes:
-        raise ErroDeAjuste(f"{quem}: fonte «{fonte}» não existe em `fontes`.{_parecidos(str(fonte), fontes)}")
+    # cada nome de `popups` também é fonte: o render o acrescenta a `fontes` antes de montar os pedidos
+    validas = set(plano.get("fontes") or {}) | set(plano.get("popups") or {})
+    if not isinstance(fonte, str) or fonte not in validas:
+        raise ErroDeAjuste(f"{quem}: a fonte tem de ser o nome de uma entrada de `fontes` ou de `popups`; "
+                           f"veio {fonte!r}.{_parecidos(fonte, validas) if isinstance(fonte, str) else ''}")
 
 
 def validar(plano, P=None):

@@ -126,6 +126,67 @@ class TestAplicar(unittest.TestCase):
                 ajustar.aplicar(base, ops)
             self.assertIn(quem, str(e.exception))
 
+    @staticmethod
+    def _plano_com_popup():
+        """Cada nome de `popups` também é fonte: o render o acrescenta a `fontes` antes de montar os pedidos."""
+        p = copy.deepcopy(PLANO)
+        p["popups"] = {"manchetes_popup": {"itens": ["a"], "dur": 1.0, "cada": 0.5}}
+        p["hook"] = {"ateMs": 1500, "linhas": ["a", "b"], "destaque": 0, "fonte": "manchetes_popup", "src": 0}
+        p["plano"]["M01"][1]["fonte"] = "manchetes_popup"                                       # clipe
+        p["plano"]["M02"][0].update(tipo="triptico", paineis=[["manchetes_popup", 0, 1.0]] * 3)  # tríptico
+        p["plano"]["M02"][0].pop("fonte"), p["plano"]["M02"][0].pop("src"), p["plano"]["M02"][0].pop("dur")
+        p["plano"]["M02"].append({"tipo": "logo", "fonte": "manchetes_popup", "de": 7.0, "ate": 8.0})  # logo
+        return p
+
+    def test_fonte_que_e_popup_do_plano_e_aceita_no_ajuste(self):
+        base = self._plano_com_popup()
+        ajustar.validar(base)
+        ajustar.aplicar(base, _ops(ganho=0.02))
+        ajustar.aplicar(base, _ops(M01_1__fonte="manchetes_popup"))
+        with self.assertRaises(ajustar.ErroDeAjuste) as e:                  # sem popup com esse nome: segue recusando
+            ajustar.aplicar(base, _ops(hook__fonte="manchetes_popup_2"))
+        self.assertIn("popups", str(e.exception))
+
+    def test_fonte_que_e_popup_do_plano_e_aceita_no_desfazer(self):
+        import render_analise
+        from unittest import mock
+
+        class Chegou(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory() as t:
+            P = Path(t)
+            for f in ("acervo/prova.png", "musica/cama.m4a", "sfx/clique.wav"):
+                (P / f).parent.mkdir(parents=True, exist_ok=True)
+                (P / f).write_bytes(b"x")
+            of = P / "edicao" / "oficina"
+            (of / "planos").mkdir(parents=True)
+            (P / "edicao" / "dados.json").write_text("{}", encoding="utf-8")
+            (P / "edicao" / "plano.json").write_text(json.dumps(PLANO), encoding="utf-8")
+            anterior = self._plano_com_popup()
+            k = ajustar.oficina.chave(anterior)
+            (of / "planos" / f"{k}.json").write_text(json.dumps(anterior), encoding="utf-8")
+            (of / "ajustes.jsonl").write_text(
+                json.dumps({"quando": "2026-01-01 10:00:00", "plano": k, "feitos": []}) + "\n"
+                + json.dumps({"quando": "2026-01-01 11:00:00", "plano": "outro", "feitos": []}) + "\n",
+                encoding="utf-8")
+            a = argparse.Namespace(projeto=str(P), comando=None, tipo=None, json=False, set=None, remover=None,
+                                   adicionar=None, ops=None, desfazer=True, simular=True, entrega=None,
+                                   revisao=False, paralelo=2, quadros=4, sem_folha=True)
+            # passou na conferência = chegou ao `carregar` do render (trocado por um aviso)
+            with mock.patch.object(render_analise, "carregar", side_effect=Chegou):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(Chegou):
+                        ajustar.executar(a)
+
+    def test_fonte_que_nao_e_texto_vira_mensagem_e_nao_traceback(self):
+        base = copy.deepcopy(PLANO)
+        base["hook"] = {"ateMs": 1500, "linhas": ["a"], "destaque": 0, "fonte": "prova", "src": 0}
+        for ops in (_ops(hook__fonte=["a"]), _ops(M01_1__fonte=["a"]), _ops(M01_1__fonte={"a": 1})):
+            with self.assertRaises(ajustar.ErroDeAjuste, msg=ops) as e:
+                ajustar.aplicar(base, ops)
+            self.assertTrue(str(e.exception).startswith("!!"), str(e.exception))
+
     def test_adicionar_recusa_id_repetido_e_aceita_o_que_sai_sozinho(self):
         item = {"tipo": "frase", "de": 8.0, "ate": 8.5, "linhas": ["x"]}
         with self.assertRaises(ajustar.ErroDeAjuste) as e:
