@@ -28,6 +28,12 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.9.1: a Sofia avisa a plataforma qual versão está em uso
+
+- **O que mudou.** A Sofia avisa a plataforma qual versão está em uso, para o site mostrar quando há atualização. No Passo 2 da skill, o `onde_estou` com `clientes: false` passou a levar também o `versaoDaSkill`, com a versão escrita no fim do SKILL.md. O `/atualizar` faz o mesmo ao comparar as versões. Não entrou chamada nova: continua uma vez por conversa.
+- **Arquivos.** Mudaram o `SKILL.md` e o atalho `atualizar`, mais a versão nos manifestos.
+- **Depende do site.** O conector precisa aceitar o argumento opcional `versaoDaSkill` no `onde_estou`. Sem ele, o argumento é ignorado e nada quebra; a skill antiga, sem o argumento, só fica sem o aviso no site.
+
 ## Versão 2.9.0: o método só no conector, depois do login
 
 - **O que mudou.** O método do curso saiu do plugin. As fichas de formato e de estrutura, os princípios, os hooks, a crítica, os caminhos de cada etapa, as cartas da equipe, o método de venda e as peças da edição agora só chegam pelo conector Sofia Estrategista, depois do login com o e-mail do curso. Este repositório é público, e o método é do curso.
