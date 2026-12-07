@@ -1,6 +1,11 @@
 """A folha de QA do formato `analise` — medida primeiro, olhada depois, e só se preciso.
 
     python3 qa_analise.py <projeto/> [--master edicao/master.mp4] [--folha] [--comparar outro.mp4]
+                          [--trecho DE-ATE] [--quadros N]
+
+`--folha --trecho 5.0-6.5` faz a folha só desse trecho do master (em segundos), com `--quadros N`
+quadros (1 a 8): é a conferência de um ajuste, em vez da folha do vídeo inteiro. O
+`ajustar.py` já a gera sozinha para o trecho que ele recompôs.
 
 Cinco medidas em texto (split edit no lugar, sincronia, buraco de voz, cama,
 densidade) e, só com `--folha`, uma folha de contato que cabe no orçamento de
@@ -116,8 +121,9 @@ def buraco(env, lim):
     return pior * 10
 
 
-def cama(voz_raw, mix_raw):
+def cama(voz_raw, mix_raw, voz_ganho=1.0):
     voz = np.frombuffer(Path(voz_raw).read_bytes(), dtype="<i2").astype(np.float32) / 32768.0
+    voz = voz * voz_ganho      # a mistura leva a voz já com o ganho do plano; sem isto a "cama" sai torta
     mix = np.frombuffer(Path(mix_raw).read_bytes(), dtype="<i2").astype(np.float32) / 32768.0
     n = min(len(voz), len(mix))
     c = mix[:n] - voz[:n]
@@ -161,11 +167,46 @@ def comparar(a, b, passo_s=0.5, lim=None):
     return trechos
 
 
+def _trecho(texto):
+    """'5.2-7.8' (segundos do master) → (5.2, 7.8)."""
+    try:
+        de, ate = (float(x) for x in texto.split("-", 1))
+    except ValueError:
+        raise SystemExit(f"!! --trecho quer DE-ATE em segundos (ex.: 5.2-7.8); veio «{texto}»")
+    if ate <= de:
+        raise SystemExit(f"!! --trecho: o fim ({ate}) tem de passar do início ({de})")
+    return de, ate
+
+
+def folha_do_trecho(master, de, ate, quadros=4, saida=None):
+    """Uma folha PEQUENA só do trecho que mudou: `quadros` quadros do master entre `de` e `ate`.
+
+    A folha do vídeo inteiro tem ~35 quadros. Depois de um ajuste de 1,5 s o que importa são
+    estes quatro: custa a leitura de uma imagem, uma só, e responde «ficou como pedi?».
+    """
+    dur = oficina.sonda(master)["dur"]
+    de, ate = max(0.0, de), min(ate, dur - 0.05)
+    n = max(1, min(quadros, 8))
+    # quadros no miolo de cada fatia, para não cair na emenda
+    return folha_de_segundos(master, [de + (ate - de) * (i + 0.5) / n for i in range(n)], saida)
+
+
+def folha_de_segundos(master, segundos, saida):
+    """Uma folha com um quadro do master em cada segundo da lista (no máximo 8, até 4 por linha)."""
+    segundos = list(segundos)[:8]
+    ims = [oficina.quadro_em(master, s) for s in segundos]
+    return oficina.folha(ims, saida, cols=min(len(ims), 4),
+                         rotulos=[f"{int(s)//60}:{s%60:05.2f}" for s in segundos])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("projeto")
     ap.add_argument("--master", default=None)
     ap.add_argument("--folha", action="store_true")
+    ap.add_argument("--trecho", default=None, metavar="DE-ATE",
+                    help="com --folha: só o trecho (segundos do master), em vez do vídeo inteiro")
+    ap.add_argument("--quadros", type=int, default=4, help="quadros da folha do trecho (1 a 8)")
     ap.add_argument("--comparar", default=None, metavar="OUTRO.mp4")
     ap.add_argument("--limiar", type=float, default=None,
                     help="diferença mínima para contar como trecho diferente (padrão 0,5; ~3 entre pipelines distintos)")
@@ -181,17 +222,22 @@ def main():
 def _medir(a, ed, of, master):
     mapa = json.loads((of / "mapa.json").read_text(encoding="utf-8"))
     man = json.loads((of / "manifesto.json").read_text(encoding="utf-8")) if (of / "manifesto.json").exists() else {}
-    audio = sorted((of / "audio").glob("voz-*.raw"), key=lambda p: p.stat().st_mtime)
-    mixes = sorted((of / "audio").glob("mix-*.raw"), key=lambda p: p.stat().st_mtime)
-    if not audio or not mixes:
-        raise SystemExit("sem voz/mix na oficina — rode render_analise.py antes")
-    voz_raw, mix_raw = audio[-1], mixes[-1]
+    if mapa.get("voz") and mapa.get("mix") and Path(mapa["voz"]).exists() and Path(mapa["mix"]).exists():
+        # o render diz qual voz e qual mistura valem agora (uma mistura antiga que voltou
+        # da cache não é a mais nova no disco)
+        voz_raw, mix_raw = Path(mapa["voz"]), Path(mapa["mix"])
+    else:
+        audio = sorted((of / "audio").glob("voz-*.raw"), key=lambda p: p.stat().st_mtime)
+        mixes = sorted((of / "audio").glob("mix-*.raw"), key=lambda p: p.stat().st_mtime)
+        if not audio or not mixes:
+            raise SystemExit("sem voz/mix na oficina: rode render_analise.py antes")
+        voz_raw, mix_raw = audio[-1], mixes[-1]
 
     split_edit(mapa)
     env, lim = envelope(voz_raw)
     sincronia(mapa, env, lim)
     buraco(env, lim)
-    cama(voz_raw, mix_raw)
+    cama(voz_raw, mix_raw, mapa.get("vozGanho", 1.0))
     prov = json.loads((ed / "provas.json").read_text(encoding="utf-8"))
     print(f"5. densidade de cartão {prov['densidadePct']}% (faixa 12–18, teto 25)")
     if man:
@@ -203,7 +249,11 @@ def _medir(a, ed, of, master):
     if a.comparar:
         comparar(a.comparar, master, lim=a.limiar)
 
-    if a.folha:
+    if a.folha and a.trecho:
+        de, ate = _trecho(a.trecho)
+        saida = folha_do_trecho(master, de, ate, a.quadros, ed / "qa-trecho.jpg")
+        print(f"folha do trecho {de:.2f}–{ate:.2f}s ({a.quadros} quadros): {saida}")
+    elif a.folha:
         total = mapa["quadros"] / FPS
         segundos = sorted({1.5, 4.0}
                           | {round((c["emS"] + c["ateS"]) / 2, 2) for c in prov["cartoes"]}
