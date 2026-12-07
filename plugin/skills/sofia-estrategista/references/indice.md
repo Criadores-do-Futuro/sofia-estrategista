@@ -43,6 +43,12 @@
 | Do card ao corte, a direção editorial e os formatos na edição | `caminho-edicao` | `caminho-edicao` |
 | O formato e a estrutura do card | (só a peça) | `formatos/<formato>` e `estruturas-de-roteiro/<estrutura>` |
 
+## O avatar (skill `sofia-avatar`)
+
+| Quando | Skill do conector | Sem skills: `sofia_metodo` com |
+|---|---|---|
+| Antes da primeira ferramenta `avatar_` (guardar, listar, ver, mudar e apagar os avatares) | `avatares` | `guias/avatares` |
+
 ## O que fica no plugin
 
 | Quando | Leia |

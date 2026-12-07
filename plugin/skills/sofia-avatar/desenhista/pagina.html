@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Desenhista de avatar da Sofia</title>
+<style>html,body{margin:0;background:#1d1d1d}canvas{display:block}</style>
+<canvas id="tela" width="1000" height="1000"></canvas>
+<script src="avatar.js"></script>
+<script>
+// A página que os scripts abrem no Chrome: desenha um estilo, a folha com todos os estilos, a folha de expressões
+// ou um quadro do avatar falando, e devolve a imagem. Nada sai daqui para a internet.
+(() => {
+  const tela = document.getElementById('tela'), g = tela.getContext('2d');
+  const tamanho = (w, h) => { tela.width = w; tela.height = h; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); };
+  const FONTE = '600 {t}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  function rotulo(texto, x, y, t, cor = '#1d1a17') { g.save(); g.font = FONTE.replace('{t}', t); g.fillStyle = cor; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, x, y); g.restore(); }
+
+  window.Pagina = {
+    estilos: () => ({ estilos: Avatar.ESTILOS, nomes: Avatar.NOMES_DOS_ESTILOS, expressoes: Avatar.EXPRESSOES }),
+    // um estilo, quadrado
+    desenhar({ receita, estilo, lado = 1024, opcoes = {} }) {
+      tamanho(lado, lado); Avatar.cena(g, receita, estilo, { largura: lado, altura: lado, ...opcoes }); return true;
+    },
+    // a folha para escolher: todos os estilos lado a lado, numerados
+    folha({ receita, estilos = Avatar.ESTILOS, celula = 520, colunas = 3, titulo = '' }) {
+      const linhas = Math.ceil(estilos.length / colunas), faixa = Math.round(celula * 0.13), topo = titulo ? Math.round(celula * 0.16) : 0, m = Math.round(celula * 0.04);
+      const W = colunas * celula + (colunas + 1) * m, H = topo + linhas * (celula + faixa) + (linhas + 1) * m;
+      tamanho(W, H); g.fillStyle = '#f7f3ec'; g.fillRect(0, 0, W, H);
+      if (titulo) rotulo(titulo, W / 2, topo / 2 + m / 2, Math.round(celula * 0.065));
+      estilos.forEach((e, i) => {
+        const c = i % colunas, l = Math.floor(i / colunas), x = m + c * (celula + m), y = topo + m + l * (celula + faixa + m);
+        g.save(); g.beginPath(); g.roundRect(x, y, celula, celula, celula * 0.03); g.clip(); g.translate(x, y);
+        Avatar.cena(g, receita, e, { largura: celula, altura: celula }); g.restore();
+        rotulo(`${i + 1}. ${Avatar.NOMES_DOS_ESTILOS[e] || e}`, x + celula / 2, y + celula + faixa / 2, Math.round(celula * 0.058));
+      });
+      return { largura: W, altura: H };
+    },
+    // a folha de expressões de um estilo (para conferir a boca e os olhos antes de animar)
+    expressoes({ receita, estilo, celula = 380 }) {
+      const casos = [['Neutro', { expressao: 'neutro' }], ['Sorriso', { expressao: 'sorriso' }], ['Sorriso aberto', { expressao: 'sorriso-aberto' }], ['Falando A', { boca: 0.75, forma: 0.7, sorriso: 0.25 }], ['Falando O', { boca: 0.55, forma: 0.05, sorriso: 0.1 }], ['Piscando', { piscar: 0, expressao: 'sorriso' }], ['Olhando para o lado', { olhar: [1, 0], expressao: 'neutro' }], ['Cabeça inclinada', { giro: 0.12, expressao: 'sorriso' }]];
+      const col = 4, faixa = Math.round(celula * 0.13), m = 16, W = col * celula + (col + 1) * m, H = 2 * (celula + faixa) + 3 * m;
+      tamanho(W, H); g.fillStyle = '#f7f3ec'; g.fillRect(0, 0, W, H);
+      casos.forEach(([nome, op], i) => {
+        const x = m + (i % col) * (celula + m), y = m + Math.floor(i / col) * (celula + faixa + m);
+        g.save(); g.beginPath(); g.rect(x, y, celula, celula); g.clip(); g.translate(x, y); Avatar.cena(g, receita, estilo, { largura: celula, altura: celula, ...op }); g.restore();
+        rotulo(nome, x + celula / 2, y + celula + faixa / 2, Math.round(celula * 0.06));
+      });
+      return { largura: W, altura: H };
+    },
+    // um quadro de vídeo: largura x altura, avatar na caixa pedida
+    quadro({ receita, estilo, largura, altura, opcoes }) {
+      if (tela.width !== largura || tela.height !== altura) tamanho(largura, altura);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, largura, altura);
+      Avatar.cena(g, receita, estilo, { largura, altura, ...opcoes }); return true;
+    },
+    imagem: (tipo = 'image/png', qualidade) => tela.toDataURL(tipo, qualidade),
+    // a imagem para guardar no site: 512 px, webp, até o limite de bytes
+    envio(limite = 118000, lado = 512) {
+      const t = document.createElement('canvas'); t.width = lado; t.height = lado;
+      const c = t.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(tela, 0, 0, lado, lado);
+      for (const q of [0.9, 0.84, 0.78, 0.7, 0.62, 0.54, 0.46]) { const d = t.toDataURL('image/webp', q); if (d.startsWith('data:image/webp') && Math.ceil((d.length - 23) * 3 / 4) <= limite) return d; }
+      for (const q of [0.86, 0.76, 0.66, 0.56]) { const d = t.toDataURL('image/jpeg', q); if (Math.ceil((d.length - 23) * 3 / 4) <= limite) return d; }
+      return null;
+    },
+  };
+  window.paginaPronta = true;
+})();
+</script></html>
