@@ -172,10 +172,12 @@ trecho não) e a extração do A-roll, que refazia a última linha do corte em t
 por ajuste). Cada ajuste passou de «ler o plano, editar, rodar o render, rodar o QA, abrir a folha
 inteira» (5 chamadas ou mais) para uma.
 
-**O que ficou aberto.** A chave de cada trecho leva o caminho dos quadros do A-roll, então mover ou
-copiar a pasta do projeto refaz tudo uma vez (por isso os testes trabalham no mesmo projeto, e não
-numa cópia). Tornar a chave independente do caminho é uma melhoria pequena, mas invalida a cache de
-todos os projetos já montados na primeira rodada depois de atualizar; fica para decisão do dono.
+**Copiar ou mover o projeto não invalida a cache.** A chave de cada trecho não leva mais o caminho
+absoluto dos quadros: cada arquivo entra pelo caminho relativo à pasta do projeto mais o conteúdo
+(tamanho e cabeça e cauda de 8 MB, que num JPEG de quadro é o arquivo inteiro). Numa cópia do projeto
+para outra pasta, o render refaz 0 quadros e um ajuste de volume também (teste
+`test_projeto_copiado_para_outra_pasta_nao_recompoe_nada`). Custo único: a primeira rodada depois de
+atualizar recompõe os projetos antigos, porque a chave mudou de formato.
 
 ## Como se mede, hoje
 

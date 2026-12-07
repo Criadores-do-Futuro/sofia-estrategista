@@ -149,6 +149,46 @@ def funcoes_do_segmento(recs):
     return sorted(usa)
 
 
+_ASSIN_ARQ = {}
+
+
+def _sem_caminho(obj, P, memo=None):
+    """A receita sem nenhum caminho absoluto: cada arquivo vira (caminho relativo ao projeto, conteúdo).
+
+    A receita guarda o caminho de cada JPEG que o quadro usa (A-roll, hook, cartão, painéis,
+    logo). Com o caminho absoluto na chave, copiar ou mover a pasta do projeto trocava todas as
+    chaves e recompunha o vídeo inteiro por nada. Aqui o caminho entra só relativo à pasta do
+    projeto (arquivo fora dela, como a midiateca, entra só pelo nome) e o conteúdo entra por
+    `oficina.identidade`: tamanho mais cabeça e cauda de 8 MB. Um quadro JPEG tem algumas
+    centenas de KB, então a identidade lê o arquivo inteiro e custa uma leitura por arquivo
+    (guardada em `_ASSIN_ARQ` por caminho, tamanho e data, e repetida por texto em `memo`);
+    um arquivo grande pagaria só 16 MB. Se o conteúdo muda, a chave muda, mesmo com o mesmo nome.
+    """
+    memo = {} if memo is None else memo
+    if isinstance(obj, dict):
+        return {k: _sem_caminho(v, P, memo) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sem_caminho(v, P, memo) for v in obj]
+    if not isinstance(obj, str) or not os.path.isabs(obj):
+        return obj
+    if obj in memo:
+        return memo[obj]
+    p = Path(obj)
+    if not p.is_file():
+        memo[obj] = obj
+        return obj
+    st = p.stat()
+    ck = (obj, st.st_size, st.st_mtime_ns)
+    if ck not in _ASSIN_ARQ:
+        _ASSIN_ARQ[ck] = oficina.identidade(p)
+    try:
+        rel = p.relative_to(P).as_posix()
+    except ValueError:
+        rel = p.name
+    memo[obj] = {"arq": rel, "id": _ASSIN_ARQ[ck]}
+    return memo[obj]
+
+
 def versao_do_segmento(recs):
     """A chave de código de UM segmento: só o que o desenha (ver `oficina.assinatura`)."""
     import inspect
@@ -948,8 +988,10 @@ def _renderizar(a, cfg):
     seg_dir = of / "seg"
     seg_dir.mkdir(exist_ok=True)
     jobs, prontos = [], []
+    memo_caminhos = {}
     for s in segs:
-        k = oficina.chave({"v": versao_do_segmento(s), "enc": ENC, "base": round(base, 4), "q": s})
+        k = oficina.chave({"v": versao_do_segmento(s), "enc": ENC, "base": round(base, 4),
+                           "q": _sem_caminho(s, cfg["P"], memo_caminhos)})
         dest = seg_dir / f"{k}.mp4"
         prontos.append(dest)
         if not dest.exists():

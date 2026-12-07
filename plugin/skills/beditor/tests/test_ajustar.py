@@ -158,8 +158,8 @@ def _md5_do_audio(mp4):
 @unittest.skipUnless(_tem("ffmpeg") and _tem("ffprobe"), "precisa de ffmpeg")
 class TestDePontaAPonta(unittest.TestCase):
     """Um projeto sintético montado uma vez. Cada teste parte do mesmo plano e do mesmo master
-    (`setUp` volta ao plano original, o que é só cache), porque a chave de um trecho leva o
-    caminho dos quadros: copiar a pasta do projeto refaria tudo e não provaria nada."""
+    (`setUp` volta ao plano original, o que é só cache), para não pagar a primeira rodada em
+    cada teste. A cópia do projeto para outra pasta tem teste próprio (`test_projeto_copiado...`)."""
 
     @classmethod
     def setUpClass(cls):
@@ -267,6 +267,27 @@ class TestDePontaAPonta(unittest.TestCase):
         out = self._ajustar("listar")
         for i in ("M01_0", "M02_0", "fx1", "cap1", "musica.cama"):
             self.assertIn(i, out)
+
+    def test_projeto_copiado_para_outra_pasta_nao_recompoe_nada(self):
+        # a chave do trecho não pode depender do caminho absoluto dos quadros: copiar ou
+        # mover o projeto mantém a cache, e um ajuste de volume depois da cópia custa 0 quadros
+        copia = Path(self.raiz.name) / "copia" / "outro-nome"
+        shutil.copytree(self.P, copia)
+        try:
+            r = subprocess.run([sys.executable, str(ESCRITOS / "render_analise.py"), str(copia)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-800:])
+            m = json.loads((copia / "edicao" / "oficina" / "manifesto.json").read_text(encoding="utf-8"))
+            self.assertEqual(m["quadrosRecompostos"], 0, "a cópia do projeto recompôs quadros")
+            self.assertEqual(_md5_do_video(copia / "edicao" / "master.mp4"), self.md5_v)
+            r = subprocess.run([sys.executable, str(ESCRITOS / "ajustar.py"), str(copia),
+                                "--set", "ganho=0.02", "--sem-folha"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-800:])
+            m = json.loads((copia / "edicao" / "oficina" / "manifesto.json").read_text(encoding="utf-8"))
+            self.assertEqual(m["quadrosRecompostos"], 0)
+            self.assertEqual(m["etapas"]["segmentos"]["refeitos"], 0)
+        finally:
+            shutil.rmtree(copia.parent, ignore_errors=True)
 
 
 if __name__ == "__main__":
