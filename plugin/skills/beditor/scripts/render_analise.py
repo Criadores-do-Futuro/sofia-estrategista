@@ -741,6 +741,28 @@ def render_segmento(job):
 # ---------------------------------------------------------------------------
 # áudio
 # ---------------------------------------------------------------------------
+def chave_da_mistura(plano, kv):
+    """A chave da mistura de áudio: a voz (`kv`) mais TUDO que o plano põe no som.
+
+    `vozGanho` (1,0 = como foi gravada) e `efeitos` (sons curtos em pontos do vídeo) entram
+    aqui, nunca na imagem: ajuste de volume ou de efeito mexe só nesta chave. Cada campo que
+    `audio()` lê tem de estar nesta chave, senão o ajuste dele não faz nada com cara de feito
+    (foi o caso de `dur` do efeito); `test_ajustar` percorre os campos e confere.
+    """
+    km_extra = {}
+    voz_ganho = float(plano.get("vozGanho", 1.0))
+    if voz_ganho != 1.0:
+        km_extra["vozGanho"] = voz_ganho
+    efeitos = plano.get("efeitos", [])
+    if efeitos:
+        km_extra["efeitos"] = [(oficina.identidade(e["arq"]), e["em"], e.get("ganho", 1.0), e.get("src", 0.0),
+                                e.get("dur")) for e in efeitos]
+    musicas = plano.get("musicas", {})
+    return oficina.chave({"voz": kv, "mus": {k: (oficina.identidade(m["arq"]), m["src"]) for k, m in musicas.items()},
+                          "trilha": plano.get("trilha", []), "cruzada": plano.get("cruzada", 1.4),
+                          "ganho": plano.get("ganho", 0.0), "cama": acabamento.CAMA, **km_extra})
+
+
 def audio(cfg, linha, man):
     of = cfg["of"] / "audio"
     of.mkdir(parents=True, exist_ok=True)
@@ -778,19 +800,9 @@ def audio(cfg, linha, man):
     voz = np.frombuffer(voz_p.read_bytes(), dtype="<i2").astype(np.float32).reshape(-1, 2) / 32767
 
     musicas = plano.get("musicas", {})
-    # `vozGanho` (1,0 = como foi gravada) e `efeitos` (sons curtos em pontos do vídeo) entram
-    # na MISTURA, nunca na imagem: ajuste de volume ou de efeito mexe só nesta chave.
     voz_ganho = float(plano.get("vozGanho", 1.0))
     efeitos = plano.get("efeitos", [])
-    km_extra = {}
-    if voz_ganho != 1.0:
-        km_extra["vozGanho"] = voz_ganho
-    if efeitos:
-        km_extra["efeitos"] = [(oficina.identidade(e["arq"]), e["em"], e.get("ganho", 1.0), e.get("src", 0.0))
-                               for e in efeitos]
-    km = oficina.chave({"voz": kv, "mus": {k: (oficina.identidade(m["arq"]), m["src"]) for k, m in musicas.items()},
-                        "trilha": plano.get("trilha", []), "cruzada": plano.get("cruzada", 1.4),
-                        "ganho": plano.get("ganho", 0.0), "cama": acabamento.CAMA, **km_extra})
+    km = chave_da_mistura(plano, kv)
     mix_p = of / f"mix-{km}.raw"
     m4a = of / f"mix-{km}.m4a"
     refeita_mix = not m4a.exists()
@@ -1006,7 +1018,8 @@ def _renderizar(a, cfg):
               flush=True)
         return {"contagem": True, "etapas": {}, "total_s": round(time.time() - t0, 1),
                 "segmentos": len(segs), "aCompor": len(jobs), "quadros": len(recs),
-                "quadrosRecompostos": q_novos, "trechos": trechos}
+                "quadrosRecompostos": q_novos, "trechos": trechos,
+                "chaves": [p.stem for p in prontos]}
     conta = prestar_contas(of, segs, [s for _, s in jobs])
     (of / "mapa.json").write_text(json.dumps({
         "quadros": len(recs), "aroll": [r["aroll"] for r in recs],

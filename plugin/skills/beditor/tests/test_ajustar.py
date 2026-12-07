@@ -15,7 +15,10 @@ O que se tranca:
 
 Os testes de ponta a ponta precisam de ffmpeg e Pillow; sem eles, são pulados.
 """
+import argparse
+import contextlib
 import copy
+import io
 import json
 import shutil
 import subprocess
@@ -107,6 +110,48 @@ class TestAplicar(unittest.TestCase):
             with self.assertRaises(ajustar.ErroDeAjuste, msg=ops):
                 ajustar.aplicar(PLANO, ops)
 
+    def test_adicionar_recusa_id_repetido_e_aceita_o_que_sai_sozinho(self):
+        item = {"tipo": "frase", "de": 8.0, "ate": 8.5, "linhas": ["x"]}
+        with self.assertRaises(ajustar.ErroDeAjuste) as e:
+            ajustar.aplicar(PLANO, [{"op": "adicionar", "momento": "M01", "item": {**item, "id": "M01_0"}}])
+        self.assertIn("já existe", str(e.exception))
+        novo, feitos = ajustar.aplicar(PLANO, [{"op": "adicionar", "momento": "M01", "item": item}])
+        ids = [c["id"] for c in novo["plano"]["M01"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(feitos[0]["alvo"], ids[-1])
+
+    def test_arquivo_citado_tem_de_existir_antes_de_gravar(self):
+        with tempfile.TemporaryDirectory() as t:
+            P = Path(t)
+            for f in ("acervo/prova.png", "musica/cama.m4a", "sfx/clique.wav"):
+                (P / f).parent.mkdir(parents=True, exist_ok=True)
+                (P / f).write_bytes(b"x")
+            ajustar.aplicar(PLANO, _ops(ganho=0.02), P)             # tudo existe: passa
+            for ops in (_ops(fx1__arq="sfx/nao-existe.wav"), _ops(musica__cama__arq="musica/nao-existe.m4a")):
+                # `musica.cama.arq` (o ponto vira `__` no helper e volta a `.`)
+                with self.assertRaises(ajustar.ErroDeAjuste, msg=ops) as e:
+                    ajustar.aplicar(PLANO, ops, P)
+                self.assertIn("não existe", str(e.exception))
+                self.assertTrue(str(e.exception).startswith("!!"))
+
+    def test_entrada_ruim_vira_mensagem_e_nao_traceback(self):
+        ns = lambda **kw: argparse.Namespace(**{"ops": None, "set": None, "remover": None, "adicionar": None, **kw})
+        ruins = [ns(ops='[{"set":"ganho"}]'),                            # set sem valor
+                 ns(ops="nao-existe-este-arquivo.json"),                 # arquivo de --ops que não existe
+                 ns(ops="[{\"set\": ]"),                                 # JSON quebrado
+                 ns(ops='[42]'),                                         # operação que não é objeto
+                 ns(ops='[{"adicionar":"M01"}]'),                        # adicionar sem item
+                 ns(adicionar=[["M01", "[1, 2]"]])]                      # item que não é objeto
+        for a in ruins:
+            with self.assertRaises(ajustar.ErroDeAjuste, msg=vars(a)):
+                ajustar.ler_ops(a)
+        with tempfile.TemporaryDirectory() as t:
+            quebrado = Path(t) / "plano.json"
+            quebrado.write_text("{ nao e json", encoding="utf-8")
+            with self.assertRaises(ajustar.ErroDeAjuste) as e:
+                ajustar._ler(quebrado)
+            self.assertIn("Nada foi alterado", str(e.exception))
+
 
 class TestImpacto(unittest.TestCase):
     def _imp(self, **kw):
@@ -147,6 +192,13 @@ def _md5_do_video(mp4):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-map", "0:v:0", "-c", "copy", "-f", "md5", "-"],
                        capture_output=True, text=True)
     return r.stdout.strip()
+
+
+def _tamanhos_dos_pacotes(mp4):
+    """O tamanho de cada pacote de vídeo: igual em dois arquivos = o mesmo vídeo copiado, não recodificado."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=size",
+                        "-of", "csv=p=0", str(mp4)], capture_output=True, text=True)
+    return [int(x) for x in r.stdout.split()]
 
 
 def _md5_do_audio(mp4):
@@ -241,13 +293,86 @@ class TestDePontaAPonta(unittest.TestCase):
         plano = json.loads((self.P / "edicao" / "plano.json").read_text(encoding="utf-8"))
         self.assertEqual(plano["plano"]["M02"][0]["modo"], 3)
 
+    def _foto(self):
+        """Tudo o que um ajuste poderia gravar: plano, histórico e cada arquivo da oficina."""
+        ed = self.P / "edicao"
+        arqs = {}
+        for p in [ed / "plano.json", ed / "master.mp4", *sorted((ed / "oficina").rglob("*"))]:
+            if p.is_file():
+                st = p.stat()
+                arqs[str(p.relative_to(ed))] = (st.st_size, st.st_mtime_ns)
+        return arqs
+
     def test_simular_conta_o_custo_e_nao_grava(self):
-        antes = (self.P / "edicao" / "plano.json").read_bytes()
-        mt = self._master().stat().st_mtime_ns
+        antes = self._foto()
         out = self._ajustar("--simular", "--set", "M02_0.modo=2")
         self.assertIn("nada foi gravado", out)
-        self.assertEqual((self.P / "edicao" / "plano.json").read_bytes(), antes)
-        self.assertEqual(self._master().stat().st_mtime_ns, mt)
+        self.assertEqual(self._foto(), antes, "o --simular gravou alguma coisa")
+
+    def test_simular_com_desfazer_nao_mexe_no_historico(self):
+        self._ajustar("--set", "ganho=0.02")
+        self._ajustar("--set", "ganho=0.03")
+        hist = self.P / "edicao" / "oficina" / "ajustes.jsonl"
+        linhas = hist.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(linhas), 3, "esperava [base, aj1, aj2]")
+        antes = self._foto()
+        out = self._ajustar("--simular", "--desfazer")
+        self.assertIn("nada foi gravado", out)
+        self.assertEqual(self._foto(), antes, "o --simular --desfazer gravou alguma coisa")
+        self.assertEqual(hist.read_text(encoding="utf-8").splitlines(), linhas)
+        # e o desfazer de verdade continua passo a passo: aj2 -> aj1 -> base
+        self._ajustar("--desfazer")
+        self.assertEqual(json.loads((self.P / "edicao" / "plano.json").read_text(encoding="utf-8"))["ganho"], 0.02)
+        self._ajustar("--desfazer")
+        self.assertEqual(json.loads((self.P / "edicao" / "plano.json").read_text(encoding="utf-8"))["ganho"], 0.034)
+
+    def test_arquivo_inexistente_e_barrado_antes_de_gravar_e_o_projeto_segue_ajustavel(self):
+        ed = self.P / "edicao"
+        plano, hist = ed / "plano.json", ed / "oficina" / "ajustes.jsonl"
+        antes = plano.read_bytes()
+        out = self._ajustar("--set", "fx1.arq=sfx/nao-existe.wav", esperar=1)
+        self.assertIn("!!", out)
+        self.assertIn("não existe", out)
+        self.assertNotIn("Traceback", out)
+        self.assertEqual(plano.read_bytes(), antes, "o plano.json foi gravado com um arquivo que não existe")
+        self.assertFalse(hist.exists(), "o histórico avançou por um ajuste barrado")
+        # o primeiro ajuste válido depois do erro funciona, e o --desfazer já funciona depois dele
+        self._ajustar("--set", "ganho=0.02")
+        self._ajustar("--desfazer")
+        self.assertEqual(json.loads(plano.read_text(encoding="utf-8"))["ganho"], 0.034)
+
+    def test_render_que_falha_devolve_o_plano_e_nao_avanca_o_historico(self):
+        import render_analise
+        from unittest import mock
+        ed = self.P / "edicao"
+        plano, hist = ed / "plano.json", ed / "oficina" / "ajustes.jsonl"
+        antes = plano.read_bytes()
+        a = argparse.Namespace(projeto=str(self.P), comando=None, tipo=None, json=False, set=["ganho=0.02"],
+                               remover=None, adicionar=None, ops=None, desfazer=False, simular=False,
+                               entrega=None, revisao=False, paralelo=2, quadros=4, sem_folha=True)
+        with mock.patch.object(render_analise, "_renderizar", side_effect=RuntimeError("falhou de propósito")):
+            with contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(SystemExit) as e:
+                    ajustar.executar(a)
+        self.assertIn("voltou ao que era", str(e.exception))
+        self.assertEqual(plano.read_bytes(), antes)
+        self.assertFalse(hist.exists())
+        self._ajustar("--set", "ganho=0.02")                      # segue ajustável
+
+    def test_desfazer_volta_ao_vídeo_de_antes_mesmo_com_render_feito_fora_do_ajustar(self):
+        self._ajustar("--set", "ganho=0.02")
+        # alguém renderiza direto, com outro plano, e depois pede um ajuste
+        plano = self.P / "edicao" / "plano.json"
+        p = json.loads(plano.read_text(encoding="utf-8"))
+        p["ganho"] = 0.05
+        plano.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(ESCRITOS / "render_analise.py"), str(self.P)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-800:])
+        self._ajustar("--set", "ganho=0.06")
+        self._ajustar("--desfazer")
+        self.assertEqual(json.loads(plano.read_text(encoding="utf-8"))["ganho"], 0.05,
+                         "o --desfazer pulou o vídeo renderizado fora do ajustar.py")
 
     def test_entrega_com_capa_acrescenta_um_trecho_e_nao_recodifica_o_corpo(self):
         self._ajustar("--set", "ganho=0.02", "--entrega", "30")
@@ -255,7 +380,109 @@ class TestDePontaAPonta(unittest.TestCase):
         self.assertEqual(m["etapas"]["segmentos"]["refeitos"], 0, "o corpo foi recomposto por causa da capa")
         final = self.P / "edicao" / "entrega" / "master-final.mp4"
         self.assertTrue(final.exists())
-        self.assertGreater(final.stat().st_size, 0)
+        corpo, todo = _tamanhos_dos_pacotes(self._master()), _tamanhos_dos_pacotes(final)
+        self.assertGreater(len(todo), len(corpo), "a capa não entrou")
+        self.assertEqual(todo[-len(corpo):], corpo, "o corpo da entrega não é o mesmo do master (foi recodificado)")
+
+    def test_cada_campo_do_plano_toca_a_chave_certa(self):
+        """Percorre CAMPOS: mudar um campo muda a chave do que ele afeta, e só dela.
+
+        imagem: muda a chave de algum trecho e não a da mistura; áudio: o contrário; nenhum:
+        nenhuma das duas (campo que só vai para o provas.json). Campo novo em CAMPOS sem linha
+        aqui falha o teste: foi assim que `dur` do efeito passou sem entrar na chave."""
+        import render_analise
+        base = json.loads(self._plano_original_texto())
+
+        def chaves(plano):
+            cfg = render_analise.carregar(self.P, plano=copy.deepcopy(plano))
+            ra = ajustar._args_render(argparse.Namespace(paralelo=2, revisao=False, entrega=None))
+            ra.contar = True
+            with contextlib.redirect_stdout(io.StringIO()):
+                d = render_analise._renderizar(ra, cfg)
+            return d["chaves"], render_analise.chave_da_mistura(cfg["plano"], "voz")
+
+        def hook(p):
+            p["hook"] = {"ateMs": 1500, "linhas": ["teste", "de hook"], "destaque": 0, "fonte": "prova", "src": 0}
+
+        def triptico(p):
+            c = p["plano"]["M01"][1]
+            c.pop("fonte"), c.pop("src"), c.pop("dur")
+            c["tipo"], c["paineis"] = "triptico", [["prova", 0, 1.0], ["outra", 0, 1.0], ["prova", 0, 1.0]]
+
+        def com_clipe(p):
+            # uma imagem parada ignora `src` e `dur` (o quadro é o mesmo): para provar que os dois
+            # entram na chave, a fonte tem de ser um vídeo que muda com o tempo (o take do demo)
+            p["fontes"]["clipe"] = {"arq": "takes/t1.mp4", "tipo": "clipe"}
+            p["plano"]["M01"][1].update(fonte="clipe", src=0, dur=1.0)
+
+        def hook_com_clipe(p):
+            hook(p)
+            com_clipe(p)
+            p["hook"].update(fonte="clipe", src=0)
+
+        painel_b = [["outra", 0, 1.0], ["prova", 0, 1.0], ["prova", 0, 1.0]]
+        # (tipo, campo): (preparo do plano-base ou None, [(endereço, valor)], o que muda)
+        casos = {
+            ("insert", "de"): (None, [("M01_1.de", 3.0)], "imagem"),
+            ("insert", "ate"): (None, [("M01_1.ate", 3.9)], "imagem"),
+            ("insert", "porque"): (None, [("M01_1.porque", "outro")], "nenhum"),
+            ("insert", "tipo"): (None, [("M01_1.tipo", "logo")], "imagem"),
+            ("insert", "fonte"): (None, [("M01_1.fonte", "outra")], "imagem"),
+            ("insert", "src"): (com_clipe, [("M01_1.src", 0.5)], "imagem"),
+            ("insert", "dur"): (com_clipe, [("M01_1.dur", 0.5)], "imagem"),
+            ("insert", "modo"): (None, [("M01_1.modo", 3)], "imagem"),
+            ("insert", "linhas"): (None, [("M01_0.linhas", ["outro", "texto"])], "imagem"),
+            ("insert", "destaque"): (None, [("M01_0.destaque", 0)], "imagem"),
+            ("insert", "altura"): (None, [("M01_0.altura", 0.4)], "imagem"),
+            ("insert", "paineis"): (triptico, [("M01_1.paineis", painel_b)], "imagem"),
+            ("efeito", "arq"): (None, [("fx1.arq", "musica/cama.m4a")], "audio"),
+            ("efeito", "em"): (None, [("fx1.em", 3.1)], "audio"),
+            ("efeito", "ganho"): (None, [("fx1.ganho", 0.2)], "audio"),
+            ("efeito", "src"): (None, [("fx1.src", 0.3)], "audio"),
+            ("efeito", "dur"): (None, [("fx1.dur", 0.05)], "audio"),
+            ("efeito", "porque"): (None, [("fx1.porque", "outro")], "nenhum"),
+            ("hook", "ateMs"): (hook, [("hook.ateMs", 1800)], "imagem"),
+            ("hook", "linhas"): (hook, [("hook.linhas", ["outro", "hook"])], "imagem"),
+            ("hook", "destaque"): (hook, [("hook.destaque", 1)], "imagem"),
+            ("hook", "fonte"): (hook, [("hook.fonte", "outra")], "imagem"),
+            ("hook", "src"): (hook_com_clipe, [("hook.src", 0.5)], "imagem"),
+            ("hook", "alto"): (hook, [("hook.alto", 0.5)], "imagem"),
+            ("hook", "suavizar"): (hook, [("hook.suavizar", 0.5)], "imagem"),
+            ("capitulo", "nome"): (None, [("cap1.nome", "Outro nome")], "imagem"),
+            ("capitulo", "de"): (None, [("cap1.de", 4.2)], "imagem"),
+            ("capitulo", "ate"): (None, [("cap1.ate", 5.0)], "imagem"),
+            ("musica", "arq"): (None, [("musica.cama.arq", "sfx/clique.wav")], "audio"),
+            ("musica", "src"): (None, [("musica.cama.src", 1.0)], "audio"),
+            ("musica", "url"): (None, [("musica.cama.url", "https://exemplo.com/x")], "nenhum"),
+            ("musica", "titulo"): (None, [("musica.cama.titulo", "Outra")], "nenhum"),
+            ("musica", "autor"): (None, [("musica.cama.autor", "Alguém")], "nenhum"),
+            ("musica", "tipo"): (None, [("musica.cama.tipo", "efeito")], "nenhum"),
+            ("musica", "porque"): (None, [("musica.cama.porque", "outro")], "nenhum"),
+            ("raiz", "ganho"): (None, [("ganho", 0.05)], "audio"),
+            ("raiz", "vozGanho"): (None, [("vozGanho", 1.5)], "audio"),
+            ("raiz", "cruzada"): (None, [("cruzada", 2.0)], "audio"),
+            ("raiz", "trilha"): (None, [("trilha", [["M02", "cama"]])], "audio"),
+            ("raiz", "grafia"): (None, [("grafia.Este", "Esse")], "imagem"),
+            ("raiz", "semCartao"): (None, [("semCartao", [{"momento": "M01", "fala": "x", "porque": "y"}])],
+                                    "nenhum"),
+        }
+        cobertos = {(t, c) for t, cs in ajustar.CAMPOS.items() for c in cs}
+        raiz = {("raiz", c) for c in ("ganho", "vozGanho", "cruzada", "trilha", "semCartao")} | {("raiz", "grafia")}
+        self.assertEqual(set(casos), cobertos | raiz,
+                         "CAMPOS mudou: dê a cada campo novo uma linha aqui (a chave certa tem de mudar)")
+        for (tipo, campo), (preparo, ops, muda) in sorted(casos.items()):
+            with self.subTest(tipo=tipo, campo=campo):
+                p0 = copy.deepcopy(base)
+                if preparo:
+                    preparo(p0)
+                ajustar.atribuir_ids(p0)
+                p1, _ = ajustar.aplicar(p0, [{"op": "set", "alvo": a, "valor": v} for a, v in ops], self.P)
+                (seg0, mix0), (seg1, mix1) = chaves(p0), chaves(p1)
+                self.assertEqual(seg0 != seg1, muda == "imagem", f"chave do trecho: {tipo}.{campo}")
+                self.assertEqual(mix0 != mix1, muda == "audio", f"chave da mistura: {tipo}.{campo}")
+
+    def _plano_original_texto(self):
+        return self.plano_original.decode("utf-8")
 
     def test_endereco_errado_nao_grava_e_diz_os_parecidos(self):
         antes = (self.P / "edicao" / "plano.json").read_bytes()

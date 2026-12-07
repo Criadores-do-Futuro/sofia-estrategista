@@ -1,6 +1,6 @@
 """ajustar.py — o pedido de ajuste em UMA chamada: muda os itens, refaz só o que mudou, mede.
 
-    python3 ajustar.py <projeto/> listar [--tipo insert|efeito|capitulo|musica] [--json]
+    python3 ajustar.py <projeto/> listar [--tipo insert|efeito|capitulo|musica|hook] [--json]
     python3 ajustar.py <projeto/> --set M03_1.ate=14.2 [--set ganho=0.02] [--remover M04_0]
                                   [--adicionar M05 '{"tipo":"frase","de":50,"ate":52,"linhas":["..."]}']
                                   [--ops ajuste.json] [--simular] [--entrega N] [--revisao]
@@ -34,6 +34,11 @@ e cada ajuste é uma lista de operações sobre esses endereços. O script:
 
 `--desfazer` volta ao plano do ajuste anterior; o master dele ainda está na cache, então
 voltar custa zero quadros.
+
+Ordem de segurança: o pedido é conferido INTEIRO antes de qualquer gravação (endereço, campo,
+número, tempo e se cada arquivo citado existe). O `plano.json` só muda para renderizar e, se o
+render falhar, volta byte a byte ao que era; o histórico (`ajustes.jsonl`) só avança depois de
+o render terminar. `--simular` não grava nada, nem com `--desfazer`.
 
 O que o ajuste NÃO cobre: mudar o corte (isso é `decupar.py`/`silencio.py`) e vídeos de
 outros formatos, que não passam por `render_analise.py`.
@@ -151,14 +156,33 @@ def ler_ops(a):
     ops = []
     if a.ops:
         texto = a.ops.strip()
-        bruto = texto if texto.startswith(("[", "{")) else Path(a.ops).read_text(encoding="utf-8")
-        lista = json.loads(bruto)
+        if texto.startswith(("[", "{")):
+            bruto = texto
+        else:
+            try:
+                bruto = Path(a.ops).read_text(encoding="utf-8")
+            except OSError:
+                raise ErroDeAjuste(f"--ops: não achei o arquivo «{a.ops}». Passe o JSON direto ou o caminho "
+                                   f"de um arquivo com a lista de operações.")
+        try:
+            lista = json.loads(bruto)
+        except json.JSONDecodeError as e:
+            raise ErroDeAjuste(f"--ops não é JSON válido ({e}). Forma: "
+                               f"[{{\"set\":\"ganho\",\"valor\":0.02}}, {{\"remover\":\"fx1\"}}]")
         for o in lista if isinstance(lista, list) else [lista]:
+            if not isinstance(o, dict):
+                raise ErroDeAjuste(f"--ops: cada operação é um objeto JSON; veio {json.dumps(o)[:80]}")
             if "set" in o:
+                if "valor" not in o:
+                    raise ErroDeAjuste(f"--ops: a operação set «{o['set']}» não tem `valor`: "
+                                       f"{{\"set\":\"{o['set']}\",\"valor\":...}}")
                 ops.append({"op": "set", "alvo": o["set"], "valor": o["valor"]})
             elif "remover" in o:
                 ops.append({"op": "remover", "alvo": o["remover"]})
             elif "adicionar" in o:
+                if not isinstance(o.get("item"), dict):
+                    raise ErroDeAjuste(f"--ops: a operação adicionar «{o['adicionar']}» precisa de `item` "
+                                       f"(um objeto com `de` e `ate`)")
                 ops.append({"op": "adicionar", "momento": o["adicionar"], "item": o["item"]})
             else:
                 raise ErroDeAjuste(f"operação sem set, remover nem adicionar: {json.dumps(o)[:120]}")
@@ -171,9 +195,12 @@ def ler_ops(a):
         ops.append({"op": "remover", "alvo": r})
     for mid, js in a.adicionar or []:
         try:
-            ops.append({"op": "adicionar", "momento": mid, "item": json.loads(js)})
+            item = json.loads(js)
         except json.JSONDecodeError as e:
             raise ErroDeAjuste(f"--adicionar {mid}: o item não é JSON válido ({e})")
+        if not isinstance(item, dict):
+            raise ErroDeAjuste(f"--adicionar {mid}: o item é um objeto JSON com `de` e `ate`; veio {js[:60]}")
+        ops.append({"op": "adicionar", "momento": mid, "item": item})
     return ops
 
 
@@ -194,8 +221,10 @@ def _resolver(alvo, plano, idx):
     return ("raiz", alvo, None)
 
 
-def aplicar(plano, ops):
-    """Aplica as operações a uma CÓPIA do plano e devolve (plano novo, [o que cada uma fez])."""
+def aplicar(plano, ops, P=None):
+    """Aplica as operações a uma CÓPIA do plano e devolve (plano novo, [o que cada uma fez]).
+
+    Com `P` (a pasta do projeto), `validar` também confere que cada arquivo citado existe."""
     novo = copy.deepcopy(plano)
     atribuir_ids(novo)
     feitos = []
@@ -207,6 +236,10 @@ def aplicar(plano, ops):
                 raise ErroDeAjuste(f"momento «{mid}» não existe no plano.{_parecidos(mid, novo.get('plano', {}))}")
             if not {"de", "ate"} <= set(item):
                 raise ErroDeAjuste(f"o item novo precisa de `de` e `ate` (segundos da linha virtual): {json.dumps(item)[:120]}")
+            if item.get("id") and item["id"] in idx:
+                raise ErroDeAjuste(f"o id «{item['id']}» já existe no plano ({idx[item['id']][0]}): "
+                                   f"o id é o endereço do item e não se repete. Tire o `id` do item novo "
+                                   f"(ele sai sozinho) ou use outro.")
             novo["plano"][mid].append(item)
             atribuir_ids(novo)
             feitos.append({"alvo": item["id"], "acao": "adicionou", "tipo": "imagem"})
@@ -250,12 +283,34 @@ def aplicar(plano, ops):
                 obj[campo] = valor
                 feitos.append({"alvo": f"{ref}.{campo}", "acao": f"={json.dumps(valor, ensure_ascii=False)[:40]}",
                                "tipo": "áudio" if tipo in ("efeito", "musica") else "imagem"})
-    validar(novo)
+    validar(novo, P)
     return novo, feitos
 
 
-def validar(plano):
-    """Confere o que o render só descobriria depois de compor: tempos e números."""
+def _arquivo_existe(P, arq):
+    """Mesma resolução de `render_analise.carregar`: `midia:` na midiateca, relativo à pasta do projeto."""
+    if str(arq).startswith("midia:"):
+        pasta = oficina.pasta("midia", obrigatoria=False)
+        return pasta is not None and (pasta / str(arq)[len("midia:"):]).exists()
+    p = Path(str(arq))
+    return (p if p.is_absolute() else Path(P) / p).exists()
+
+
+def _conferir_arquivos(plano, P):
+    """Todo arquivo que o render abre tem de existir ANTES de gravar qualquer coisa."""
+    itens = [(f"fonte «{k}»", f) for k, f in plano.get("fontes", {}).items()]
+    itens += [(f"musica.{k}", m) for k, m in plano.get("musicas", {}).items()]
+    itens += [(e.get("id", "efeito"), e) for e in plano.get("efeitos", [])]
+    for nome, o in itens:
+        if not isinstance(o, dict) or not o.get("arq"):
+            raise ErroDeAjuste(f"{nome}: falta o `arq` (o arquivo de mídia)")
+        if not _arquivo_existe(P, o["arq"]):
+            raise ErroDeAjuste(f"{nome}: o arquivo «{o['arq']}» não existe (caminho relativo à pasta do "
+                               f"projeto, absoluto, ou `midia:...` da midiateca). Nada foi gravado.")
+
+
+def validar(plano, P=None):
+    """Confere o que o render só descobriria depois de compor: tempos, números e arquivos."""
     for mid, cs in plano.get("plano", {}).items():
         for c in cs:
             de, ate = c.get("de"), c.get("ate")
@@ -275,6 +330,8 @@ def validar(plano):
     for k, (lo, hi) in LIMITES.items():
         if k in plano and not (isinstance(plano[k], (int, float)) and lo <= plano[k] <= hi):
             raise ErroDeAjuste(f"{k} aceita número entre {lo} e {hi}; veio {plano[k]!r}")
+    if P is not None:
+        _conferir_arquivos(plano, P)
 
 
 # ---------------------------------------------------------------------------
@@ -298,10 +355,12 @@ def impacto(antes, depois):
         ate = [o.get("ate") for o in objs if o and isinstance(o.get("ate"), (int, float))]
         return (min(de), max(ate)) if de and ate else (None, None)
 
-    def ruido(a, b):
-        """O quanto muda do que é pixel/som: tira `porque`, que só vai para o provas.json."""
-        x = {k: v for k, v in a.items() if k != "porque"}
-        y = {k: v for k, v in b.items() if k != "porque"}
+    def ruido(a, b, tipo):
+        """O quanto muda do que é pixel/som: tira `porque` (só vai para o provas.json) e, na faixa
+        de música, a ficha de crédito (`url`, `titulo`, `autor`), que o render não lê."""
+        fora = {"porque"} | ({"url", "titulo", "autor"} if tipo == "musica" else set())
+        x = {k: v for k, v in a.items() if k not in fora}
+        y = {k: v for k, v in b.items() if k not in fora}
         return x != y
 
     for i in sorted(set(ia) | set(id_)):
@@ -315,10 +374,10 @@ def impacto(antes, depois):
             saida[grupo].append({"alvo": i, "acao": "removido", "de": de, "ate": ate})
         elif ia[i][1] != id_[i][1]:
             de, ate = tempos(ia[i][1], id_[i][1])
-            if ruido(ia[i][1], id_[i][1]):
+            if ruido(ia[i][1], id_[i][1], tipo):
                 saida[grupo].append({"alvo": i, "acao": "mudou", "de": de, "ate": ate})
             else:
-                saida["nota"].append({"alvo": i, "acao": "só `porque`"})
+                saida["nota"].append({"alvo": i, "acao": "só `porque` ou crédito"})
     # o resto da raiz: tudo o que não é coleção endereçada acima
     for k in sorted(set(antes) | set(depois)):
         if k in ("plano", "efeitos", "marcadores", "hook", "musicas"):
@@ -411,14 +470,29 @@ def listar(plano, tipo=None, como_json=False):
 # execução
 # ---------------------------------------------------------------------------
 def _ler(p):
-    return json.loads(Path(p).read_text(encoding="utf-8"))
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ErroDeAjuste(f"{p} não é JSON válido ({e}). Nada foi alterado: corrija o arquivo "
+                           f"(ou volte a versão anterior dele) e rode de novo.")
+
+
+def _gravar_bytes(destino, bruto):
+    """Grava por arquivo `.parcial` e `replace`: o destino nunca fica pela metade."""
+    tmp = destino.with_suffix(destino.suffix + ".parcial")
+    tmp.write_bytes(bruto)
+    tmp.replace(destino)
 
 
 def _gravar_plano(ed, plano):
-    destino = ed / "plano.json"
-    tmp = destino.with_suffix(".json.parcial")
-    tmp.write_text(json.dumps(plano, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(destino)
+    _gravar_bytes(ed / "plano.json", json.dumps(plano, ensure_ascii=False, indent=1).encode("utf-8"))
+
+
+def _com_ids(plano):
+    """Uma cópia do plano com os ids atribuídos: é a forma em que o plano entra no histórico."""
+    p = copy.deepcopy(plano)
+    atribuir_ids(p)
+    return p
 
 
 def _quadros_da_folha(trechos, n=4):
@@ -470,6 +544,9 @@ def executar(a):
     if not (ed / "plano.json").exists() or not (ed / "dados.json").exists():
         raise ErroDeAjuste(f"{ed} não tem plano.json e dados.json: este script ajusta um projeto do formato "
                            f"`analise` que já foi montado (`/sofia-estrategista:editar-analise`).")
+    if not 1 <= a.quadros <= 8:
+        raise ErroDeAjuste(f"--quadros vai de 1 a 8 (a folha do trecho é pequena de propósito); veio {a.quadros}")
+    plano_bruto = (ed / "plano.json").read_bytes()
     plano = _ler(ed / "plano.json")
 
     if a.comando == "listar":
@@ -488,16 +565,18 @@ def executar(a):
         if not alvo.exists():
             raise ErroDeAjuste(f"o plano anterior ({alvo.name}) sumiu da oficina")
         novo = _ler(alvo)
+        validar(novo, P)
         feitos = [{"alvo": "plano", "acao": f"voltou ao de {h[-2]['quando']}", "tipo": "imagem"}]
-        h = h[:-1]
-        (of / HISTORICO).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in h), encoding="utf-8")
+        # o histórico só encolhe DEPOIS de o render terminar (e nunca em --simular)
+        historico_depois = h[:-1]
         ops = []
     else:
+        historico_depois = None
         ops = ler_ops(a)
         if not ops:
             raise ErroDeAjuste("nada a ajustar: passe --set, --remover, --adicionar ou --ops "
                                "(`listar` mostra os endereços)")
-        novo, feitos = aplicar(plano, ops)
+        novo, feitos = aplicar(plano, ops, P)
 
     antes = _ler(of / "plano-renderizado.json") if (of / "plano-renderizado.json").exists() else None
     imp = impacto(antes, novo)
@@ -517,17 +596,33 @@ def executar(a):
               f"· nada foi gravado")
         return 0
 
-    if antes is not None and not _historico(of):
-        # o vídeo que já existia vira o primeiro ponto do histórico: é a ele que `--desfazer` volta
-        _registrar(of, antes, [], [{"alvo": "vídeo anterior", "acao": "base"}])
+    # o pedido já passou na conferência inteira; só agora o plano.json muda, e volta ao que era se o
+    # render falhar (o render lê o plano.json do disco: por isso ele precisa estar gravado)
     _gravar_plano(ed, novo)
-    cfg = render_analise.carregar(P)
     t0 = time.time()
-    with oficina.Cronometro(of, "ajustar", args={"ops": [f"{f['alvo']} {f['acao']}" for f in feitos],
-                                                 "entrega": a.entrega}) as cron:
-        d = render_analise._renderizar(_args_render(a), cfg)
-        cron.extra.update(quadrosRecompostos=d["quadrosRecompostos"], segmentos=d["segmentos"],
-                          total_s=d["total_s"])
+    try:
+        cfg = render_analise.carregar(P)
+        with oficina.Cronometro(of, "ajustar", args={"ops": [f"{f['alvo']} {f['acao']}" for f in feitos],
+                                                     "entrega": a.entrega}) as cron:
+            d = render_analise._renderizar(_args_render(a), cfg)
+            cron.extra.update(quadrosRecompostos=d["quadrosRecompostos"], segmentos=d["segmentos"],
+                              total_s=d["total_s"])
+    except BaseException as e:
+        _gravar_bytes(ed / "plano.json", plano_bruto)
+        if isinstance(e, (SystemExit, KeyboardInterrupt)):
+            raise
+        raise ErroDeAjuste(f"o render falhou e o plano.json voltou ao que era antes do ajuste "
+                           f"({type(e).__name__}: {str(e)[:300]}). O projeto segue ajustável.")
+    # só com o vídeo pronto o histórico avança. A base (o vídeo de antes) entra se o último ponto do
+    # histórico não for ele: cobre o histórico vazio e um render feito fora do ajustar.py
+    base = _com_ids(antes if antes is not None else plano)
+    if historico_depois is not None:
+        (of / HISTORICO).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in historico_depois),
+                                    encoding="utf-8")
+    else:
+        h = _historico(of)
+        if not h or h[-1]["plano"] != oficina.chave(base):
+            _registrar(of, base, [], [{"alvo": "vídeo anterior", "acao": "base"}])
     _registrar(of, novo, ops, feitos)
 
     et = d["etapas"]
