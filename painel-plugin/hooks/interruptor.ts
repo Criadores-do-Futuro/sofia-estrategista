@@ -43,6 +43,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
   'atualizar',
   'avatar',
   'branding',
+  'carrossel',
   'conectar',
   'cortar',
   'critica',
