@@ -5,6 +5,12 @@ description: Edita um vídeo do formato `analise` (comentário sobre a peça de 
 Argumentos: `$ARGUMENTS` = pasta do projeto (`Projetos/NN - Nome/`) com os takes
 listados em `edicao/dados.json` (ou os caminhos dos takes, para um projeto novo).
 
+Se o pedido veio colado do site (`estilo de edição "Análise" (analise)`), leia
+antes `skills/sofia-editora/references/estilos-do-site.md`: o "Jeito das letras"
+vira `dados.estilos.legenda` (`minusculo` ou `explicativo`) e "Como a prova entra"
+vira a preferência de modo do cartão, sem perguntar de novo. O que faltar (os takes,
+os posts e o momento de cada prova) você pede numa mensagem só.
+
 Leia `referencias/formato-analise.md` (o formato) e `referencias/eficiencia.md`
 (as regras de custo) antes. A regra deste comando: **uma etapa é um script do
 plugin em uma chamada.** Nada de pipeline na pasta de rascunho.

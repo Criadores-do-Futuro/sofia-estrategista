@@ -29,13 +29,22 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
-## Versão 2.13.0: os carrosséis
+## Versão 2.14.0: os carrosséis
 
 - **O que mudou.** A Sofia escreve carrosséis (posts de várias lâminas, até 20) para o perfil da pessoa ou de um cliente, a partir do que já está no perfil: as notas do cérebro e os cards do planejamento viram ideias, cada uma com o estilo que combina (lista, passo a passo, cola, erro comum, mito e verdade, antes e depois, história, bastidor, comparativo, post de texto, opinião, vitrine e perguntas). O carrossel fica no estúdio de carrosséis do site, por perfil: rascunho, agendado e postado. Lá a pessoa ajusta as lâminas, o visual e as cores, gera e baixa as imagens (uma a uma ou em ZIP) e registra o post.
 - **O aprendizado volta.** Ao registrar o post com os números e o resultado, o site escreve no cérebro do perfil a nota do carrossel (O que funcionou ou O que não funcionou) e o resumo "Carrosséis: o que já aprendemos", que a Sofia lê antes do próximo.
 - **Onde está o passo a passo.** No conector, depois do login: o guia `carrosseis` (skill do conector, ou `sofia_metodo` com `guias/carrosseis`). As ferramentas novas são `carrossel_ideias`, `carrossel_listar` e `carrossel_ver` (só leem) e `carrossel_salvar`, `carrossel_postado` e `carrossel_apagar` (gravam, e entram na trava dos agentes). Este plugin só diz quando carregar o guia: o caminho "Carrossel" da skill `sofia-estrategista` e o atalho `/carrossel`.
 - **Postar.** A pessoa posta no app da rede com as imagens baixadas, ou pede para a Sofia postar por um serviço de agendamento de posts ligado no app dela: é o que publica fora, então a Sofia pergunta antes. As imagens saem por um link que vale 1 hora e só lê.
 - **Menos janelas de permissão, atualizado.** A conta de hoje: 107 ferramentas, 44 que só leem, 11 que só somam e 52 destrutivas. `carrossel_apagar` entra nas que perguntam antes de agir, que agora são doze.
+
+## Versão 2.13.0: os estilos que a Sofia edita
+
+- **O que mudou.** O site tem a página "Estilos que a Sofia edita" (`/estilos/edicao/<id>`): o aluno escolhe um estilo, ajusta a arte e copia um pedido para o chat. A Sofia reconhece esse pedido pela linha `estilo de edição "Nome" (id)` e vai direto para a skill do estilo: a `beditor` (tela dividida, colagem de papel, motion narrativo em etapas, só legenda), o atalho `editar-analise` (análise), a `sofia-editora` (dinamismo e "do jeito da referência") ou a `motion-vox` (motion editorial). A `sofia-estrategista` manda o pedido para a `sofia-editora`, sem passar pelas etapas da escrita.
+- **A arte escolhida vale sem nova pergunta.** Cada linha de "A arte que escolhi" vira a opção real da skill: a divisão da tela dividida vira a altura do apoio, o jeito das letras da análise vira `dados.estilos.legenda`, o jeito do motion narrativo vira `estilos.motion` no `guia.json`, a cor do motion editorial vira o marca-texto e o destaque da legenda, e assim por diante. Valor que não é opção do estilo (uma cor na análise, um texto estranho) fica de fora, e a Sofia diz qual. Ela só pergunta o que falta de verdade, em geral o arquivo do vídeo.
+- **Sugestão de arte.** O botão do Claude Design no site copia um pedido de sugestões: a Sofia propõe três opções feitas só do que a skill do estilo faz, mostra num quadro 9:16 (no Claude Design, num artifact ou numa tabela) e diz como marcar cada uma no site.
+- **Uma lista só dos ids.** Os oito ids, a skill, os atalhos e os controles de arte ficam em `skills/sofia-editora/references/estilos-do-site.json`. O site lê esse arquivo dentro do pacote do kit (`public/kit/sofia-estrategista.zip`) num teste e acusa qualquer diferença com a página; aqui, `tests/test_estilos_do_site.py` confere que o índice aponta para skills, atalhos e referências que existem e que a referência explica cada opção. O que cada valor vira em cada skill está em `estilos-do-site.md`, ao lado.
+- **O que ficou de fora.** A tela dividida segue só em cima e embaixo: lado a lado pediria enquadrar o rosto também na horizontal, uma máscara vertical e outro lugar para o hook e a legenda. A tela verde (chroma key) também não entrou: o plugin oficial do CapCut não oferece o recorte por cor, e no DaVinci a ponte da Sofia ainda só prepara a montagem.
+- **Arquivos.** Novos: `skills/sofia-editora/references/estilos-do-site.md` e `.json` e `tests/test_estilos_do_site.py`. Mudaram: os `SKILL.md` da `sofia-editora`, da `beditor`, da `motion-vox` e da `sofia-estrategista`, o atalho `editar-analise`, `tests/test_sem_metodo.py` (os dois arquivos novos em `references/`) e a versão nos manifestos.
 
 ## Versão 2.12.0: o feed de anúncios
 
@@ -378,7 +387,7 @@ A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pe
 
   Este arquivo é só um exemplo para a pessoa copiar. O plugin não escreve em nenhum `settings.json`. Se a Sofia estiver conectada como conector do claude.ai (e não pelo plugin), o prefixo das ferramentas é `mcp__claude_ai_Sofia_Estrategista__`.
 
-As anotações das ferramentas do conector hoje (na 2.13.0, com as seis dos carrosséis; na 2.12.0 entraram as duas do feed de anúncios; na 2.10.0 entraram as cinco dos avatares e as duas das aulas; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
+As anotações das ferramentas do conector hoje (na 2.14.0, com as seis dos carrosséis; na 2.12.0 entraram as duas do feed de anúncios; na 2.10.0 entraram as cinco dos avatares e as duas das aulas; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
 
 | Grupo | Quantas | `destructiveHint` | Quais |
 |---|---|---|---|

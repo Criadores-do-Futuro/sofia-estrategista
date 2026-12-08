@@ -9,6 +9,15 @@ Insere cenas de motion no estilo `VOX-EXPLAINER-LABS` dentro de um clipe vertica
 **já existe**. O áudio é congelado: não dá para reescrever a fala, então tudo se ancora
 no que foi dito e em quando foi dito.
 
+## Pedido colado do site
+
+Uma mensagem com `estilo de edição "Motion editorial" (motion-editorial)` veio da
+página "Estilos que a Sofia edita" do site. Siga
+`../sofia-editora/references/estilos-do-site.md`: aplique a arte escolhida (a cor
+do marca-texto e do destaque, a densidade e a legenda queimada) sem perguntar de
+novo, ignore com aviso o valor que não é opção deste estilo e peça só o que falta,
+em geral o clipe já cortado.
+
 ## A identidade viaja junto
 
 Esta skill é um **kit fechado**, não só um método. Ver `IDENTIDADE.md`.

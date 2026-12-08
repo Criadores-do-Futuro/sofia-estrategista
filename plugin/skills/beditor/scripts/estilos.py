@@ -57,7 +57,12 @@ HOOK = {
         "tracking": "-0.01em",
         "cor_texto": "#EFE7D6", "cor_destaque_texto": "#F3B35C",
         "barra_normal": None, "barra_destaque": None,
-        "sombra": (3, 24, 0.42),
+        # duas camadas, a mesma conta do `impacto` (mesmo corpo de 0,155):
+        # contato curto e duro (>= 0,8 de preto, o piso que o site usa para
+        # aceitar a cor do texto) mais halo largo. A sombra unica (3, 24, 0.42)
+        # sumia em parede clara. O desenho segue sem caixa e sem contorno: o
+        # contato tem 5 px de blur contra uma letra de ~165 px.
+        "sombra": [(3, 5, 0.85), (0, 24, 0.55)],
         "entrada_ease": "power4.out", "entrada_dur": 0.52,
         "saida_ease": "power2.in", "saida_dur": 0.42,
     },
@@ -92,7 +97,10 @@ HOOK = {
         "tracking": "-0.005em",
         "cor_texto": "#FFF6E7", "cor_destaque_texto": "#F0B95B",
         "barra_normal": None, "barra_destaque": None,
-        "sombra": (2, 16, 0.5),
+        # duas camadas, ajustadas ao corpo menor (0,075, ~80 px): contato de 4 px
+        # de blur (a 5 px ele engoliria o miolo da Inter 900 nessa escala) com
+        # 0,85 de preto, mais o halo largo que ja existia. Segue leve: sem caixa.
+        "sombra": [(2, 4, 0.85), (0, 16, 0.5)],
         "entrada_ease": "power3.out", "entrada_dur": 0.34,
         "saida_ease": "power2.in", "saida_dur": 0.2,
     },

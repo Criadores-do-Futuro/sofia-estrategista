@@ -76,12 +76,12 @@ skills/sofia-editora/references/formatos-sofia.md
 # O que pode ficar em cada pasta references/ das skills da Sofia.
 PERMITIDOS = {
     'sofia-estrategista': {'.espelho.json', 'indice.md', 'interruptor.md', 'primeiro-uso.md', 'sem-conector.md'},
-    'sofia-editora': {'aprender-edicao.md', 'editores.md', 'estilo.md', 'motion.md'},
+    'sofia-editora': {'aprender-edicao.md', 'editores.md', 'estilo.md', 'motion.md', 'estilos-do-site.md', 'estilos-do-site.json'},
     'sofia-vendas': set(),
 }
 
 # O que o site serve (origin/main em d7bc980, depois do PR 212, com as habilidades video-* do PR 211, mais o guia
-# avatares da 2.10.0 e o guia carrosseis da 2.13.0). Com SOFIA_WEBAPP, vale o checkout.
+# avatares da 2.10.0 e o guia carrosseis da 2.14.0). Com SOFIA_WEBAPP, vale o checkout.
 SKILLS_DO_CONECTOR = set("""
 sofia quadro vendas perfis referencias cerebro avatares carrosseis caminho-ideias caminho-roteiro caminho-modelar equipe-sem-agentes
 caminho-edicao venda-cobrar-mais venda-montar-a-oferta venda-conduzir-a-reuniao venda-identificacao-e-urgencia
