@@ -33,6 +33,7 @@ except ImportError:  # pragma: no cover - sem o PyYAML (pip install pyyaml), os 
 FERRAMENTAS_DO_CONECTOR = set('''
 agenda_apagar_compromisso agenda_criar_evento agenda_editar_compromisso agenda_editar_evento agenda_listar_eventos
 agenda_marcar_compromisso agenda_meus_compromissos aulas_buscar_cortes aulas_montar_feed avatar_apagar avatar_editar avatar_listar avatar_salvar avatar_ver
+carrossel_apagar carrossel_ideias carrossel_listar carrossel_postado carrossel_salvar carrossel_ver
 buscar_no_curso cerebro_bolha cerebro_buscar
 cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_habilidade_apagar cerebro_habilidade_criar
 cerebro_habilidade_evoluir cerebro_habilidade_ligar cerebro_habilidades cerebro_indice cerebro_ler
@@ -237,7 +238,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.12.0')
+        self.assertEqual(versao, '2.13.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill(self):

@@ -193,8 +193,8 @@ class TextoDoPacoteTest(unittest.TestCase):
         self.assertIn('Customize › Connectors › Sofia › Tool permissions', secao)
         self.assertIn('Needs approval', secao)
         pedem = set(re.findall(r'mcp__plugin_sofia-estrategista_sofia-estrategista__([a-z_]+)"', secao.split('"ask"', 1)[1]))
-        self.assertEqual(len(pedem), 11)
-        self.assertIn('Deixe as onze que apagam', secao)
+        self.assertEqual(len(pedem), 12)
+        self.assertIn('Deixe as doze que apagam', secao)
         # A lista vem do servidor quando o checkout do site está à mão (SOFIA_WEBAPP); sem ele, só a conta.
         servidor = anotacoes_do_servidor()
         if servidor:

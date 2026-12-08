@@ -29,6 +29,14 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.13.0: os carrosséis
+
+- **O que mudou.** A Sofia escreve carrosséis (posts de várias lâminas, até 20) para o perfil da pessoa ou de um cliente, a partir do que já está no perfil: as notas do cérebro e os cards do planejamento viram ideias, cada uma com o estilo que combina (lista, passo a passo, cola, erro comum, mito e verdade, antes e depois, história, bastidor, comparativo, post de texto, opinião, vitrine e perguntas). O carrossel fica no estúdio de carrosséis do site, por perfil: rascunho, agendado e postado. Lá a pessoa ajusta as lâminas, o visual e as cores, gera e baixa as imagens (uma a uma ou em ZIP) e registra o post.
+- **O aprendizado volta.** Ao registrar o post com os números e o resultado, o site escreve no cérebro do perfil a nota do carrossel (O que funcionou ou O que não funcionou) e o resumo "Carrosséis: o que já aprendemos", que a Sofia lê antes do próximo.
+- **Onde está o passo a passo.** No conector, depois do login: o guia `carrosseis` (skill do conector, ou `sofia_metodo` com `guias/carrosseis`). As ferramentas novas são `carrossel_ideias`, `carrossel_listar` e `carrossel_ver` (só leem) e `carrossel_salvar`, `carrossel_postado` e `carrossel_apagar` (gravam, e entram na trava dos agentes). Este plugin só diz quando carregar o guia: o caminho "Carrossel" da skill `sofia-estrategista` e o atalho `/carrossel`.
+- **Postar.** A pessoa posta no app da rede com as imagens baixadas, ou pede para a Sofia postar por um serviço de agendamento de posts ligado no app dela: é o que publica fora, então a Sofia pergunta antes. As imagens saem por um link que vale 1 hora e só lê.
+- **Menos janelas de permissão, atualizado.** A conta de hoje: 107 ferramentas, 44 que só leem, 11 que só somam e 52 destrutivas. `carrossel_apagar` entra nas que perguntam antes de agir, que agora são doze.
+
 ## Versão 2.12.0: o feed de anúncios
 
 - **O que mudou.** A pedido da pessoa ("pesquise anúncios de confeitaria que estão rodando há mais tempo", ou o pedido copiado da página Anúncios do site), a Sofia pesquisa anúncios reais do nicho dela ou do cliente nas bibliotecas públicas de anúncios (a da Meta, o Creative Center do TikTok e a Central de Transparência do Google), pelo navegador da sessão, e guarda no feed de anúncios do site: o anunciante, o link do anúncio na biblioteca, há quantos dias está no ar, o formato, o começo, a oferta, a chamada e por que ele provavelmente funciona.
@@ -342,9 +350,9 @@ Os detalhes por ferramenta estão em [docs/instalacao-e-compatibilidade.md](docs
 
 A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pergunta, na primeira vez, se pode usar cada ferramenta. O plugin não mexe nas permissões de ninguém. A recomendação é escolher Sempre permitir e deixar pedindo confirmação só as ferramentas que apagam, juntam ou desfazem (como apagar um card ou uma referência). Quem quiser, ajusta assim:
 
-- **Claude no site, no app e no celular.** Na primeira chamada de uma ferramenta, o Claude mostra "Allow once" ou "Always allow"; escolher Always allow vale para as próximas. Para mudar depois, abra Customize › Connectors › Sofia › Tool permissions, onde cada ferramenta ou grupo fica em Always allow, Needs approval ou Blocked (caminho conforme a documentação oficial do Claude, [Connectors](https://claude.com/docs/connectors/getting-started)). Deixe as onze que apagam, juntam ou desfazem em Needs approval. No Cowork, no modo Auto, uma ferramenta que o conector marca como destrutiva ainda é checada, ou o Claude pergunta antes ([Central de Ajuda do Claude](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)), e as 49 estão marcadas.
+- **Claude no site, no app e no celular.** Na primeira chamada de uma ferramenta, o Claude mostra "Allow once" ou "Always allow"; escolher Always allow vale para as próximas. Para mudar depois, abra Customize › Connectors › Sofia › Tool permissions, onde cada ferramenta ou grupo fica em Always allow, Needs approval ou Blocked (caminho conforme a documentação oficial do Claude, [Connectors](https://claude.com/docs/connectors/getting-started)). Deixe as doze que apagam, juntam ou desfazem em Needs approval. No Cowork, no modo Auto, uma ferramenta que o conector marca como destrutiva ainda é checada, ou o Claude pergunta antes ([Central de Ajuda do Claude](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)), e as 52 estão marcadas.
 - **ChatGPT.** O ChatGPT respeita as anotações do conector, e uma ferramenta sem `readOnlyHint` conta como gravação. A resposta de aprovar ou negar vale só para aquela conversa, então numa conversa nova ele pergunta de novo (conforme a [documentação da OpenAI sobre MCP próprio](https://developers.openai.com/api/docs/guides/custom-mcp-server)). Não dá para prometer "sempre permitir" no ChatGPT.
-- **Claude Code.** Cada um decide nas suas permissões, com `/permissions` ou no `settings.json`. A regra `mcp__plugin_sofia-estrategista_sofia-estrategista__*` libera todas as ferramentas da Sofia de uma vez, e uma regra `ask` vence uma `allow` (a ordem é deny, depois ask, depois allow; [documentação de permissões](https://code.claude.com/docs/en/permissions)). Então dá para liberar tudo e manter as onze que apagam, juntam ou desfazem perguntando:
+- **Claude Code.** Cada um decide nas suas permissões, com `/permissions` ou no `settings.json`. A regra `mcp__plugin_sofia-estrategista_sofia-estrategista__*` libera todas as ferramentas da Sofia de uma vez, e uma regra `ask` vence uma `allow` (a ordem é deny, depois ask, depois allow; [documentação de permissões](https://code.claude.com/docs/en/permissions)). Então dá para liberar tudo e manter as doze que apagam, juntam ou desfazem perguntando:
 
 ```json
 {
@@ -361,7 +369,8 @@ A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pe
       "mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_juntar_duplicado",
       "mcp__plugin_sofia-estrategista_sofia-estrategista__planejamento_apagar_projeto",
       "mcp__plugin_sofia-estrategista_sofia-estrategista__agenda_apagar_compromisso",
-      "mcp__plugin_sofia-estrategista_sofia-estrategista__avatar_apagar"
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__avatar_apagar",
+      "mcp__plugin_sofia-estrategista_sofia-estrategista__carrossel_apagar"
     ]
   }
 }
@@ -369,15 +378,15 @@ A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pe
 
   Este arquivo é só um exemplo para a pessoa copiar. O plugin não escreve em nenhum `settings.json`. Se a Sofia estiver conectada como conector do claude.ai (e não pelo plugin), o prefixo das ferramentas é `mcp__claude_ai_Sofia_Estrategista__`.
 
-As anotações das ferramentas do conector hoje (na 2.12.0, com as duas do feed de anúncios; na 2.10.0 entraram as cinco dos avatares e as duas das aulas; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
+As anotações das ferramentas do conector hoje (na 2.13.0, com as seis dos carrosséis; na 2.12.0 entraram as duas do feed de anúncios; na 2.10.0 entraram as cinco dos avatares e as duas das aulas; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
 
 | Grupo | Quantas | `destructiveHint` | Quais |
 |---|---|---|---|
-| Só leem | 41 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
+| Só leem | 44 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
 | Só somam | 11 (2 idempotentes) | `false` | `planejamento_criar_card`, `planejamento_dividir_card`, `planejamento_reusar_card`, `planejamento_criar_projeto`, `prospeccao_criar_alvo`, `prospeccao_completar_alvo`, `sofia_preparar_escrita`, `marcar_etapa`, `definir_onde_usa`, `cerebro_habilidade_criar`, `agenda_marcar_compromisso` |
-| Podem mudar o que já existe | 49 (25 idempotentes; 3 abrem para fora do site) | `true` | todas as outras que gravam. Onze perguntam antes de agir: `sofia_apagar`, `referencia_apagar`, `referencia_apagar_criador`, `cerebro_esquecer`, `cerebro_desfazer`, `cerebro_habilidade_apagar`, `perfil_desfazer_alvo`, `planejamento_juntar_duplicado`, `planejamento_apagar_projeto`, `agenda_apagar_compromisso` e `avatar_apagar`. As outras 38 gravam o que faz parte do pedido |
+| Podem mudar o que já existe | 52 (27 idempotentes; 3 abrem para fora do site) | `true` | todas as outras que gravam. Doze perguntam antes de agir: `sofia_apagar`, `referencia_apagar`, `referencia_apagar_criador`, `cerebro_esquecer`, `cerebro_desfazer`, `cerebro_habilidade_apagar`, `perfil_desfazer_alvo`, `planejamento_juntar_duplicado`, `planejamento_apagar_projeto`, `agenda_apagar_compromisso`, `avatar_apagar` e `carrossel_apagar`. As outras 40 gravam o que faz parte do pedido |
 
-A tarefa agendada do feed (veja "Versão 2.7.0") usa só `referencia_criadores`, `referencia_feed`, `referencia_salvar_feed`, `referencia_agendar_feed` e `sofia_metodo`: nenhuma das onze que perguntam.
+A tarefa agendada do feed (veja "Versão 2.7.0") usa só `referencia_criadores`, `referencia_feed`, `referencia_salvar_feed`, `referencia_agendar_feed` e `sofia_metodo`: nenhuma das doze que perguntam.
 
 ## O que precisa no computador para editar
 
