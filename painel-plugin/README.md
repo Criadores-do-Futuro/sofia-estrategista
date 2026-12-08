@@ -21,7 +21,7 @@ Ele precisa do plugin `sofia-estrategista` (campo `dependencies` do manifesto) e
 
 Os atalhos da Sofia (`/sofia-estrategista:ligar`, `desligar`, `modo` e `ensinar`) também mudam o modo quando este plugin está instalado.
 
-Na 1.1.1 (Sofia 2.5.0), a skill nova `sofia-animacao` entrou na lista do interruptor: com a Sofia desligada, ela também é negada quando chamada sem o prefixo do plugin. Na 1.1.2 (Sofia 2.6.0), entrou do mesmo jeito a skill `sofia-vendas` (a mentora de vendas), e o atalho `vendas` entrou na lista dos comandos da Sofia. Na 1.1.3 (Sofia 2.7.0), entrou o atalho `feed-automatico`.
+Na 1.1.1 (Sofia 2.5.0), a skill nova `sofia-animacao` entrou na lista do interruptor: com a Sofia desligada, ela também é negada quando chamada sem o prefixo do plugin. Na 1.1.2 (Sofia 2.6.0), entrou do mesmo jeito a skill `sofia-vendas` (a mentora de vendas), e o atalho `vendas` entrou na lista dos comandos da Sofia. Na 1.1.3 (Sofia 2.7.0), entrou o atalho `feed-automatico`. Na 1.1.4 (Sofia 2.9.0), entraram a skill `sofia-avatar` (os avatares para vídeo) e o atalho `avatar`. Na 1.1.5 (Sofia 2.14.0), entrou o atalho `carrossel`.
 
 O `/sofia-painel` (o painel ao lado da conversa, com os cards por etapa e o uso das janelas de 5 horas e de 7 dias) saiu na 1.1.0. O `/sofia-estrategista:painel` é outra coisa e continua na Sofia: é o painel de revisão da edição de vídeo (bEditor).
 

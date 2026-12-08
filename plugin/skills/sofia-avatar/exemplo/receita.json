@@ -1,0 +1,55 @@
+{
+  "rosto": {
+    "formato": "oval",
+    "largura": 1,
+    "queixo": 0.5
+  },
+  "pele": {
+    "tom": "#c98d6b"
+  },
+  "cabelo": {
+    "estilo": "curto",
+    "cor": "#2a1d17",
+    "risca": "esquerda",
+    "volume": 1,
+    "comprimento": "medio"
+  },
+  "olhos": {
+    "formato": "amendoa",
+    "cor": "#4b2f1f",
+    "tamanho": 1,
+    "distancia": 1,
+    "cilios": false
+  },
+  "sobrancelhas": {
+    "espessura": 1,
+    "arco": 0.5
+  },
+  "nariz": {
+    "formato": "reto",
+    "tamanho": 1
+  },
+  "boca": {
+    "largura": 1,
+    "espessura": 1
+  },
+  "orelhas": {
+    "tamanho": 1
+  },
+  "barba": {
+    "estilo": "curta"
+  },
+  "oculos": {
+    "estilo": "nenhum"
+  },
+  "brincos": "nenhum",
+  "sardas": false,
+  "roupa": {
+    "estilo": "camiseta",
+    "cor": "#2f5d8a",
+    "detalhe": "#f2efe8"
+  },
+  "fundo": "#f0d9b5",
+  "expressao": "sorriso",
+  "semente": 7
+}

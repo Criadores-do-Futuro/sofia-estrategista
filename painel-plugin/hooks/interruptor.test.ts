@@ -166,13 +166,14 @@ describe('ehDaSofia', () => {
     expect(ehDaSofia('Skill', { skill: 'sofia-estrategista:sofia-estrategista' })).toBe(true)
   })
 
-  test('sem prefixo, só as cinco skills do plugin são da Sofia', () => {
+  test('sem prefixo, só as sete skills do plugin são da Sofia', () => {
     expect(ehDaSofia('Skill', { skill: 'sofia-estrategista' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'sofia-editora' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'beditor' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'motion-vox' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'sofia-animacao' })).toBe(true)
     expect(ehDaSofia('Skill', { skill: 'sofia-vendas' })).toBe(true)
+    expect(ehDaSofia('Skill', { skill: 'sofia-avatar' })).toBe(true)
   })
 
   test('comando sem prefixo não é da Sofia; com prefixo é', () => {

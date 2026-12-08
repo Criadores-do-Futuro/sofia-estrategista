@@ -1,17 +1,16 @@
-"""A equipe da Sofia: agentes, skill, comandos e o espelho do método batem com o conector.
+"""A equipe da Sofia: agentes, skill e comandos batem com o conector.
 
-O método mora no webapp (decisão D1 de 23/11). As referências da skill marcadas como "Cópia da peça" e o
-cartas.md são gerados por `npx tsx scripts/exportar-referencias.mts <pasta-do-plugin>`, rodado no webapp; o
-.espelho.json guarda o sha256 de cada arquivo gerado. Estes testes acusam edição à mão no espelho, papel sem
-agente, agente que a skill não cita, ferramenta citada que o conector não tem e texto novo fora das regras.
+O método mora no webapp (decisão D1 de 23/11) e, desde a 2.9.0, só chega pelo conector, depois do login: o plugin
+não traz mais o espelho do método (veja tests/test_sem_metodo.py). O .espelho.json guarda só a lista das
+ferramentas que gravam, que monta a trava dos agentes. Estes testes acusam papel sem agente, agente que a skill
+não cita, ferramenta citada que o conector não tem e texto novo fora das regras.
 
 Com a variável SOFIA_WEBAPP apontando para um checkout do webapp, a lista de ferramentas abaixo também é
-comparada com as que o servidor registra.
+comparada com as que o servidor registra, e o Piso da skill com a peça piso do site.
 
 Os testes ficam na raiz do repositório, fora do pacote: o plugin é a pasta plugin/. Desde a 2.0.0 (a Sofia
 única) há um plugin só, sofia-estrategista, com a edição de vídeo. Para rodar: python3 -m unittest discover -s tests
 """
-import hashlib
 import json
 import os
 import re
@@ -29,26 +28,30 @@ except ImportError:  # pragma: no cover - sem o PyYAML (pip install pyyaml), os 
     yaml = None
 
 # As ferramentas do conector na branch da equipe (registerTool em src/). Ao mudar o conector, atualize a lista
-# e rode scripts/conferir-ferramentas.mjs. As três agenda_ só aparecem para os administradores do site.
+# e rode scripts/conferir-ferramentas.mjs. As três agenda_*_evento(s) (a agenda da turma) só aparecem para os
+# administradores do site; as quatro agenda_*_compromisso(s) são a agenda pessoal de cada aluno.
 FERRAMENTAS_DO_CONECTOR = set('''
-agenda_criar_evento agenda_editar_evento agenda_listar_eventos buscar_no_curso cerebro_bolha cerebro_buscar
+agenda_apagar_compromisso agenda_criar_evento agenda_editar_compromisso agenda_editar_evento agenda_listar_eventos
+agenda_marcar_compromisso agenda_meus_compromissos aulas_buscar_cortes aulas_montar_feed avatar_apagar avatar_editar avatar_listar avatar_salvar avatar_ver
+carrossel_apagar carrossel_ideias carrossel_listar carrossel_postado carrossel_salvar carrossel_ver
+buscar_no_curso cerebro_bolha cerebro_buscar
 cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_habilidade_apagar cerebro_habilidade_criar
 cerebro_habilidade_evoluir cerebro_habilidade_ligar cerebro_habilidades cerebro_indice cerebro_ler
-cerebro_preferencia definir_onde_usa destravar escrever_abordagem glossario kit marcar_etapa onde_estou
+cerebro_preferencia definir_onde_usa destravar escrever_abordagem estilo_de_edicao estilos_de_video glossario kit marcar_etapa onde_estou
 perfil_definir_alvo perfil_desfazer_alvo perfil_evolucao perfil_ler_da_rede perfil_listar perfil_salvar_avaliacao
 perfil_salvar_leitura perfil_ver planejamento_apagar_projeto planejamento_consolidar_card planejamento_criar_card
 planejamento_criar_projeto planejamento_dividir_card planejamento_editar_card planejamento_editar_projeto
 planejamento_estruturar_card planejamento_gravar planejamento_guardar_card planejamento_juntar_duplicado
 planejamento_mover_card planejamento_postado planejamento_projetos planejamento_quadro planejamento_reusar_card
-planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa preco_e_contrato preparar_reuniao prospeccao_alvos
+planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa portfolio_conquistas portfolio_marcar_autoria preco_e_contrato preparar_reuniao prospeccao_alvos
 prospeccao_atualizar_presente prospeccao_completar_alvo prospeccao_criar_alvo prospeccao_editar_alvo
-prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_agendar_feed referencia_apagar
+prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_agendar_feed referencia_anuncios referencia_apagar
 referencia_apagar_criador referencia_buscar referencia_criadores referencia_editar referencia_editar_criador
-referencia_feed referencia_listar referencia_salvar referencia_salvar_criadores referencia_salvar_feed
+referencia_feed referencia_listar referencia_salvar referencia_salvar_anuncios referencia_salvar_criadores referencia_salvar_feed
 referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo
 sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
 '''.split())
-FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao)_[a-z0-9_]+$')
+FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda|portfolio|avatar)_[a-z0-9_]+$')
 
 ESCRITORES = {'redator-de-hook', 'roteirista'}
 REVISORES = {'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura', 'revisor-de-fatos'}
@@ -63,21 +66,17 @@ TEXTOS_NOVOS = [
     *(ROOT / 'agents' / f'{n}.md' for n in sorted(AGENTES_DA_SOFIA)),
     *(ROOT / 'commands' / f'{n}.md' for n in sorted(COMANDOS_DA_EQUIPE)),
     ROOT / 'commands' / 'atualizar.md',
-    REFERENCIAS / 'passadas.md',
     SKILL / 'agents/openai.yaml',
     *(ROOT / 'agents' / f'{n}.md' for n in sorted(AGENTES_DE_VENDAS)),
     ROOT / 'commands' / 'vendas.md',
     ROOT / 'commands' / 'feed-automatico.md',
-    REFERENCIAS / 'caminho-feed.md',
+    REFERENCIAS / 'sem-conector.md',
+    REFERENCIAS / 'indice.md',
     VENDAS / 'SKILL.md',
     VENDAS / 'agents/openai.yaml',
-    *(VENDAS / 'references' / f'{n}.md' for n in ('prospeccao', 'caminho-da-venda', 'conduzir-a-conversa')),
 ]
-# O detalhe que saiu do SKILL.md para ele entrar leve no contexto: o texto de antes, movido sem reescrever, em
-# arquivos escritos à mão (fora do espelho). Os links destes arquivos são relativos à pasta references/.
-DETALHE_DA_SKILL = [REFERENCIAS / f'{n}.md' for n in (
-    'caminho-ideias', 'caminho-roteiro', 'caminho-gravar', 'caminho-perfil-e-clientes', 'caminho-feed',
-    'aprender-com-a-pessoa', 'comentarios-de-video', 'indice')]
+# O que fica da skill no plugin desde a 2.9.0: o SKILL.md e as referências que não são do método.
+DA_SKILL = [SKILL / 'SKILL.md', *(REFERENCIAS / f'{n}.md' for n in ('indice', 'interruptor', 'primeiro-uso', 'sem-conector'))]
 LOJA = re.compile(
     r'você é a sofia|comece por|prefira|pergunte ao aluno|diga ao aluno|não mostre|hotmart|checkout|\bcompre\b'
     r'|zernio|metricool|apify|mcp__|—|mediana', re.I)
@@ -94,10 +93,12 @@ def sem_trava(texto):
 
 
 def trava_esperada():
-    """A trava gerada pelo webapp: as do terminal e, com os dois prefixos, as ferramentas que gravam."""
+    """A trava dos agentes: as do terminal e, com cada prefixo do conector, as ferramentas que gravam."""
     espelho = json.loads((REFERENCIAS / '.espelho.json').read_text(encoding='utf-8'))
     nome = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['name']
-    prefixos = [f'mcp__plugin_{nome}_sofia-estrategista__', 'mcp__claude_ai_Sofia_Estrategista__']
+    # O conector aparece com três nomes: o do plugin, o do claude.ai e, em algumas sessões, o nome do conector sem
+    # prefixo do claude.ai. A trava cobre os três, para o agente nunca gravar por um nome que ficou de fora.
+    prefixos = [f'mcp__plugin_{nome}_sofia-estrategista__', 'mcp__claude_ai_Sofia_Estrategista__', 'mcp__Sofia_Estrategista__']
     return espelho['ferramentasQueGravam'], ['Write', 'Edit', 'NotebookEdit', 'Bash', 'PowerShell', 'Agent'] + [
         p + f for p in prefixos for f in espelho['ferramentasQueGravam']]
 
@@ -108,88 +109,18 @@ def corpo_e_cabecalho(arquivo):
     return yaml.safe_load(texto[4:fim]), texto[fim + 4:]
 
 
-def papeis_do_cartas():
-    texto = (REFERENCIAS / 'cartas.md').read_text(encoding='utf-8')
-    parte = texto.split('## Por papel', 1)[1].split('## As cartas, por peça', 1)[0]
-    return dict(re.findall(r'^### .+? \(([a-z-]+)\)\n((?:- .+\n)+)', parte, re.M))
-
-
-class EspelhoTest(unittest.TestCase):
-    def test_arquivos_do_espelho_sem_edicao_a_mao(self):
-        espelho = json.loads((REFERENCIAS / '.espelho.json').read_text(encoding='utf-8'))
-        self.assertTrue(espelho['arquivos'])
-        for relativo, sha in espelho['arquivos'].items():
-            with self.subTest(arquivo=relativo):
-                dados = (REFERENCIAS / relativo).read_bytes()
-                self.assertEqual(hashlib.sha256(dados).hexdigest(), sha,
-                                 'arquivo gerado mudou à mão: rode exportar-referencias.mts no webapp')
-
-    def test_pecas_que_cada_papel_le_estao_no_espelho(self):
-        nomes = {'sem-slop': 'sem-cara-de-ia'}
-        for papel, linhas in papeis_do_cartas().items():
-            for pecas in re.findall(r'peças ([^.]+)\.', linhas):
-                for peca in (p.strip() for p in pecas.split(',')):
-                    if peca.startswith('@'):
-                        continue
-                    with self.subTest(papel=papel, peca=peca):
-                        self.assertTrue((REFERENCIAS / f'{nomes.get(peca, peca)}.md').exists())
-
-    def test_referencias_citadas_pela_skill_e_pelos_agentes_existem(self):
-        arquivos = [SKILL / 'SKILL.md', REFERENCIAS / 'passadas.md', *(ROOT / 'agents' / f'{n}.md' for n in AGENTES_DA_SOFIA)]
-        for arquivo in arquivos:
-            texto = arquivo.read_text(encoding='utf-8')
-            citadas = set(re.findall(r'\]\((references/[^)#]+)\)', texto))
-            citadas |= {f'references/{c}' for c in re.findall(r'`((?:[a-z-]+/)?[a-z-]+\.md)`', texto)}
-            citadas |= set(re.findall(r'`skills/sofia-estrategista/(references/[^`]+)`', texto))
-            for citada in citadas:
-                with self.subTest(arquivo=arquivo.name, citada=citada):
-                    self.assertTrue((SKILL / citada).exists())
-
-    def test_links_do_detalhe_da_skill_existem(self):
-        for arquivo in DETALHE_DA_SKILL:
+class LinksTest(unittest.TestCase):
+    def test_links_locais_da_skill_existem(self):
+        for arquivo in DA_SKILL + [VENDAS / 'SKILL.md']:
             texto = arquivo.read_text(encoding='utf-8')
             citadas = {arquivo.parent / c for c in re.findall(r'\]\(([^)#:]+)\)', texto)}
-            citadas |= {REFERENCIAS / c for c in re.findall(r'`((?:[a-z-]+/)?[a-z-]+\.md)`', texto)}
-            self.assertTrue(citadas)
             for citada in citadas:
-                with self.subTest(arquivo=arquivo.name, citada=citada.relative_to(SKILL).as_posix()):
+                with self.subTest(arquivo=arquivo.relative_to(ROOT).as_posix(), citada=str(citada)):
                     self.assertTrue(citada.exists())
 
-    def test_detalhe_da_skill_fica_fora_do_espelho(self):
-        # O exportar-referencias.mts só escreve os arquivos do espelho: o detalhe da skill não pode estar lá.
-        espelho = json.loads((REFERENCIAS / '.espelho.json').read_text(encoding='utf-8'))
-        for arquivo in DETALHE_DA_SKILL:
-            with self.subTest(arquivo=arquivo.name):
-                self.assertNotIn(arquivo.relative_to(REFERENCIAS).as_posix(), espelho['arquivos'])
-                self.assertNotIn('Cópia da peça', arquivo.read_text(encoding='utf-8'))
-
-
-class CaminhosTest(unittest.TestCase):
-    """O SKILL.md guarda o resumo de cada caminho e manda ler o arquivo com o passo a passo inteiro."""
-
-    LEIA = re.compile(r'Antes de começar este caminho, leia \[[^\]]+\]\(references/([a-z-]+\.md)\) inteiro\.')
-
-    def test_cada_caminho_resumido_aponta_para_o_arquivo_que_tem_o_caminho(self):
-        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        passo3 = skill.split('## Passo 3', 1)[1].split('\n## ', 1)[0]
-        self.assertIn('ler o arquivo de cada um é obrigatório', passo3)
-        resumidos = 0
-        for nome, corpo in re.findall(r'^### ([^\n]+)\n(.*?)(?=^### |\Z)', passo3, re.M | re.S):
-            leia = self.LEIA.findall(corpo)
-            if not leia:
-                continue
-            resumidos += 1
-            with self.subTest(caminho=nome):
-                self.assertEqual(len(leia), 1)
-                self.assertIn(f'\n### {nome}\n', (REFERENCIAS / leia[0]).read_text(encoding='utf-8'))
-        # A prospecção saiu para a skill sofia-vendas na 2.6.0: ficou só o encaminhamento, sem arquivo de caminho.
-        # O feed de inspiração entrou na 2.7.0.
-        self.assertEqual(resumidos, 14)
-
-    def test_skill_cita_todo_arquivo_do_detalhe(self):
-        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        onde = skill.split('## Onde está o resto', 1)[1]
-        for arquivo in DETALHE_DA_SKILL:
+    def test_skill_cita_o_que_fica_no_plugin(self):
+        onde = (SKILL / 'SKILL.md').read_text(encoding='utf-8').split('## Onde está o resto', 1)[1]
+        for arquivo in DA_SKILL[1:]:
             with self.subTest(arquivo=arquivo.name):
                 self.assertIn(arquivo.name, onde)
 
@@ -197,9 +128,7 @@ class CaminhosTest(unittest.TestCase):
 @unittest.skipIf(yaml is None, 'PyYAML não instalado')
 class EquipeTest(unittest.TestCase):
     def test_todo_papel_tem_agente(self):
-        papeis = set(papeis_do_cartas())
-        self.assertEqual(papeis, AGENTES_DA_SOFIA)
-        for papel in papeis:
+        for papel in AGENTES_DA_SOFIA | AGENTES_DE_VENDAS:
             with self.subTest(papel=papel):
                 self.assertTrue((ROOT / 'agents' / f'{papel}.md').exists())
 
@@ -209,7 +138,7 @@ class EquipeTest(unittest.TestCase):
                 _, corpo = corpo_e_cabecalho(ROOT / 'agents' / f'{nome}.md')
                 self.assertIn('`sofia_briefing`', corpo)
                 self.assertIn(f'papel: "{nome}"', corpo)
-                self.assertIn('references/cartas.md', corpo)
+                self.assertNotIn('references/cartas.md', corpo)
                 self.assertIn('sem acesso ao conector', corpo)
                 if nome in ESCRITORES:
                     self.assertIn('`sofia_conferir`', corpo)
@@ -220,7 +149,7 @@ class EquipeTest(unittest.TestCase):
             with self.subTest(agente=nome):
                 self.assertIn(f'`{nome}`', texto)
         for trecho in ('## A equipe e a conferência', 'sofia-estrategista:<papel>', 'entrega: "orquestrar"',
-                       '`conferencia`', 'No máximo 2 rodadas', 'passou pela conferência', 'references/passadas.md',
+                       '`conferencia`', 'No máximo 2 rodadas', 'passou pela conferência', '`equipe-sem-agentes`',
                        'No Codex', 'Espere a equipe inteira voltar'):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, texto)
@@ -229,16 +158,20 @@ class EquipeTest(unittest.TestCase):
         linhas = (SKILL / 'SKILL.md').read_text(encoding='utf-8').count('\n')
         self.assertLess(linhas, 500)
 
-    def test_piso_da_skill_igual_ao_da_peca(self):
+    def test_piso_da_skill_tem_sete_itens(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8').split('## Piso', 1)[1].split('\n## ', 1)[0]
+        self.assertEqual(len(re.findall(r'^\d+\. (.+)$', skill, re.M)), 7)
+
+    @unittest.skipUnless(os.environ.get('SOFIA_WEBAPP'), 'sem SOFIA_WEBAPP')
+    def test_piso_da_skill_igual_ao_da_peca_do_site(self):
         def sem_remissao(item):
-            # A remissão final muda de nome entre a skill (arquivo) e a peça (nome de peça); a regra não muda.
+            # A remissão final muda de nome entre a skill e a peça; a regra não muda.
             return re.sub(r'\s*(As listas estão|Veja) .*$', '', item.strip())
 
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8').split('## Piso', 1)[1].split('\n## ', 1)[0]
         da_skill = [sem_remissao(i) for i in re.findall(r'^\d+\. (.+)$', skill, re.M)]
-        peca = (REFERENCIAS / 'piso.md').read_text(encoding='utf-8')
+        peca = Path(os.environ['SOFIA_WEBAPP'], 'src/content/sofia/piso.md').read_text(encoding='utf-8')
         da_peca = [sem_remissao(i) for i in re.findall(r'^- \*\*P\d+\.\*\* (.+)$', peca, re.M)]
-        self.assertEqual(len(da_skill), 7)
         self.assertEqual(da_skill, da_peca)
 
 
@@ -247,9 +180,7 @@ class FerramentasTest(unittest.TestCase):
         return {n for n in re.findall(r'`([a-z][a-z0-9_]*)`', arquivo.read_text(encoding='utf-8')) if FAMILIA.match(n)}
 
     def test_agentes_comandos_e_skill_so_citam_ferramentas_do_conector(self):
-        arquivos = [*(ROOT / 'agents').glob('*.md'), *(ROOT / 'commands').glob('*.md'), SKILL / 'SKILL.md',
-                    REFERENCIAS / 'passadas.md', REFERENCIAS / 'conector.md', *DETALHE_DA_SKILL,
-                    VENDAS / 'SKILL.md', *(VENDAS / 'references').glob('*.md')]
+        arquivos = [*(ROOT / 'agents').glob('*.md'), *(ROOT / 'commands').glob('*.md'), *DA_SKILL, VENDAS / 'SKILL.md', ROOT / 'skills/sofia-editora/SKILL.md']
         for arquivo in arquivos:
             with self.subTest(arquivo=arquivo.relative_to(ROOT).as_posix()):
                 self.assertEqual(self.citadas(arquivo) - FERRAMENTAS_DO_CONECTOR, set())
@@ -307,17 +238,15 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.7.0')
+        self.assertEqual(versao, '2.14.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
-    def test_chave_de_volta_na_skill_e_nas_passadas(self):
+    def test_chave_de_volta_na_skill(self):
         # Contrato da chave de volta: com SOFIA_EQUIPE=desligada, o pacote vem sem a seção da equipe ou com a
         # linha da equipe desligada, e a Sofia segue o pacote inteiro na conversa, como antes.
         frase = ('Se o pacote não trouxer a seção "Passos e equipe desta etapa", ou disser que a equipe está '
                  'desligada, siga o pacote inteiro na conversa principal, sem agentes e sem passadas.')
-        for arquivo in (SKILL / 'SKILL.md', REFERENCIAS / 'passadas.md'):
-            with self.subTest(arquivo=arquivo.name):
-                self.assertIn(frase, arquivo.read_text(encoding='utf-8'))
+        self.assertIn(frase, (SKILL / 'SKILL.md').read_text(encoding='utf-8'))
 
     def test_atualizar_usa_o_marketplace_criadores_do_futuro(self):
         texto = (ROOT / 'commands/atualizar.md').read_text(encoding='utf-8')
@@ -358,18 +287,13 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
         rf'pesquis[^.\n]{{0,160}}({SEM_PEDIDO})|({SEM_PEDIDO})[^.\n]{{0,160}}pesquis|'
         r'roda sozinha|pesquisa o assunto sozinha|rode-a sem|rode sem', re.IGNORECASE)
     ARQUIVOS = (
-        SKILL / 'SKILL.md', REFERENCIAS / 'conector.md', REFERENCIAS / 'sem-conector.md',
-        REFERENCIAS / 'passadas.md', REFERENCIAS / 'instrucoes/roteiro.md', REFERENCIAS / 'fatos-e-fontes.md',
-        ROOT / 'agents/pesquisador.md', ROOT / 'agents/estrategista-de-ideias.md', ROOT / 'commands/ideias.md',
-        ROOT / 'commands/pesquisa.md', ROOT / 'README.md', *DETALHE_DA_SKILL,
+        *DA_SKILL, ROOT / 'agents/pesquisador.md', ROOT / 'agents/estrategista-de-ideias.md', ROOT / 'commands/ideias.md',
+        ROOT / 'commands/pesquisa.md', ROOT / 'README.md',
     )
 
     def test_nenhum_texto_da_pesquisa_diz_que_ela_roda_sem_pedido(self):
         for arquivo in self.ARQUIVOS:
             texto = arquivo.read_text(encoding='utf-8')
-            if arquivo.name == 'roteiro.md':
-                # Só o parágrafo da pesquisa: o resto da peça fala de outras coisas ("siga sem perguntar", da bolha).
-                texto = texto.split('**Pesquisa.**', 1)[1].split('Achado sem link de fonte', 1)[0]
             with self.subTest(arquivo=arquivo.relative_to(ROOT).as_posix()):
                 self.assertEqual([m.group(0) for m in self.PROIBIDAS.finditer(texto)], [])
 
@@ -393,9 +317,7 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
 
     def test_criar_o_card_nao_abre_o_brainstorm(self):
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        item = skill.split('8. **Criar o card não abre o brainstorm.**', 1)[1].split('\n', 1)[0]
-        self.assertIn('a pesquisa do assunto não começa por isso', item)
-        self.assertIn('quando a pessoa abre o brainstorm do card com você', item)
+        self.assertIn('Criar o card não abre o brainstorm.', skill)
         self.assertNotIn('Card novo em Brainstorming, pesquisa na hora', skill)
         self.assertNotIn('Assim que o card existe', skill)
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
@@ -415,23 +337,86 @@ class PesquisaDoBrainstormTest(unittest.TestCase):
         self.assertIn('O brainstorm inclui uma pesquisa na web sobre o tema do card.', secao)
         self.assertIn('Se a pessoa disser que não quer, ela para.', secao)
 
-    def test_cada_secao_da_pesquisa_tem_o_seu_tipo(self):
-        # A tabela saiu do SKILL.md para o passo a passo da pesquisa; o SKILL.md manda ler esse arquivo.
+    def test_pesquisador_salva_cada_secao_no_seu_tipo(self):
+        # O passo a passo da pesquisa mora no conector (caminho-ideias); o pesquisador guarda os tipos do card.
+        pesquisador = (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8')
+        for tipo in ('resumo', 'contexto', 'como-funciona', 'conceito', 'crenca-errada', 'caso-real', 'ponto-chave',
+                     'fato', 'descoberta'):
+            with self.subTest(tipo=tipo):
+                self.assertIn(f'`{tipo}`', pesquisador)
         skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         pesquisa = skill.split('### Pesquisa\n', 1)[1].split('\n### ', 1)[0]
-        self.assertIn('leia [caminho-ideias](references/caminho-ideias.md) inteiro', pesquisa)
-        caminho = (REFERENCIAS / 'caminho-ideias.md').read_text(encoding='utf-8')
-        self.assertIn('### Pesquisa\n', caminho)
-        tabela = caminho.split('### Pesquisa\n', 1)[1].split('| # | Seção |', 1)[1].split('\n\n', 1)[0]
-        tipos = re.findall(r'^\| \d \| [^|]+ \| [^|]+ \| `([a-z-]+)`', tabela, re.MULTILINE)
-        self.assertEqual(tipos, ['resumo', 'contexto', 'como-funciona', 'conceito', 'crenca-errada', 'caso-real',
-                                 'ponto-chave', 'fato', 'descoberta'])
-        self.assertEqual(len(set(tipos)), len(tipos))
-        conector = (REFERENCIAS / 'conector.md').read_text(encoding='utf-8')
-        for tipo in ('resumo', 'como-funciona', 'conceito', 'ponto-chave'):
-            with self.subTest(tipo=tipo):
-                self.assertIn(f'`{tipo}`', conector)
-                self.assertIn(f'`{tipo}`', (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8'))
+        self.assertIn('Carregue `caminho-ideias` do conector', pesquisa)
+
+
+class PortfolioTest(unittest.TestCase):
+    """Portfólio e ranking (2.7.1): só conta o que a pessoa fez, e a Sofia pergunta antes de marcar."""
+
+    def test_skill_pergunta_antes_de_marcar_e_carrega_perfis(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        secao = skill.split('### Analisar vídeo ou perfil, portfólio e evolução\n', 1)[1].split('\n### ', 1)[0]
+        for trecho in ('pergunte antes de marcar com `portfolio_marcar_autoria`', 'Carregue `perfis` do conector',
+                       '`guias/perfis`'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, secao)
+
+
+class ModelarTest(unittest.TestCase):
+    """Modelar uma referência (2.8.0): com referência, a Sofia mantém o molde e troca só o que muda, com um pacote só."""
+
+    def test_skill_ve_a_referencia_antes_do_brainstorm(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        passo3 = skill.split('## Passo 3', 1)[1].split('\n## ', 1)[0]
+        self.assertLess(passo3.index('### Modelar uma referência\n'), passo3.index('### Ideias de vídeo\n'))
+        secao = passo3.split('### Modelar uma referência\n', 1)[1].split('\n### ', 1)[0]
+        for trecho in ('Carregue `caminho-modelar` do conector', '`caminhos/modelar`', '`tipo: "modelagem"`',
+                       '"quer modelar esta referência?"', 'UM roteiro'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, secao)
+
+    def test_escritores_so_variam_sem_referencia(self):
+        for nome in ('roteirista', 'redator-de-hook'):
+            with self.subTest(agente=nome):
+                texto = (ROOT / 'agents' / f'{nome}.md').read_text(encoding='utf-8')
+                self.assertIn('**Com referência para modelar**', texto)
+                self.assertIn('vale só sem referência', texto)
+
+
+class PesquisaNoNavegadorTest(unittest.TestCase):
+    """A pesquisa da bolha no navegador (2.8.0): a pessoa entra sozinha, só leitura, e os vídeos vão para o feed."""
+
+    def test_pesquisador_sabe_da_bolha_no_navegador(self):
+        texto = (ROOT / 'agents/pesquisador.md').read_text(encoding='utf-8')
+        self.assertIn('**A bolha no navegador.**', texto)
+        self.assertIn('nunca pede, digita nem lê senha', texto)
+        self.assertIn('`caminho-ideias`', texto)
+
+
+class MenosChamadasTest(unittest.TestCase):
+    """O começo da conversa lê menos (2.8.1): onde a pessoa usa a Sofia vem do onde_estou sem a lista de clientes."""
+
+    def test_onde_usa_sem_ler_os_clientes(self):
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        passo2 = skill.split('## Passo 2', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('`onde_estou` com `clientes: false`', passo2)
+        self.assertIn('`clientes: false`', (ROOT / 'commands/atualizar.md').read_text(encoding='utf-8'))
+
+    def test_comeco_da_escrita_nao_repete_o_que_o_pacote_traz(self):
+        # A auditoria de requisições (F10): o pacote já traz o como-trabalhar e a sem-slop; texto de card vai direto a ele.
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        passo2 = skill.split('## Passo 2', 1)[1].split('\n## ', 1)[0]
+        for trecho in ('Não chame de novo o que o pacote ou uma resposta anterior desta conversa já trouxe',
+                       'vá direto ao `sofia_preparar_escrita`', 'não chame `cerebro_buscar` nem `sofia_metodo` para isso',
+                       '`perfil_listar` só quando', 'depois do primeiro texto'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, passo2)
+
+    def test_sempre_manda_ja_tenho(self):
+        # Sem ja_tenho, o site grava o preparo a cada pacote; com [] ou as partes e o selo, não.
+        passo3 = (SKILL / 'SKILL.md').read_text(encoding='utf-8').split('## Passo 3', 1)[1].split('\n## ', 1)[0]
+        for trecho in ('Mande sempre `ja_tenho` ao `sofia_preparar_escrita`', '`ja_tenho: []`', '`caminho`', '`selo`'):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, passo3)
 
 
 if __name__ == '__main__':

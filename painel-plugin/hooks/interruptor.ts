@@ -23,7 +23,7 @@ const PREFIXO_DO_CONECTOR_NO_SITE = 'mcp__claude_ai_Sofia_Estrategista__'
  * Os nomes (sem prefixo) das skills e dos comandos do plugin sofia-estrategista: as pastas de plugin/skills e
  * os arquivos de plugin/commands, neste repositório. Com o prefixo `sofia-estrategista:` qualquer um deles é
  * da Sofia. Sem o prefixo, só as
- * seis skills de verdade (NOMES_SEM_PREFIXO): um comando solto como "plano" ou "painel" pode ser de outro
+ * sete skills de verdade (NOMES_SEM_PREFIXO): um comando solto como "plano" ou "painel" pode ser de outro
  * plugin. tests/test_interruptor.py confere a lista contra as pastas e roda no
  * `python3 -m unittest discover -s tests`.
  */
@@ -32,6 +32,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
   'beditor',
   'motion-vox',
   'sofia-animacao',
+  'sofia-avatar',
   'sofia-editora',
   'sofia-estrategista',
   'sofia-vendas',
@@ -40,7 +41,9 @@ export const NOMES_DA_SOFIA: readonly string[] = [
   'aprender-edicao',
   'aprender-motion',
   'atualizar',
+  'avatar',
   'branding',
+  'carrossel',
   'conectar',
   'cortar',
   'critica',
@@ -70,7 +73,7 @@ export const NOMES_DA_SOFIA: readonly string[] = [
 ]
 
 // As skills que valem como da Sofia mesmo chamadas sem o prefixo do plugin.
-const NOMES_SEM_PREFIXO: readonly string[] = ['sofia-estrategista', 'sofia-editora', 'beditor', 'motion-vox', 'sofia-animacao', 'sofia-vendas']
+const NOMES_SEM_PREFIXO: readonly string[] = ['sofia-estrategista', 'sofia-editora', 'beditor', 'motion-vox', 'sofia-animacao', 'sofia-vendas', 'sofia-avatar']
 
 // Os comandos que nunca se negam: o plugin (ligar, desligar, modo, ensinar) e os do mod (sofia-*).
 const LIVRES_NO_PLUGIN: readonly string[] = ['ligar', 'desligar', 'modo', 'ensinar']
@@ -213,7 +216,7 @@ export function ehDaSofia(ferramenta: string, entrada: unknown): boolean {
   if (ferramenta === 'Skill') {
     const skill = campo(entrada, 'skill')
     if (skill?.trim().toLowerCase().startsWith(PREFIXO_DO_PLUGIN)) return true
-    // Sem prefixo: só as quatro skills. Comando solto ("plano", "painel"...) não é da Sofia.
+    // Sem prefixo: só as sete skills. Comando solto ("plano", "painel"...) não é da Sofia.
     const nome = nomeNoPlugin(skill)
     return nome !== null && NOMES_SEM_PREFIXO.includes(nome)
   }

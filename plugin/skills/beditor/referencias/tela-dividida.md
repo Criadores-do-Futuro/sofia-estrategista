@@ -171,7 +171,10 @@ Com o footage de terceiros:
   em cada região. Foi o pedido: *"letras amarelas, com sombras, e posicionadas
   no meio entre ambos os vídeos"*. No projeto 08 o hook usou amarelo `#FFD83D`,
   Montserrat 900, tracking apertado e profundidade por cópias deslocadas, não
-  por contorno grosso. Desde 2026-09-11 a fonte e as cores do hook são as de
+  por contorno grosso. As cópias deslocadas são só a camada de contato; o
+  hook leva também o halo largo, para valer as duas camadas das regras de
+  sombra (contato com pelo menos 80% de preto, `0 0 24px rgba(0,0,0,.55)` de
+  halo). A legenda abaixo já tem as duas. Desde 2026-09-11 a fonte e as cores do hook são as de
   `formatos.md` (Fraunces display, âmbar e creme); desta forma ficam só a
   posição na junção e a profundidade.
 - **Legenda no fim da região de cima, nunca sobre o rosto.** A caixa começa em

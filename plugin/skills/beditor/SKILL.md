@@ -63,6 +63,14 @@ O canvas padrão é 9:16 para Reel/Short; preserve outra proporção quando pedi
 ou quando a tarefa for somente legendar a fonte. Não acrescente música, efeitos,
 B-roll, cor ou geração a um pedido que só autoriza corte ou legenda.
 
+**Pedido colado do site.** Uma mensagem com `estilo de edição "<Nome>" (<id>)`
+veio da página "Estilos que a Sofia edita" do site. Siga
+[estilos-do-site.md](../sofia-editora/references/estilos-do-site.md): o id
+(`tela-dividida`, `analise`, `colagem`, `motion-narrativo`, `so-legenda`) diz a
+linha da tabela acima e a referência; os valores de "A arte que escolhi" viram as
+opções reais da skill sem nova pergunta, e o que não for opção do estilo fica de
+fora, com aviso. Pergunte só o que falta de verdade, como o arquivo do vídeo.
+
 Estilo visual e formato são escolhas distintas: `collage-broll` pode ilustrar um
 trecho de `analise`, motion ou tela dividida, sem trocar o formato inteiro. É uma
 opção explícita, não o B-roll padrão de todo vídeo nem um acréscimo automático
@@ -147,6 +155,14 @@ Leia [qualidade-capcut.md](referencias/qualidade-capcut.md). Em uma edição com
 revise primeiro corte, depois visuais e acabamento, preservando as aprovações já
 recebidas. Pedido direto de ajuste ou legenda não exige um novo ciclo de aprovação.
 Cards de plano e de cobrança seguem o protocolo próprio do plugin.
+
+**Ajuste muda só o item afetado.** Num rascunho do CapCut, altere o elemento
+existente (texto, clipe, faixa de áudio) e releia só ele; não refaça o rough cut
+nem remonte a timeline. Num projeto do formato `analise` (com `edicao/plano.json`),
+use `scripts/ajustar.py`, uma chamada por pedido: ele muda o item pelo endereço,
+recompõe só os trechos tocados (som nunca recompõe imagem), monta o master por
+concatenação sem recodificar e mede o trecho que mudou. Regras e prova com números
+em [eficiencia.md](referencias/eficiencia.md).
 
 Revise também a pertinência segundo Sofia: o público entende a ideia, a imagem
 acrescenta algo e a promessa encontra entrega no material? Validação estrutural

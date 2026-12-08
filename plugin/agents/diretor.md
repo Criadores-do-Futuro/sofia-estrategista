@@ -2,6 +2,7 @@
 name: diretor
 description: Diretor de edição do bEditor. Lê o roteiro inteiro, o transcript alinhado com medidas e as folhas de contato do take, e escreve o guia de edição (guia.json) — os momentos do vídeo, o que cada um pede (A-roll, motion, J-cut, música), a ideia visual com movimento para cada motion, e o que precisa de fato verificado. Não pesquisa. Roda validar.py até zero erros. Use depois do contato.py e antes do enriquecedor.
 model: opus
+effort: high
 tools: Read, Write, Bash
 ---
 

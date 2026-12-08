@@ -1,7 +1,12 @@
 """O master do formato `analise`, por SEGMENTOS, em paralelo, com cache de conteúdo.
 
     python3 render_analise.py <projeto/> [--paralelo N] [--revisao] [--entrega N]
-                              [--recodificar] [--limpar]
+                              [--recodificar] [--limpar] [--contar]
+
+Para AJUSTAR um vídeo já montado não se chama este script direto: `ajustar.py` muda o
+`plano.json` por endereço (`M03_1.ate=14.2`, `ganho=0.02`), diz o que o ajuste toca, chama
+este render e mede só o trecho que mudou. `--contar` diz quantos trechos e quadros o
+render compõe, sem compor nada (é o que o `ajustar.py --simular` usa).
 
 Lê `edicao/dados.json` (takes, palavras, tabela do corte — o que `silencio.py`
 escreve) e `edicao/plano.json` (fontes, cartões, marcadores, hook, cama), e
@@ -61,16 +66,23 @@ Formato de `plano.json` (tempos em segundos da linha virtual, como sempre):
    "marcadores": [{"n": 1, "nome": "...", "de": 202.1, "ate": 203.8}],
    "hook": {"ateMs": 3000, "linhas": [...], "destaque": 2, "fonte": "trailer", "src": 94.4, "alto": 0.58, "suavizar": 0.30},
    "musicas": {"vi": {"arq": "...m4a", "src": 8.0, "url":..., "titulo":..., "autor":..., "tipo": "trilha"}},
-   "trilha": [["M01", "vi"], ["M09", "v"]], "cruzada": 1.4, "ganho": 0.034,
-   "grafias": {"Samadri": "San Andreas"}, "semCartao": [{"momento":..., "fala":..., "porque":...}]}
+   "trilha": [["M01", "vi"], ["M09", "v"]], "cruzada": 1.4, "ganho": 0.034, "vozGanho": 1.0,
+   "efeitos": [{"id": "fx1", "arq": "sfx/clique.wav", "em": 12.4, "ganho": 0.5}],   ← som solto, em segundos da linha virtual
+   "grafias":{"Samadri": "San Andreas"}, "semCartao": [{"momento":..., "fala":..., "porque":...}]}
 
 Caminhos relativos em `arq` são resolvidos a partir da pasta do projeto.
+
+Cada insert e cada efeito pode levar um `id` (`M03_1`, `fx1`): é o endereço que o
+`ajustar.py` usa, e ele não muda quando se põe outro item antes. Sem `id`, o render usa
+`<momento>_<posição>` só nos logs. `vozGanho` (padrão 1) e `efeitos` entram na CHAVE DA
+MISTURA, nunca na do segmento: mudar volume ou som refaz 3 s de áudio e zero quadros.
 """
 import argparse
 import bisect
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -137,6 +149,46 @@ def funcoes_do_segmento(recs):
     return sorted(usa)
 
 
+_ASSIN_ARQ = {}
+
+
+def _sem_caminho(obj, P, memo=None):
+    """A receita sem nenhum caminho absoluto: cada arquivo vira (caminho relativo ao projeto, conteúdo).
+
+    A receita guarda o caminho de cada JPEG que o quadro usa (A-roll, hook, cartão, painéis,
+    logo). Com o caminho absoluto na chave, copiar ou mover a pasta do projeto trocava todas as
+    chaves e recompunha o vídeo inteiro por nada. Aqui o caminho entra só relativo à pasta do
+    projeto (arquivo fora dela, como a midiateca, entra só pelo nome) e o conteúdo entra por
+    `oficina.identidade`: tamanho mais cabeça e cauda de 8 MB. Um quadro JPEG tem algumas
+    centenas de KB, então a identidade lê o arquivo inteiro e custa uma leitura por arquivo
+    (guardada em `_ASSIN_ARQ` por caminho, tamanho e data, e repetida por texto em `memo`);
+    um arquivo grande pagaria só 16 MB. Se o conteúdo muda, a chave muda, mesmo com o mesmo nome.
+    """
+    memo = {} if memo is None else memo
+    if isinstance(obj, dict):
+        return {k: _sem_caminho(v, P, memo) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sem_caminho(v, P, memo) for v in obj]
+    if not isinstance(obj, str) or not os.path.isabs(obj):
+        return obj
+    if obj in memo:
+        return memo[obj]
+    p = Path(obj)
+    if not p.is_file():
+        memo[obj] = obj
+        return obj
+    st = p.stat()
+    ck = (obj, st.st_size, st.st_mtime_ns)
+    if ck not in _ASSIN_ARQ:
+        _ASSIN_ARQ[ck] = oficina.identidade(p)
+    try:
+        rel = p.relative_to(P).as_posix()
+    except ValueError:
+        rel = p.name
+    memo[obj] = {"arq": rel, "id": _ASSIN_ARQ[ck]}
+    return memo[obj]
+
+
 def versao_do_segmento(recs):
     """A chave de código de UM segmento: só o que o desenha (ver `oficina.assinatura`)."""
     import inspect
@@ -183,11 +235,14 @@ def prestar_contas(of, segs, refazer):
 # ---------------------------------------------------------------------------
 # leitura do projeto
 # ---------------------------------------------------------------------------
-def carregar(projeto):
+def carregar(projeto, plano=None):
+    """Lê o projeto. `plano` (opcional) é um plano já em memória, que vale no lugar do
+    `plano.json`: é assim que `ajustar.py --simular` conta o custo de um ajuste sem gravar."""
     P = Path(projeto).resolve()
     ed = P / "edicao"
     d = json.loads((ed / "dados.json").read_text(encoding="utf-8"))
-    plano = json.loads((ed / "plano.json").read_text(encoding="utf-8"))
+    if plano is None:
+        plano = json.loads((ed / "plano.json").read_text(encoding="utf-8"))
 
     def caminho(s):
         if str(s).startswith("midia:"):        # item da midiateca compartilhada
@@ -199,6 +254,8 @@ def carregar(projeto):
         f["arq"] = str(caminho(f["arq"]))
     for m in plano.get("musicas", {}).values():
         m["arq"] = str(caminho(m["arq"]))
+    for e in plano.get("efeitos", []):
+        e["arq"] = str(caminho(e["arq"]))
     takes = {k: {"arq": str(caminho(v["arq"])), "offsetMs": v["offsetMs"],
                  "ident": oficina.identidade(caminho(v["arq"]))}
              for k, v in d["takes"].items()}
@@ -334,7 +391,10 @@ def extrair_aroll(cfg, linha, paralelo):
         de_s = linha.local(t["brutoDe"] - t.get("splitEditMs", 0), t["take"])
         ate_s = linha.local(t["brutoAte"], t["take"])
         q0, q1 = int(round(de_s * FPS)), int(round(ate_s * FPS))
-        if (pasta / f"{q0:06d}.jpg").exists() and (pasta / f"{q1:06d}.jpg").exists():
+        # o último quadro pedido é q1-1: o quadro q1 não existe quando a linha vai até o fim do take,
+        # e conferir por ele refazia a extração dessa linha em toda rodada (ffmpeg sai em ordem,
+        # então ter q1-1 é ter tudo que vem antes)
+        if (pasta / f"{q0:06d}.jpg").exists() and (pasta / f"{max(q0, q1 - 1):06d}.jpg").exists():
             continue
         pedidos.append((cfg["takes"][t["take"]]["arq"], de_s, ate_s - de_s + 1.5 / FPS, q0, pasta))
 
@@ -442,7 +502,10 @@ def montar_cartoes(cfg, linha, indices_clipe_fn):
     cartoes = []
     for mid, cs in plano["plano"].items():
         for j, c in enumerate(cs):
-            ch = f"{mid}_{j}"
+            # O endereço do item é o `id` gravado no plano (`ajustar.py` o grava). A posição
+            # na lista só vale para plano antigo, sem id: com ela, pôr um cartão antes de
+            # outro mudaria o nome de todos os que vêm depois e refaria trechos que não mudaram.
+            ch = c.get("id") or f"{mid}_{j}"
             tipo = c.get("tipo", "clipe")
             a = linha.entrada(c["de"] * 1000)
             if a is None:
@@ -534,6 +597,36 @@ def receitas(cfg, linha, indices, cartoes, marcs, legendas, hookq, quadros_take,
                 # a caixa (alta ou baixa) e decisao do registro tipografico, no cartao.py
                 r["leg"] = {"txt": g["texto"].rstrip(",;"), "alt": round(min(alt_legenda, 0.84), 3)}
         out.append(r)
+    return out
+
+
+def itens_do_segmento(recs):
+    """Os endereços (ids do plano) que aparecem num segmento: cartões, hook, capítulos, legenda."""
+    ids = set()
+    for r in recs:
+        if r["hook"]:
+            ids.add("hook")
+        if r["cartao"]:
+            ids.add(r["cartao"]["chave"])
+        if r["marc"]:
+            ids.add(f"cap{r['marc']['n']}")
+        if r["leg"]:
+            ids.add("legenda")
+    return ids
+
+
+def trechos_refeitos(jobs):
+    """Os segmentos a compor, juntando os vizinhos: [{deS, ateS, quadros, itens}] em segundos do corte."""
+    out = []
+    for _, s in jobs:
+        de, ate = (s[0]["n"] - 1) / FPS, s[-1]["n"] / FPS
+        if out and abs(out[-1]["ateS"] - de) < 1e-6:
+            out[-1]["ateS"] = round(ate, 3)
+            out[-1]["quadros"] += len(s)
+            out[-1]["itens"] = sorted(set(out[-1]["itens"]) | itens_do_segmento(s))
+        else:
+            out.append({"deS": round(de, 3), "ateS": round(ate, 3), "quadros": len(s),
+                        "itens": sorted(itens_do_segmento(s))})
     return out
 
 
@@ -648,6 +741,28 @@ def render_segmento(job):
 # ---------------------------------------------------------------------------
 # áudio
 # ---------------------------------------------------------------------------
+def chave_da_mistura(plano, kv):
+    """A chave da mistura de áudio: a voz (`kv`) mais TUDO que o plano põe no som.
+
+    `vozGanho` (1,0 = como foi gravada) e `efeitos` (sons curtos em pontos do vídeo) entram
+    aqui, nunca na imagem: ajuste de volume ou de efeito mexe só nesta chave. Cada campo que
+    `audio()` lê tem de estar nesta chave, senão o ajuste dele não faz nada com cara de feito
+    (foi o caso de `dur` do efeito); `test_ajustar` percorre os campos e confere.
+    """
+    km_extra = {}
+    voz_ganho = float(plano.get("vozGanho", 1.0))
+    if voz_ganho != 1.0:
+        km_extra["vozGanho"] = voz_ganho
+    efeitos = plano.get("efeitos", [])
+    if efeitos:
+        km_extra["efeitos"] = [(oficina.identidade(e["arq"]), e["em"], e.get("ganho", 1.0), e.get("src", 0.0),
+                                e.get("dur")) for e in efeitos]
+    musicas = plano.get("musicas", {})
+    return oficina.chave({"voz": kv, "mus": {k: (oficina.identidade(m["arq"]), m["src"]) for k, m in musicas.items()},
+                          "trilha": plano.get("trilha", []), "cruzada": plano.get("cruzada", 1.4),
+                          "ganho": plano.get("ganho", 0.0), "cama": acabamento.CAMA, **km_extra})
+
+
 def audio(cfg, linha, man):
     of = cfg["of"] / "audio"
     of.mkdir(parents=True, exist_ok=True)
@@ -685,9 +800,9 @@ def audio(cfg, linha, man):
     voz = np.frombuffer(voz_p.read_bytes(), dtype="<i2").astype(np.float32).reshape(-1, 2) / 32767
 
     musicas = plano.get("musicas", {})
-    km = oficina.chave({"voz": kv, "mus": {k: (oficina.identidade(m["arq"]), m["src"]) for k, m in musicas.items()},
-                        "trilha": plano.get("trilha", []), "cruzada": plano.get("cruzada", 1.4),
-                        "ganho": plano.get("ganho", 0.0), "cama": acabamento.CAMA})
+    voz_ganho = float(plano.get("vozGanho", 1.0))
+    efeitos = plano.get("efeitos", [])
+    km = chave_da_mistura(plano, kv)
     mix_p = of / f"mix-{km}.raw"
     m4a = of / f"mix-{km}.m4a"
     refeita_mix = not m4a.exists()
@@ -727,9 +842,24 @@ def audio(cfg, linha, man):
             cama[j:j + len(x)] += x * env
         if trocas:
             print("trilha: " + " → ".join(f"{k}@{t:.1f}s" for t, k in trocas), flush=True)
-        mix = voz.copy()
+        mix = voz * voz_ganho
         n = min(len(mix), len(cama))
         mix[:n] += (cama[:n] * GANHO)[:, None]
+        for e in efeitos:
+            x = linha.entrada(e["em"] * 1000)
+            if x is None:
+                print(f"  !! efeito {e.get('id', e['arq'])} em {e['em']}s fora do corte, pulado", flush=True)
+                continue
+            pcm_e = np.frombuffer(subprocess.run(
+                ["ffmpeg", "-v", "error", "-ss", str(e.get("src", 0.0)), "-i", e["arq"], "-f", "f32le",
+                 "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout,
+                dtype=np.float32).reshape(-1, 2)
+            if e.get("dur"):
+                pcm_e = pcm_e[:int(e["dur"] * SR)]
+            j = int(x / 1000 * SR)
+            fim_e = min(len(mix), j + len(pcm_e))
+            if fim_e > j:
+                mix[j:fim_e] += pcm_e[:fim_e - j] * float(e.get("ganho", 1.0))
         pico = float(np.abs(mix).max())
         if pico > 1.0:
             mix /= pico
@@ -772,12 +902,14 @@ def main():
     ap.add_argument("--recodificar", action="store_true",
                     help="além do master por concatenação, um encode único CRF 15 slow (lento; raramente vale)")
     ap.add_argument("--limpar", action="store_true", help="apaga a cache de segmentos antes (não a de insumos)")
+    ap.add_argument("--contar", action="store_true",
+                    help="só diz quantos trechos e quadros o plano atual pede para compor; não compõe nem grava")
     a = ap.parse_args()
 
     cfg = carregar(a.projeto)
     with oficina.Cronometro(cfg["of"], "renderizar",
                             args={"revisao": a.revisao, "entrega": a.entrega, "recodificar": a.recodificar,
-                                  "limpar": a.limpar, "paralelo": a.paralelo}) as cron:
+                                  "limpar": a.limpar, "paralelo": a.paralelo, "contar": a.contar}) as cron:
         d = _renderizar(a, cfg)
         # o manifesto já sabe o que foi refeito e de onde veio; a telemetria só copia
         cron.extra.update(etapas=d["etapas"], total_s=d["total_s"])
@@ -868,20 +1000,33 @@ def _renderizar(a, cfg):
     seg_dir = of / "seg"
     seg_dir.mkdir(exist_ok=True)
     jobs, prontos = [], []
+    memo_caminhos = {}
     for s in segs:
-        k = oficina.chave({"v": versao_do_segmento(s), "enc": ENC, "base": round(base, 4), "q": s})
+        k = oficina.chave({"v": versao_do_segmento(s), "enc": ENC, "base": round(base, 4),
+                           "q": _sem_caminho(s, cfg["P"], memo_caminhos)})
         dest = seg_dir / f"{k}.mp4"
         prontos.append(dest)
         if not dest.exists():
             jobs.append((dest, s))
     print(f"{len(segs)} segmentos · {len(jobs)} a compor · {len(segs)-len(jobs)} da cache · "
           f"{a.paralelo} processos", flush=True)
+    trechos = trechos_refeitos(jobs)
+    if getattr(a, "contar", False):
+        # só a conta: não compõe, não grava o estado da cache, não monta o master
+        q_novos = sum(len(s) for _, s in jobs)
+        print(f"contagem: {q_novos} de {len(recs)} quadros a compor em {len(jobs)} de {len(segs)} trechos",
+              flush=True)
+        return {"contagem": True, "etapas": {}, "total_s": round(time.time() - t0, 1),
+                "segmentos": len(segs), "aCompor": len(jobs), "quadros": len(recs),
+                "quadrosRecompostos": q_novos, "trechos": trechos,
+                "chaves": [p.stem for p in prontos]}
     conta = prestar_contas(of, segs, [s for _, s in jobs])
     (of / "mapa.json").write_text(json.dumps({
         "quadros": len(recs), "aroll": [r["aroll"] for r in recs],
         "tabela": linha.tab, "segmentos": [{"arq": str(p), "de": s[0]["n"], "ate": s[-1]["n"]}
                                             for p, s in zip(prontos, segs)]}), encoding="utf-8")
     t1 = time.time()
+    q_recompostos = 0
     if jobs:
         res, erros = oficina.paralelo(render_segmento, jobs, n=a.paralelo, processos=True,
                                       initializer=_init, initargs=(base, str(of / "matte")),
@@ -891,6 +1036,7 @@ def _renderizar(a, cfg):
                 print(f"  !! segmento {nome}: {e}", flush=True)
             raise SystemExit(f"{len(erros)} segmento(s) falharam; o master não foi montado")
         q = sum(r[1] for r in res)
+        q_recompostos = q
         mt = sum(r[2] for r in res)
         print(f"{q} quadros compostos em {len(jobs)} segmentos · {mt} mattes novos · "
               f"{time.time()-t1:.0f}s ({q/max(1e-6, time.time()-t1):.1f} q/s)", flush=True)
@@ -898,6 +1044,11 @@ def _renderizar(a, cfg):
 
     # -- áudio e master ---------------------------------------------------------
     voz_p, mix_p, m4a = audio(cfg, linha, man)
+    # o mapa ganha QUAL voz e QUAL mistura valem agora: o QA lia "a mais nova no disco", e
+    # depois de desfazer um ajuste (mistura antiga, vinda da cache) media a mistura errada
+    mapa_d = json.loads((of / "mapa.json").read_text(encoding="utf-8"))
+    mapa_d.update(voz=str(voz_p), mix=str(mix_p), vozGanho=float(plano.get("vozGanho", 1.0)))
+    (of / "mapa.json").write_text(json.dumps(mapa_d), encoding="utf-8")
     t2 = time.time()
     master = cfg["ed"] / "master.mp4"
     info = concatenar(prontos, m4a, master)
@@ -972,17 +1123,20 @@ def _renderizar(a, cfg):
               f"{int(info['size'])/1e6:.1f} MB · {time.time()-t4:.0f}s (sem recodificar o corpo)", flush=True)
 
     d = man.fechar(total_s=round(time.time() - t0, 1), segmentos=len(segs), quadros=len(recs),
-                   versao=VERSAO, cache=conta)
+                   quadrosRecompostos=q_recompostos, trechos=trechos, versao=VERSAO, cache=conta)
+    # o plano que acabou de virar vídeo: `ajustar.py` compara o próximo pedido com ele
+    shutil.copyfile(cfg["ed"] / "plano.json", of / "plano-renderizado.json")
     print(f"manifesto: {man.resumo()} · total {d['total_s']}s")
     # o render longo termina com o dono longe da máquina: a notificação é o que
     # o traz de volta. Falha de aviso jamais derruba um master já pronto.
-    try:
-        import avisar
-        avisar.avisar(f"{cfg['P'].name} · {man.resumo()}",
-                      tipo="publicar" if a.entrega is not None else "revisar",
-                      projeto=cfg["P"].name)
-    except Exception as e:                 # noqa: BLE001
-        print(f"(sem aviso: {e!r})")
+    if not getattr(a, "sem_aviso", False):
+        try:
+            import avisar
+            avisar.avisar(f"{cfg['P'].name} · {man.resumo()}",
+                          tipo="publicar" if a.entrega is not None else "revisar",
+                          projeto=cfg["P"].name)
+        except Exception as e:                 # noqa: BLE001
+            print(f"(sem aviso: {e!r})")
     return d
 
 

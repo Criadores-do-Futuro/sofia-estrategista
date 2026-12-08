@@ -1,6 +1,6 @@
 ---
 name: sofia-editora
-description: A Sofia como editora de vídeo. Edita gravações brutas direto na timeline do CapCut ou do DaVinci Resolve, do card do planejamento até o projeto salvo, e aprende um estilo de edição a partir de um vídeo já editado (todos os quadros, o som, os cortes, os movimentos, a legenda e o lettering) para virar um guia que ela aplica nos próximos brutos. Use quando a pessoa pedir para editar, cortar, decupar, montar, legendar, pôr lettering, zoom, motion ou trilha, aplicar ou criar um estilo de edição, aprender a edição de uma referência, ver os estilos guardados, ou mexer num projeto do CapCut ou do DaVinci. Para ideia, pesquisa, hook e roteiro, use a skill sofia-estrategista.
+description: A Sofia como editora de vídeo. Edita gravações brutas direto na timeline do CapCut ou do DaVinci Resolve, do card do planejamento até o projeto salvo, e aprende um estilo de edição a partir de um vídeo já editado (todos os quadros, o som, os cortes, os movimentos, a legenda e o lettering) para virar um guia que ela aplica nos próximos brutos. Use quando a pessoa pedir para editar, cortar, decupar, montar, legendar, pôr lettering, zoom, motion ou trilha, ajustar um vídeo já montado (abaixar a música, trocar ou tirar um cartão) sem refazer tudo, aplicar ou criar um estilo de edição, aprender a edição de uma referência, ver os estilos guardados, mexer num projeto do CapCut ou do DaVinci, ou quando colar um pedido do site com "estilo de edição" e o id entre parênteses (editar ou pedir sugestão de arte). Para ideia, pesquisa, hook e roteiro, use a skill sofia-estrategista.
 ---
 
 # Sofia Editora
@@ -38,19 +38,36 @@ Com a Sofia ativa, confira o resto:
 
 Conte em até três linhas o que está pronto e o que falta antes de começar.
 
+## Pedido colado do site: um estilo de edição
+
+Quando a mensagem começa com `Sofia, edita o meu vídeo no estilo de edição "<Nome>" (<id>).` ou com `Sofia, quero sugestões de arte para o estilo de edição "<Nome>" (<id>)`, é um pedido copiado da página "Estilos que a Sofia edita" do site. Siga [references/estilos-do-site.md](references/estilos-do-site.md): ache o id em [references/estilos-do-site.json](references/estilos-do-site.json), vá direto para a skill e o caminho do estilo, aplique os valores de "A arte que escolhi" sem perguntar de novo (o que não for opção do estilo fica de fora, e você diz qual) e pergunte só o que falta de verdade, em geral o arquivo do vídeo. No pedido de sugestão de arte, proponha três opções feitas só do que a skill do estilo faz.
+
 ## Caminho 1: editar um vídeo gravado (do card ao corte)
 
-Os detalhes de cada etapa estão em [references/do-card-ao-corte.md](references/do-card-ao-corte.md).
+O passo a passo de cada etapa, a direção editorial (cortes, J-cut e L-cut, legenda, lettering) e os formatos na edição moram no conector. Antes de começar, carregue `caminho-edicao` do conector (skill; sem skills, `sofia_metodo` com `caminho-edicao`), como a skill `sofia-estrategista` explica em "Como carregar do conector". Sem o conector, siga o modo mínimo de [../sofia-estrategista/references/sem-conector.md](../sofia-estrategista/references/sem-conector.md): a edição funciona com os scripts e o editor, mas sem o método do curso.
 
 1. **Ler o card.** Com o conector: `planejamento_quadro` para achar o card, `sofia_video` para o formato, a estrutura, o hook, o roteiro escolhido e a lista de gravação, e `planejamento_gravar` para o roteiro pronto. O roteiro é o mapa da edição: onde o hook abre, onde a promessa é paga, onde vira, como termina. Sem o conector, peça o roteiro ou parta da fala gravada.
 2. **Formato e estrutura escolhidos pela pessoa.** Se o card já tem, use. Se não tem, ofereça opções do método e espere a escolha. Nunca invente uma.
-3. **Carregar o método do formato.** Com o conector, `sofia_metodo` com `formatos/<formato>` e a estrutura. Sem ele, `python3 "$RAIZ/scripts/localizar_sofia.py" <formato>` devolve a ficha e os princípios que vêm no plugin. Leia também [references/direcao.md](references/direcao.md) e [references/formatos-sofia.md](references/formatos-sofia.md).
+3. **Carregar o método do formato.** `sofia_metodo` com `formatos/<formato>` e `estruturas-de-roteiro/<estrutura>`. `python3 "$RAIZ/scripts/localizar_sofia.py" <formato>` diz quais peças pedir ao `sofia_metodo` (ou acha as fichas num acervo seu, com `--acervo`).
 4. **Escolher o estilo.** Mostre a biblioteca (capa e descrição de cada estilo), sugira o que combina com o formato e respeite "sem estilo". Carregue o guia escolhido. Veja o Caminho 3.
 5. **Entender o bruto.** Inventário, transcrição, erros, repetições, respiros e o que cada take mostra. Pranchas do bruto quando a imagem importa para o corte.
 6. **Planejar por momento.** Um plano editorial v1 ([../../docs/contrato-editorial.md](../../docs/contrato-editorial.md)): origem, posição, fala protegida, legenda separada de lettering, o bloco da estrutura que cada trecho cumpre, imagem, som e o porquê. Cada regra de estilo aplicada cita a observação do guia. Valide com `python3 "$RAIZ/scripts/validar_plano_editorial.py" PLANO.json` até zero erro. Mostre à pessoa uma tabela curta (momento, o que acontece, por quê) antes de montar.
 7. **Montar no editor.** CapCut Web, CapCut Desktop ou DaVinci Resolve, pelo caminho de [references/editores.md](references/editores.md). Motion pelo caminho de [references/motion.md](references/motion.md).
 8. **Conferir.** Releia o projeto salvo (read-back) e compare com o plano. Compare a prévia com o guia de estilo, bloco a bloco, e corrija o que destoa. Revise fala, sincronia da boca, legenda, texto na tela pelo Piso e som.
 9. **Entregar.** Diga onde ficou o projeto, o que ficou para fazer à mão e o que não deu para conferir. Exportar só se a pessoa pedir.
+
+## Ajustar um vídeo já montado (sem refazer o vídeo inteiro)
+
+Quando a pessoa pede um ajuste ("abaixa a música", "troca esse cartão", "tira esse efeito sonoro", "muda o texto do capítulo"), mude **só o item afetado**. No formato `analise`, zoom e o tempo da legenda não têm endereço no `ajustar.py` (a legenda só pela grafia das palavras, `grafia.PALAVRA`): para esses, diga a limitação em vez de refazer o vídeo. Refazer o vídeo inteiro gasta tempo e tokens à toa. Cada ajuste é uma chamada, e o que não foi tocado fica como estava.
+
+1. **Projeto do formato `analise`** (tem `edicao/plano.json` e `edicao/dados.json`, montado por `/sofia-estrategista:editar-analise`): use sempre o mesmo script, em uma chamada.
+   - `python3 "$RAIZ/skills/beditor/scripts/ajustar.py" PROJETO listar` mostra o endereço de cada item (`M03_1` insert, `fx1` efeito sonoro, `cap1` capítulo, `musica.cama` faixa). O endereço não muda quando entra um item novo.
+   - `... PROJETO --set M03_1.ate=14.2 --set ganho=0.02` muda campos. `--remover ID` tira um item. `--adicionar MOMENTO 'JSON'` põe um novo. `--simular` só conta o custo. `--desfazer` volta ao vídeo anterior.
+   - Som (volume, música, efeito sonoro) nunca recompõe a imagem. Insert recompõe só os trechos dele. O master sai por concatenação sem recodificar, e a capa e a entrega também.
+   - No fim o script mede e diz quantos trechos e quadros refez. Se mudou imagem, gera uma folha pequena só do trecho que mudou. Essa folha é a única imagem para olhar: não releia o vídeo inteiro.
+   - Não escreva script novo para um ajuste. Se o script não faz o que a pessoa pediu, conte a limitação e proponha a alternativa.
+2. **Projeto na timeline do CapCut ou do DaVinci:** mude só o clipe, o texto ou a faixa afetada, pela integração do editor. Releia só o item que você mexeu (read-back) e compare com o plano. Não recrie o projeto nem remonte a timeline por causa de um ajuste.
+3. **Diga o que mudou em uma linha**, com o tempo do trecho, e o que ficou igual.
 
 ## Caminho 2: aprender a edição de um vídeo editado
 
@@ -77,7 +94,7 @@ Siga [references/motion.md](references/motion.md) e `motion/README.md` na raiz: 
 
 ## Aprender com a pessoa
 
-Gosto de edição também se aprende, e só vira regra para as próximas edições quando a pessoa pede para lembrar ou dá uma instrução explícita ("lembra que...", "sempre faça...", "guarda isso"). Aprovar ou recusar um corte, uma legenda, um zoom ou uma trilha, solto, vale só para esta edição: no máximo uma vez por conversa, pergunte "Quer que eu lembre disso nas próximas?". Quando ela pedir, guarde na hora e avise em uma linha o que anotou (com o conector, o link do site para ver, editar e apagar):
+Gosto de edição também se aprende, e só vira regra para as próximas edições quando a pessoa pede para lembrar ou dá uma instrução explícita ("lembra que...", "sempre faça...", "guarda isso"). Aprovar ou recusar um corte, uma legenda, um zoom ou uma trilha, solto, vale só para esta edição. Uma vez por conversa, no máximo, ofereça guardar para as próximas. Quando ela pedir, guarde na hora e avise em uma linha o que anotou (com o conector, o link do site para ver, editar e apagar):
 
 - se é um gosto dela (por exemplo, "legenda discreta, sem música no dinamismo"), grave com `cerebro_preferencia`, como na skill `sofia-estrategista`;
 - se é uma correção de um estilo da biblioteca, grave numa versão nova do guia.
@@ -93,10 +110,10 @@ Quando a pessoa pedir, uma referência analisada também pode ir para o site com
 
 | Quando | Leia |
 |---|---|
-| Do card ao projeto salvo, etapa por etapa | [references/do-card-ao-corte.md](references/do-card-ao-corte.md) |
+| Do card ao projeto salvo, etapa por etapa | `caminho-edicao` do conector (sem skills, `sofia_metodo` com `caminho-edicao`) |
 | Aprender a edição de uma referência | [references/aprender-edicao.md](references/aprender-edicao.md), [references/estilo.md](references/estilo.md) |
-| Cortes, J-cut e L-cut, legenda, lettering | [references/direcao.md](references/direcao.md) |
-| Formato e edição | [references/formatos-sofia.md](references/formatos-sofia.md) e a ficha do formato |
+| Pedido colado de um estilo de edição do site (editar ou sugestão de arte) | [references/estilos-do-site.md](references/estilos-do-site.md) e a lista dos ids em [references/estilos-do-site.json](references/estilos-do-site.json) |
+| Cortes, J-cut e L-cut, legenda, lettering, formato e edição | `caminho-edicao` do conector e a peça do formato (`sofia_metodo` com `formatos/<formato>`) |
 | CapCut e DaVinci | [references/editores.md](references/editores.md) e os documentos `docs/ponte-*.md` na raiz |
 | Motion, 3D e animação | [references/motion.md](references/motion.md) |
 | O contrato do plano editorial | `docs/contrato-editorial.md` na raiz |

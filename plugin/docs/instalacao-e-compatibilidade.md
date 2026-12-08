@@ -63,6 +63,6 @@ GPTs personalizados e outras IAs não rodam este pacote sozinhos nem herdam cone
 ## Dependências e privacidade
 
 - O plugin orienta o agente. Ele não inclui o plugin oficial do CapCut, o DaVinci Resolve nem os conectores deles. Instale e conecte cada um pelo canal do fornecedor.
-- As fichas do método vêm no plugin, em `skills/sofia-estrategista/references/`. Com o conector ligado, `sofia_metodo` devolve a versão do site, que vale mais.
+- O método do curso não vem no plugin: desde a 2.9.0 ele só chega pelo conector, depois do login (`sofia_metodo` e as skills do conector). Sem o conector, a Sofia fica no modo mínimo e ensina a ligar.
 - Os scripts usam a biblioteca padrão do Python, com dependências opcionais listadas no README (`requirements-editorial.txt`, `requirements-capcut-desktop.txt` e `requirements-motion.txt`). O README também lista tudo o que o plugin roda, envia e baixa. Eles precisam do plugin inteiro: copiar só um `SKILL.md` não instala as ferramentas.
 - Não distribua uma pasta de trabalho com vídeos, transcrições, credenciais, dependências ou arquivos locais sem olhar antes. Git e ignore não limpam arquivo já rastreado nem garantem filtro em todo host.
