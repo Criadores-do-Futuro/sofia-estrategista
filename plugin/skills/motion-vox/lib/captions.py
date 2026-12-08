@@ -301,13 +301,19 @@ def draw(bloco, progress=1.0, backdrop=None, frame=0.0):
         if i < len(passos):
             y += passos[i]
 
-    # sombra: a referencia tem uma, e sem ela o branco some no pescoco iluminado.
-    # Direcao deste canal: "sombreado fraquinho, so pra dar destaque" — entao o alpha
-    # cai de 0,62 para 0,40 e o offset de 5 para 4. Continua legivel sobre pele clara.
-    a = tinta.getchannel("A").filter(ImageFilter.GaussianBlur(6)).point(
-        lambda v: int(v * 0.40))
-    sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sombra.putalpha(ImageChops.offset(a, 0, 4))
+    # sombra em DUAS camadas, a mesma conta do hook e da legenda editorial: o contato
+    # curto e duro (offset y+3, blur 3, 85% de preto, o piso de 80% que o site usa ao
+    # aceitar a cor do texto) da a borda da letra; o halo largo (offset 0, blur 14,
+    # 50%) escurece o fundo em volta e separa do pescoco iluminado e da parede clara.
+    # A sombra unica anterior (blur 6, alpha 0,40) deixava o branco sumir em fundo claro.
+    def _camada(blur, dy, forca):
+        a = tinta.getchannel("A").filter(ImageFilter.GaussianBlur(blur)).point(
+            lambda v: min(255, int(v * forca)))
+        cam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        cam.putalpha(ImageChops.offset(a, 0, dy))
+        return cam
+
+    sombra = Image.alpha_composite(_camada(14, 0, 0.50), _camada(3, 3, 0.85))
 
     out = Image.alpha_composite(sombra, tinta)
     return V.boil_full(out, frame, seed=int(frame * 9 / 24) * 131 + 7,

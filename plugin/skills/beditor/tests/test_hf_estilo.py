@@ -201,6 +201,21 @@ class TestPosicionamento(unittest.TestCase):
         self.assertIn("non-scaling-stroke", svg)              # a caneta não engorda
         self.assertNotIn("width=", svg)                       # quem dá a medida é o alvo
 
+    def test_texto_do_motion_leva_contato_duro_mais_halo_em_todo_estilo(self):
+        # sombra de uma camada so some sobre fundo claro: o texto da cartela
+        # tem sempre o contato (>= 0,8 de preto) e a camada larga do estilo
+        self.assertEqual(hf.CONTATO_TEXTO, "rgba(0,0,0,0.85)")
+        try:
+            for nome in estilos.MOTION:
+                hf.aplicar_estilo(nome)
+                pagina = hf.html_do_plano(dict(PLANO))
+                # a camada larga e do estilo; o CSS da tipografia e montado no
+                # import, entao aqui so o contato e a ordem das duas camadas
+                self.assertRegex(pagina, r"text-shadow:0 2px 5px rgba\(0,0,0,0\.85\), 0 4px 22px rgba\(",
+                                 nome)
+        finally:
+            hf.aplicar_estilo()
+
 
 if __name__ == "__main__":
     unittest.main()

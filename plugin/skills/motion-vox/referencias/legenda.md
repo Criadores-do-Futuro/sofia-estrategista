@@ -41,7 +41,9 @@ raro — no clipe inteiro, duas palavras.
   previsível em vez de colidir. As linhas se tocando é a diagramação da referência.
 - Dois registros: grotesco **black** para o corpo, **serifa itálica** de alto contraste
   para a ênfase. A palavra de ênfase aparece **sozinha** no bloco.
-- Branco com **sombra projetada** (blur 7, offset y+5, alpha 0,62). Sem tarja e sem
+- Branco com **sombra de duas camadas**: contato curto e duro (blur 3, offset y+3,
+  85% de preto) mais halo largo (blur 14, offset 0, 50%). A referência usava uma
+  camada só (blur 7, offset y+5, alpha 0,62), que some sobre fundo claro. Sem tarja e sem
   inversão de cor: a legibilidade vem da ALTURA (peito, sobre roupa escura), não de
   tratamento do fundo.
 - Bloco de uma palavra só existe se ela **carrega sentido** — conjunção sozinha no meio

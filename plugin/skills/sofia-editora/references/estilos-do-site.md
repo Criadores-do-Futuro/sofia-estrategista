@@ -50,6 +50,7 @@ Vale o id; o nome pode vir diferente. Ache o id no `estilos-do-site.json`. Se el
 3. **Pergunte só o que falta de verdade**, numa mensagem só. Em geral é o arquivo do vídeo: se `O meu vídeo:` ainda está com o texto entre colchetes, peça onde está o arquivo ou qual é o card. Da lista "Antes de começar, confira comigo se eu tenho", confira o que dá para conferir sozinha (o arquivo existe, o FFmpeg responde, o plugin do CapCut está ligado) e pergunte só o resto, como o material de apoio da tela dividida ou os links dos posts da análise.
 4. **O guia colado é um resumo das regras da skill.** Ele não troca as regras: se uma linha dele bater de frente com a referência da skill, vale a referência, e você diz em uma linha o que fez diferente.
 5. **Os limites do pedido continuam:** nada de crédito, exportação ou publicação sem OK. Conte, antes de começar, em até três linhas: o estilo, a skill, a arte que vai usar (e o que ficou de fora) e o que falta.
+6. **A cor do site vem com sombra.** O site aceita a cor escolhida contra uma sombra escura em volta da letra (contraste de pelo menos 3:1). Por isso o texto na cor escolhida, sobre o vídeo, sai sempre com sombra de duas camadas: contato curto e duro, com pelo menos 80% de preto, mais halo largo. Os valores de cada preset estão em `skills/beditor/scripts/estilos.py`. Você não tira essa sombra, mesmo que o estilo peça "só sombra macia": a macia é o halo, e o contato fica. Sem a sombra, a cor some em fundo claro.
 
 ## Para onde vai
 
@@ -142,7 +143,7 @@ A legenda continua sendo a fala: a arte muda o desenho, nunca o texto.
 | Controle | Opção | Na skill |
 |---|---|---|
 | `seguir` "O que seguir da referência" (padrão `tudo`) | `tudo`, `ritmo` ("só os cortes, o ritmo e o zoom"), `texto` ("só a legenda e o lettering") | os blocos do guia de estilo que entram no plano editorial; os outros ficam do jeito da pessoa |
-| `cor` "Cor da sua marca" (padrão amarelo `#ffd83d`) | qualquer `#rrggbb` | a cor de destaque no lugar da cor da referência, quando `seguir` não é `ritmo` |
+| `cor` "Cor da sua marca" (padrão amarelo `#ffd83d`) | qualquer `#rrggbb` | a cor de destaque no lugar da cor da referência, quando `seguir` não é `ritmo`. O texto na cor da marca sobre o vídeo leva a sombra de duas camadas (contato curto e duro, com pelo menos 80% de preto, mais halo largo), mesmo que a referência não tenha sombra |
 
 ## O pedido de sugestão de arte
 
