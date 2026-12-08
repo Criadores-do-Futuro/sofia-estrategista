@@ -35,7 +35,7 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 - **O aprendizado volta.** Ao registrar o post com os números e o resultado, o site escreve no cérebro do perfil a nota do carrossel (O que funcionou ou O que não funcionou) e o resumo "Carrosséis: o que já aprendemos", que a Sofia lê antes do próximo.
 - **Onde está o passo a passo.** No conector, depois do login: o guia `carrosseis` (skill do conector, ou `sofia_metodo` com `guias/carrosseis`). As ferramentas novas são `carrossel_ideias`, `carrossel_listar` e `carrossel_ver` (só leem) e `carrossel_salvar`, `carrossel_postado` e `carrossel_apagar` (gravam, e entram na trava dos agentes). Este plugin só diz quando carregar o guia: o caminho "Carrossel" da skill `sofia-estrategista` e o atalho `/carrossel`.
 - **Postar.** A pessoa posta no app da rede com as imagens baixadas, ou pede para a Sofia postar por um serviço de agendamento de posts ligado no app dela: é o que publica fora, então a Sofia pergunta antes. As imagens saem por um link que vale 1 hora e só lê.
-- **Menos janelas de permissão, atualizado.** A conta de hoje: 107 ferramentas, 44 que só leem, 11 que só somam e 52 destrutivas. `carrossel_apagar` entra nas que perguntam antes de agir, que agora são doze.
+- **Menos janelas de permissão, atualizado.** A conta de hoje: 108 ferramentas (com a `estilo_de_edicao` do site, que só lê), 45 que só leem, 11 que só somam e 52 destrutivas. `carrossel_apagar` entra nas que perguntam antes de agir, que agora são doze.
 
 ## Versão 2.13.0: os estilos que a Sofia edita
 
@@ -387,11 +387,11 @@ A Sofia deixou de pedir licença na conversa, mas o app em que ela roda ainda pe
 
   Este arquivo é só um exemplo para a pessoa copiar. O plugin não escreve em nenhum `settings.json`. Se a Sofia estiver conectada como conector do claude.ai (e não pelo plugin), o prefixo das ferramentas é `mcp__claude_ai_Sofia_Estrategista__`.
 
-As anotações das ferramentas do conector hoje (na 2.14.0, com as seis dos carrosséis; na 2.12.0 entraram as duas do feed de anúncios; na 2.10.0 entraram as cinco dos avatares e as duas das aulas; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
+As anotações das ferramentas do conector hoje (na 2.14.0, com as seis dos carrosséis e a `estilo_de_edicao`, que só lê; na 2.12.0 entraram as duas do feed de anúncios; na 2.10.0 entraram as cinco dos avatares e as duas das aulas; a tabela da 2.4.1, mais acima, é a daquela versão). O critério está em `src/lib/mcp/anotacoes.ts`, no site, e é travado por teste lá:
 
 | Grupo | Quantas | `destructiveHint` | Quais |
 |---|---|---|---|
-| Só leem | 44 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
+| Só leem | 45 | `false` (`readOnlyHint: true`) | ver, listar, buscar e ler |
 | Só somam | 11 (2 idempotentes) | `false` | `planejamento_criar_card`, `planejamento_dividir_card`, `planejamento_reusar_card`, `planejamento_criar_projeto`, `prospeccao_criar_alvo`, `prospeccao_completar_alvo`, `sofia_preparar_escrita`, `marcar_etapa`, `definir_onde_usa`, `cerebro_habilidade_criar`, `agenda_marcar_compromisso` |
 | Podem mudar o que já existe | 52 (27 idempotentes; 3 abrem para fora do site) | `true` | todas as outras que gravam. Doze perguntam antes de agir: `sofia_apagar`, `referencia_apagar`, `referencia_apagar_criador`, `cerebro_esquecer`, `cerebro_desfazer`, `cerebro_habilidade_apagar`, `perfil_desfazer_alvo`, `planejamento_juntar_duplicado`, `planejamento_apagar_projeto`, `agenda_apagar_compromisso`, `avatar_apagar` e `carrossel_apagar`. As outras 40 gravam o que faz parte do pedido |
 
