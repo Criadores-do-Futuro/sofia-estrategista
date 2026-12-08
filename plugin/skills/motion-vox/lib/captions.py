@@ -269,6 +269,35 @@ def _linhas(txt, enf):
     return out, f, tk
 
 
+def _camada(tinta, blur, dy, forca):
+    """Uma camada de sombra preta: o alpha da tinta borrado, escalado e deslocado."""
+    a = tinta.getchannel("A").filter(ImageFilter.GaussianBlur(blur)).point(
+        lambda v: min(255, int(v * forca)))
+    cam = Image.new("RGBA", tinta.size, (0, 0, 0, 0))
+    cam.putalpha(ImageChops.offset(a, 0, dy))
+    return cam
+
+
+def _sombra(tinta, colorida):
+    """
+    A sombra do bloco, em dois regimes.
+
+    Texto BRANCO: a sombra unica e fraquinha da referencia. Direcao deste canal:
+    "sombreado fraquinho, so pra dar destaque" — o alpha cai de 0,62 para 0,40 e o
+    offset de 5 para 4. Continua legivel sobre pele clara.
+
+    Palavra na COR escolhida (o bloco tem `cor`): o site aceita essa cor contra uma
+    sombra escura em volta da letra, entao a sombra aqui e a de duas camadas do hook
+    e da legenda editorial. O contato curto e duro (blur 3, y+3, 85% de preto, o piso
+    de 80%) da a borda da letra; o halo largo (blur 14, y 0, 50%) separa do pescoco
+    iluminado e da parede clara. Um bloco tem uma cor so, entao a tinta dele e a
+    tinta da palavra com cor: nao ha branco misturado para separar.
+    """
+    if not colorida:
+        return _camada(tinta, 6, 4, 0.40)
+    return Image.alpha_composite(_camada(tinta, 14, 0, 0.50), _camada(tinta, 3, 3, 0.85))
+
+
 def draw(bloco, progress=1.0, backdrop=None, frame=0.0):
     """
     Uma legenda. `progress` existe so por compatibilidade e e IGNORADO: a referencia
@@ -301,21 +330,8 @@ def draw(bloco, progress=1.0, backdrop=None, frame=0.0):
         if i < len(passos):
             y += passos[i]
 
-    # sombra em DUAS camadas, a mesma conta do hook e da legenda editorial: o contato
-    # curto e duro (offset y+3, blur 3, 85% de preto, o piso de 80% que o site usa ao
-    # aceitar a cor do texto) da a borda da letra; o halo largo (offset 0, blur 14,
-    # 50%) escurece o fundo em volta e separa do pescoco iluminado e da parede clara.
-    # A sombra unica anterior (blur 6, alpha 0,40) deixava o branco sumir em fundo claro.
-    def _camada(blur, dy, forca):
-        a = tinta.getchannel("A").filter(ImageFilter.GaussianBlur(blur)).point(
-            lambda v: min(255, int(v * forca)))
-        cam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        cam.putalpha(ImageChops.offset(a, 0, dy))
-        return cam
-
-    sombra = Image.alpha_composite(_camada(14, 0, 0.50), _camada(3, 3, 0.85))
-
-    out = Image.alpha_composite(sombra, tinta)
+    # branco: sombra fraquinha; palavra na cor escolhida: contato duro mais halo.
+    out = Image.alpha_composite(_sombra(tinta, bool(bloco.get("cor"))), tinta)
     return V.boil_full(out, frame, seed=int(frame * 9 / 24) * 131 + 7,
                        **V.BOIL_PRESETS["print"])
 
