@@ -1,6 +1,6 @@
 ---
 name: sofia-editora
-description: A Sofia como editora de vídeo. Edita gravações brutas direto na timeline do CapCut ou do DaVinci Resolve, do card do planejamento até o projeto salvo, e aprende um estilo de edição a partir de um vídeo já editado (todos os quadros, o som, os cortes, os movimentos, a legenda e o lettering) para virar um guia que ela aplica nos próximos brutos. Use quando a pessoa pedir para editar, cortar, decupar, montar, legendar, pôr lettering, zoom, motion ou trilha, ajustar um vídeo já montado (abaixar a música, trocar ou tirar um cartão) sem refazer tudo, aplicar ou criar um estilo de edição, aprender a edição de uma referência, ver os estilos guardados, ou mexer num projeto do CapCut ou do DaVinci. Para ideia, pesquisa, hook e roteiro, use a skill sofia-estrategista.
+description: A Sofia como editora de vídeo. Edita gravações brutas direto na timeline do CapCut ou do DaVinci Resolve, do card do planejamento até o projeto salvo, e aprende um estilo de edição a partir de um vídeo já editado (todos os quadros, o som, os cortes, os movimentos, a legenda e o lettering) para virar um guia que ela aplica nos próximos brutos. Use quando a pessoa pedir para editar, cortar, decupar, montar, legendar, pôr lettering, zoom, motion ou trilha, ajustar um vídeo já montado (abaixar a música, trocar ou tirar um cartão) sem refazer tudo, aplicar ou criar um estilo de edição, aprender a edição de uma referência, ver os estilos guardados, mexer num projeto do CapCut ou do DaVinci, ou quando colar um pedido do site com "estilo de edição" e o id entre parênteses (editar ou pedir sugestão de arte). Para ideia, pesquisa, hook e roteiro, use a skill sofia-estrategista.
 ---
 
 # Sofia Editora
@@ -37,6 +37,10 @@ Com a Sofia ativa, confira o resto:
 3. **FFmpeg e ffprobe:** `ffprobe -version`. Sem eles, nada de medição.
 
 Conte em até três linhas o que está pronto e o que falta antes de começar.
+
+## Pedido colado do site: um estilo de edição
+
+Quando a mensagem começa com `Sofia, edita o meu vídeo no estilo de edição "<Nome>" (<id>).` ou com `Sofia, quero sugestões de arte para o estilo de edição "<Nome>" (<id>)`, é um pedido copiado da página "Estilos que a Sofia edita" do site. Siga [references/estilos-do-site.md](references/estilos-do-site.md): ache o id em [references/estilos-do-site.json](references/estilos-do-site.json), vá direto para a skill e o caminho do estilo, aplique os valores de "A arte que escolhi" sem perguntar de novo (o que não for opção do estilo fica de fora, e você diz qual) e pergunte só o que falta de verdade, em geral o arquivo do vídeo. No pedido de sugestão de arte, proponha três opções feitas só do que a skill do estilo faz.
 
 ## Caminho 1: editar um vídeo gravado (do card ao corte)
 
@@ -108,6 +112,7 @@ Quando a pessoa pedir, uma referência analisada também pode ir para o site com
 |---|---|
 | Do card ao projeto salvo, etapa por etapa | `caminho-edicao` do conector (sem skills, `sofia_metodo` com `caminho-edicao`) |
 | Aprender a edição de uma referência | [references/aprender-edicao.md](references/aprender-edicao.md), [references/estilo.md](references/estilo.md) |
+| Pedido colado de um estilo de edição do site (editar ou sugestão de arte) | [references/estilos-do-site.md](references/estilos-do-site.md) e a lista dos ids em [references/estilos-do-site.json](references/estilos-do-site.json) |
 | Cortes, J-cut e L-cut, legenda, lettering, formato e edição | `caminho-edicao` do conector e a peça do formato (`sofia_metodo` com `formatos/<formato>`) |
 | CapCut e DaVinci | [references/editores.md](references/editores.md) e os documentos `docs/ponte-*.md` na raiz |
 | Motion, 3D e animação | [references/motion.md](references/motion.md) |
