@@ -103,7 +103,7 @@ formatos/cine formatos/comparacao formatos/conflito-situacional formatos/convers
 formatos/dialogo formatos/dinamismo formatos/experimento-social formatos/formato-combinado formatos/lo-fi
 formatos/narrado formatos/narrador formatos/palestrinha formatos/storytelling-visual formatos/tela-dividida
 formatos/tela-verde formatos/the-office formatos/trivial formatos/vlog furar-bolha furar-bolha-resumo
-glossario instrucoes/criadores-e-feed instrucoes/critica instrucoes/estilo instrucoes/ler-videos instrucoes/roteiro
+glossario instrucoes/anuncios instrucoes/criadores-e-feed instrucoes/critica instrucoes/estilo instrucoes/ler-videos instrucoes/roteiro
 intencao-de-comando intencao-de-comando-resumo knowledge/arquetipos-nichos-bolhas knowledge/hooks-que-funcionam
 knowledge/principios-exemplos linguagem-simples modelo-de-ideia pesquisa-de-bolha pesquisa-manual piso
 principios principios-resumo regras-universais sem-slop sem-slop-resumo storyboard vendas/caminho-da-venda

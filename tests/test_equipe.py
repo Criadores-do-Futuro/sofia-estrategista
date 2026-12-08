@@ -44,9 +44,9 @@ planejamento_estruturar_card planejamento_gravar planejamento_guardar_card plane
 planejamento_mover_card planejamento_postado planejamento_projetos planejamento_quadro planejamento_reusar_card
 planejamento_salvar_guia_de_cena planejamento_salvar_pesquisa portfolio_conquistas portfolio_marcar_autoria preco_e_contrato preparar_reuniao prospeccao_alvos
 prospeccao_atualizar_presente prospeccao_completar_alvo prospeccao_criar_alvo prospeccao_editar_alvo
-prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_agendar_feed referencia_apagar
+prospeccao_registrar_presente prospeccao_salvar_dicas prospeccao_ver_alvo referencia_agendar_feed referencia_anuncios referencia_apagar
 referencia_apagar_criador referencia_buscar referencia_criadores referencia_editar referencia_editar_criador
-referencia_feed referencia_listar referencia_salvar referencia_salvar_criadores referencia_salvar_feed
+referencia_feed referencia_listar referencia_salvar referencia_salvar_anuncios referencia_salvar_criadores referencia_salvar_feed
 referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo
 sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
 '''.split())
@@ -237,7 +237,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.11.0')
+        self.assertEqual(versao, '2.12.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill(self):

@@ -8,7 +8,7 @@ O que o repositório já cumpre e o que só o dono da conta pode fazer. Conferid
 
 | Exigência | Como está |
 |---|---|
-| `plugin.json` válido, nome em minúsculas com hífen | `sofia-estrategista`, versão `2.11.0`; `claude plugin validate --strict --profile directory` passa na pasta do `.zip` |
+| `plugin.json` válido, nome em minúsculas com hífen | `sofia-estrategista`, versão `2.12.0`; `claude plugin validate --strict --profile directory` passa na pasta do `.zip` |
 | Cabeçalhos de skills, comandos e agentes | YAML válido; skills e comandos só com os campos aceitos no envio, e agentes só com os campos que o Claude Code lê (`tests/test_pacote.py`) |
 | Agentes da equipe da Sofia | sem `tools`, com `disallowedTools` (as ferramentas que gravam ficam fora), para alcançar o conector com qualquer prefixo de nome. Nenhum relato de regra "Verified only" sobre esses campos até 23/11 (issue 7024); o plugin já não é elegível ao Verified pelos scripts. Desde a 2.2.0 o mod do interruptor mora no `sofia-painel`, que não vai a diretório |
 | Método do curso | desde a 2.9.0 fica só no conector, depois do login; o `.espelho.json` guarda só a trava dos agentes, e `tests/test_sem_metodo.py` confere que nenhuma peça voltou ao plugin |
