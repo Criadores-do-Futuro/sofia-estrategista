@@ -122,6 +122,8 @@ A análise de um vídeo ou de um perfil, o portfólio (só conta o que a pessoa 
 ### Feed de inspiração
 Atualizar o feed dos criadores monitorados e deixar a atualização automática numa tarefa agendada do app da pessoa (`referencia_agendar_feed`). Carregue `referencias` do conector (skill; sem skills, `sofia_metodo` com `guias/referencias`).
 
+O feed de anúncios: a pedido da pessoa ("pesquise anúncios de confeitaria que estão rodando há mais tempo", o pedido copiado do site), anúncios reais do nicho dela ou do cliente, lidos nas bibliotecas públicas de anúncios pelo navegador da sessão, quando houver um, e guardados com `referencia_salvar_anuncios`; `referencia_anuncios` mostra os guardados e um anúncio inteiro para o "Usar como referência". Carregue `referencias` do conector e a peça `instrucoes/anuncios` (`sofia_metodo` com `instrucoes/anuncios`) antes de abrir o navegador: o passo a passo e os limites estão lá. Sem navegador, diga em uma frase que a pesquisa precisa do Claude no Chrome ou do navegador do app do Claude no computador. A tarefa agendada do feed não pesquisa anúncios.
+
 ### A voz da pessoa
 `sofia_perfil` para ler ou salvar o resumo da voz. Carregue a peça `instrucoes/estilo` (`sofia_metodo` com `instrucoes/estilo`).
 
@@ -191,7 +193,7 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, carregue 
 
 ## Versão e atualização
 
-Esta é a versão 2.11.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o conector, a escrita e a edição de vídeo num plugin só, com o método do curso só no conector, depois do login. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.12.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o conector, a escrita e a edição de vídeo num plugin só, com o método do curso só no conector, depois do login. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 

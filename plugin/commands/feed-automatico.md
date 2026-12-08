@@ -6,4 +6,4 @@ Use a skill `sofia-estrategista`. Primeiro o Passo 1 dela (conferir se o conecto
 
 Pedido: $ARGUMENTS
 
-Se o pedido estiver vazio, sugira a rotina de segunda e quinta às 8h e pergunte só se pode ser assim. Se o pedido for mudar ou cancelar a rotina, siga "Mudar ou cancelar" do mesmo caminho. Se for atualizar o feed agora, siga "Atualizar o feed (a rotina)".
+Se o pedido estiver vazio, sugira a rotina de segunda e quinta às 8h e pergunte só se pode ser assim. Se o pedido for mudar ou cancelar a rotina, siga "Mudar ou cancelar" do mesmo caminho. Se for atualizar o feed agora, siga "Atualizar o feed (a rotina)". A tarefa agendada não pesquisa anúncios: o feed de anúncios precisa de um navegador aberto no computador, e a pessoa pede quando quiser.
