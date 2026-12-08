@@ -1,8 +1,8 @@
 # Pesquisa manual, com prints
 
-> Cópia da peça `pesquisa-manual` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `pesquisa-manual`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `pesquisa-manual` do método (gerada do webapp, método 6b6ea3a45a31). Com o conector ligado, vale a versão de `sofia_metodo` com `pesquisa-manual`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
-Vale quando a conversa não tem busca na web nem conector de pesquisa. Antes, mostre em poucos passos como ligar um conector de busca no app que a pessoa usa, só os passos daquele app. Serviço pago só com o OK dela e com uma estimativa de custo. Se ela não quiser ou não der, a pesquisa segue por prints, e a Sofia guia um passo por vez.
+Vale quando a conversa não tem navegador (o Claude no Chrome ou o do próprio app), nem busca na web, nem conector de pesquisa. Com navegador, a pesquisa vai por ele, como diz `instrucoes/criadores-e-feed` em "Pesquisar pelo navegador", e os prints viram o plano B de cada passo. Antes, mostre em poucos passos como ligar o Claude no Chrome ou um conector de busca no app que a pessoa usa, só os passos daquele app. Serviço pago só com o OK dela e com uma estimativa de custo. Se ela não quiser ou não der, a pesquisa segue por prints, e a Sofia guia um passo por vez.
 
 Diga em uma frase por que vale: "Com os prints, o roteiro usa fato com fonte e as palavras da sua bolha, e nada fica inventado."
 

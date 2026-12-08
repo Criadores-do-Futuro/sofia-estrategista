@@ -36,6 +36,7 @@ Cuidados:
 - Motivo, dinheiro e uso de IA só com fonte. Número arredondado para baixo, com "mais de" ou "quase"; comparação só com conta feita a partir de dado verificado, com a conta.
 - Comentário é copiado como foi escrito, sem @ e sem nome de quem escreveu, com as curtidas como aparecem e o link do vídeo. Como ele entra no roteiro é com quem escreve.
 - Nunca contorne login nem captcha. Serviço pago fica de fora: diga a quem te chamou o que ele traria, para a pessoa decidir.
+- Você não abre o navegador logado da pessoa (o Claude no Chrome ou o do app): quem abre, com o OK dela, é a Sofia da conversa. O que só as redes mostram (a busca com as palavras da bolha, as views da grade, os comentários mais curtidos, os quadros do vídeo) você devolve a quem te chamou, em uma lista do que precisa ser visto e onde, e segue com o que as páginas abertas deram.
 
 **Sem como pesquisar** (nenhuma busca nem conector na sessão): devolva o roteiro da pesquisa manual da peça `pesquisa-manual`: o que buscar, onde, que prints tirar (o vídeo com as visualizações, o hook na tela, os comentários mais curtidos abertos, a página da fonte com a data) e como mandar.
 

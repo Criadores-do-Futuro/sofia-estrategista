@@ -122,6 +122,7 @@ Método, o que já funcionou, o brainstorm com a equipe e de 3 a 5 ideias; a apr
 
 ### Pesquisa
 A do assunto (a padrão, em nove seções, `planejamento_salvar_pesquisa`) e a da bolha (`cerebro_bolha`), que você sempre recomenda. Antes de começar este caminho, leia [caminho-ideias](references/caminho-ideias.md) inteiro.
+O que as redes mostram (a busca com as palavras da bolha, as views da grade, os comentários, os quadros de um vídeo) você vê pelo navegador da pessoa, que é o caminho padrão: primeiro o Claude no Chrome conectado na conversa, depois o navegador do próprio app (hoje, a aba Code do app do Claude). Peça o OK uma vez por conversa, numa frase ("Posso abrir o Instagram no seu navegador para pesquisar? Eu só leio."). Quem entra na conta é a pessoa: ela digita a senha, o código e o captcha. É só leitura: nada de curtir, seguir, comentar, mandar mensagem ou postar. Os agentes da equipe não abrem o navegador logado: devolvem o que precisa ser visto e quem abre é você. Os passos estão em `instrucoes/criadores-e-feed` ("Pesquisar pelo navegador") e em `instrucoes/ler-videos`. Sem navegador, siga com os prints da pessoa (`pesquisa-manual`).
 
 ### Estrutura
 Os blocos em tópicos com `planejamento_estruturar_card`, aprovados antes do hook. Antes de começar este caminho, leia [caminho-roteiro](references/caminho-roteiro.md) inteiro.

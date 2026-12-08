@@ -1,6 +1,6 @@
 # Exemplos Analisados: Storytelling com Pessoa
 
-> Cópia da peça `exemplos-analisados/storytelling-pessoa` do método (gerada do webapp, método 984787cb491c). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/storytelling-pessoa`, que é a mais nova. Não edite à mão: o arquivo é regerado.
+> Cópia da peça `exemplos-analisados/storytelling-pessoa` do método (gerada do webapp, método 6b6ea3a45a31). Com o conector ligado, vale a versão de `sofia_metodo` com `exemplos-analisados/storytelling-pessoa`, que é a mais nova. Não edite à mão: o arquivo é regerado.
 
 ## Exemplo 1: Tommy Hilfiger (O Empresário "Mentiroso")
 
