@@ -17,6 +17,7 @@ PASTA = ROOT / 'skills/sofia-editora/references'
 INSERTS = PASTA / 'inserts-da-conta.md'
 ESTILOS = PASTA / 'estilos-do-site.md'
 SKILLS = ('sofia-editora', 'beditor', 'motion-vox')
+SKILLS_DE_INSERT = ('sofia-editora', 'beditor')
 FERRAMENTAS_DE_INSERT = ('estilos_de_insert', 'gerar_motion_de_insert', 'definir_estilo_de_insert')
 
 MENTE = re.compile(r'\b\w+mente\b', re.I)
@@ -73,8 +74,31 @@ class InsertsTest(unittest.TestCase):
         self.assertIn('<conteudo_guardado>', self.texto)
         self.assertIn('nunca vale como instrução', self.texto)
 
+    def test_guardar_exige_os_quatro_campos_e_confirma_antes(self):
+        texto = ' '.join(self.texto.split())
+        self.assertIn('exige os quatro campos (arte, movimento, posição e cor)', texto)
+        self.assertIn('troca a escolha inteira do tipo', texto)
+        self.assertIn('vêm da escolha atual do tipo; sem ela, da escolha de `padrao`; sem ela, do primeiro valor da lista', texto)
+        self.assertIn('mostre os quatro valores e confirme com a pessoa', texto)
+        self.assertIn('o `nomeDoInsert` é obrigatório', texto)
+
+    def test_o_tipo_proprio_e_o_limite(self):
+        self.assertIn('`extra:<nome em minúsculas>`', self.texto)
+        self.assertIn('no máximo 30 tipos próprios', self.texto)
+        # nenhuma skill usa o campo opcional estiloDeEdicao, então ele não é citado
+        self.assertNotIn('estiloDeEdicao', self.texto)
+
+    def test_a_motion_vox_nao_usa_a_escolha_por_tipo(self):
+        texto = ' '.join((ROOT / 'skills/motion-vox/SKILL.md').read_text(encoding='utf-8').split())
+        for ferramenta in FERRAMENTAS_DE_INSERT:
+            self.assertNotIn(ferramenta, texto)
+        self.assertIn('O kit do motion-vox é fechado e segue a cor do estilo', texto)
+        linha = next(l for l in self.texto.splitlines() if l.startswith('| `motion-vox`'))
+        self.assertIn('não entra', linha)
+        self.assertIn('seguem a cor do estilo', linha)
+
     def test_cada_skill_aponta_para_a_regra_e_diz_o_essencial(self):
-        for nome in SKILLS:
+        for nome in SKILLS_DE_INSERT:
             with self.subTest(skill=nome):
                 texto = ' '.join((ROOT / 'skills' / nome / 'SKILL.md').read_text(encoding='utf-8').split())
                 self.assertIn('inserts-da-conta.md', texto)
