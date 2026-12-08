@@ -1,0 +1,310 @@
+{
+  "sobre": "Os estilos que a Sofia edita, da página /estilos/edicao/<id> do site do curso. É a lista única dos ids: o site confere, num teste, que os ids, a skill, os comandos e os controles de arte batem com este arquivo dentro do pacote do kit. O que cada valor de arte vira em cada skill está em estilos-do-site.md, ao lado.",
+  "versao": 1,
+  "estilos": [
+    {
+      "id": "tela-dividida",
+      "nome": "Tela dividida",
+      "skill": "beditor",
+      "referencia": "skills/beditor/referencias/tela-dividida.md",
+      "comandos": [],
+      "arte": [
+        {
+          "id": "cor",
+          "rotulo": "Cor do hook",
+          "tipo": "cor"
+        },
+        {
+          "id": "divisao",
+          "rotulo": "Quanto da tela o apoio ocupa",
+          "tipo": "escolha",
+          "opcoes": [
+            "36",
+            "40",
+            "44",
+            "46"
+          ]
+        },
+        {
+          "id": "juncao",
+          "rotulo": "Junção dos dois vídeos",
+          "tipo": "escolha",
+          "opcoes": [
+            "seca",
+            "suave"
+          ]
+        },
+        {
+          "id": "legenda",
+          "rotulo": "Estilo da legenda",
+          "tipo": "escolha",
+          "opcoes": [
+            "sombra",
+            "tarja"
+          ]
+        },
+        {
+          "id": "tamanho",
+          "rotulo": "Tamanho do lettering do hook",
+          "tipo": "escolha",
+          "opcoes": [
+            "pequeno",
+            "medio",
+            "grande"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analise",
+      "nome": "Análise",
+      "skill": "beditor",
+      "referencia": "skills/beditor/referencias/formato-analise.md",
+      "comandos": [
+        "editar-analise"
+      ],
+      "arte": [
+        {
+          "id": "registro",
+          "rotulo": "Jeito das letras",
+          "tipo": "escolha",
+          "opcoes": [
+            "minusculo",
+            "explicativo"
+          ]
+        },
+        {
+          "id": "prova",
+          "rotulo": "Como a prova entra",
+          "tipo": "escolha",
+          "opcoes": [
+            "sofia",
+            "janela",
+            "maximo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dinamismo",
+      "nome": "Dinamismo",
+      "skill": "sofia-editora",
+      "referencia": "skills/beditor/referencias/formatos.md",
+      "comandos": [
+        "editar"
+      ],
+      "arte": [
+        {
+          "id": "legenda",
+          "rotulo": "Estilo da legenda",
+          "tipo": "escolha",
+          "opcoes": [
+            "grande",
+            "sombra",
+            "tarja"
+          ]
+        },
+        {
+          "id": "cor",
+          "rotulo": "Cor de destaque do hook",
+          "tipo": "cor"
+        },
+        {
+          "id": "tamanho",
+          "rotulo": "Tamanho do lettering do hook",
+          "tipo": "escolha",
+          "opcoes": [
+            "pequeno",
+            "medio",
+            "grande"
+          ]
+        },
+        {
+          "id": "zoom",
+          "rotulo": "Zoom",
+          "tipo": "escolha",
+          "opcoes": [
+            "enfase",
+            "sem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motion-editorial",
+      "nome": "Motion editorial",
+      "skill": "motion-vox",
+      "referencia": "skills/motion-vox/SKILL.md",
+      "comandos": [],
+      "arte": [
+        {
+          "id": "cor",
+          "rotulo": "Cor do marca-texto e do destaque",
+          "tipo": "cor"
+        },
+        {
+          "id": "densidade",
+          "rotulo": "Quanto do clipe tem motion",
+          "tipo": "escolha",
+          "opcoes": [
+            "pouco",
+            "padrao",
+            "mais"
+          ]
+        },
+        {
+          "id": "legenda",
+          "rotulo": "Legenda queimada",
+          "tipo": "escolha",
+          "opcoes": [
+            "sim",
+            "nao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colagem",
+      "nome": "Colagem de papel",
+      "skill": "beditor",
+      "referencia": "skills/beditor/referencias/collage-broll.md",
+      "comandos": [],
+      "arte": [
+        {
+          "id": "papel",
+          "rotulo": "Cor do papel",
+          "tipo": "cor"
+        },
+        {
+          "id": "pecas",
+          "rotulo": "Quantas peças",
+          "tipo": "escolha",
+          "opcoes": [
+            "poucas",
+            "medias",
+            "muitas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motion-narrativo",
+      "nome": "Motion narrativo",
+      "skill": "beditor",
+      "referencia": "skills/beditor/referencias/direcao-de-motion.md",
+      "comandos": [
+        "dirigir",
+        "cortar",
+        "motion-graficos",
+        "finalizar"
+      ],
+      "arte": [
+        {
+          "id": "motion",
+          "rotulo": "Jeito do motion",
+          "tipo": "escolha",
+          "opcoes": [
+            "colagem",
+            "revista",
+            "app"
+          ]
+        },
+        {
+          "id": "cor",
+          "rotulo": "Cor de destaque",
+          "tipo": "cor"
+        },
+        {
+          "id": "legenda",
+          "rotulo": "Estilo da legenda",
+          "tipo": "escolha",
+          "opcoes": [
+            "tarja",
+            "sombra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-legenda",
+      "nome": "Só legenda",
+      "skill": "beditor",
+      "referencia": "skills/beditor/SKILL.md",
+      "comandos": [],
+      "arte": [
+        {
+          "id": "legenda",
+          "rotulo": "Estilo da legenda",
+          "tipo": "escolha",
+          "opcoes": [
+            "sombra",
+            "tarja",
+            "grande"
+          ]
+        },
+        {
+          "id": "fonte",
+          "rotulo": "Fonte da legenda",
+          "tipo": "escolha",
+          "opcoes": [
+            "pesada",
+            "redonda",
+            "serifa"
+          ]
+        },
+        {
+          "id": "posicao",
+          "rotulo": "Posição da legenda",
+          "tipo": "escolha",
+          "opcoes": [
+            "boca",
+            "meio",
+            "alto"
+          ]
+        },
+        {
+          "id": "palavras",
+          "rotulo": "Palavras por vez",
+          "tipo": "escolha",
+          "opcoes": [
+            "uma",
+            "quatro",
+            "frase"
+          ]
+        },
+        {
+          "id": "cor",
+          "rotulo": "Cor da palavra em destaque",
+          "tipo": "cor"
+        }
+      ]
+    },
+    {
+      "id": "do-jeito-da-referencia",
+      "nome": "Do jeito da referência",
+      "skill": "sofia-editora",
+      "referencia": "skills/sofia-editora/references/aprender-edicao.md",
+      "comandos": [
+        "aprender-edicao",
+        "editar"
+      ],
+      "arte": [
+        {
+          "id": "seguir",
+          "rotulo": "O que seguir da referência",
+          "tipo": "escolha",
+          "opcoes": [
+            "tudo",
+            "ritmo",
+            "texto"
+          ]
+        },
+        {
+          "id": "cor",
+          "rotulo": "Cor da sua marca",
+          "tipo": "cor"
+        }
+      ]
+    }
+  ]
+}

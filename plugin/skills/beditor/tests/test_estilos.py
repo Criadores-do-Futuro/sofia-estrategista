@@ -67,6 +67,20 @@ class TestEstilos(unittest.TestCase):
         chaves = [set(e["tokens"]) for e in estilos.MOTION.values()]
         self.assertTrue(all(k == chaves[0] for k in chaves))
 
+    def test_hook_colorido_sem_barra_leva_sombra_de_duas_camadas(self):
+        # o site aceita a cor do texto contra uma sombra escura em volta da letra,
+        # entao todo hook sem barra desenha contato duro (>= 0,8) mais halo largo
+        for nome, h in estilos.HOOK.items():
+            if h["barra_normal"] or h["barra_destaque"]:
+                continue
+            camadas = h["sombra"]
+            self.assertIsInstance(camadas, list, nome)
+            self.assertGreaterEqual(len(camadas), 2, nome)
+            contato = min(camadas, key=lambda c: c[1])
+            halo = max(camadas, key=lambda c: c[1])
+            self.assertGreaterEqual(contato[2], 0.8, nome)
+            self.assertLess(contato[1], halo[1], nome)
+
     def test_acabamento_de_estilo_desconhecido_cai_no_padrao(self):
         self.assertEqual(estilos.acabamento("inexistente"),
                          estilos.acabamento(estilos.PADRAO["motion"]))

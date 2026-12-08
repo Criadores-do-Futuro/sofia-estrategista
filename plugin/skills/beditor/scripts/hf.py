@@ -52,6 +52,9 @@ FUNDO = SUPERFICIE = TEXTO = TEXTO_2 = ""
 CARTAO = JANELA = JANELA_BARRA = BORDA = CENTRO = HALO = SOMBRA_TEXTO = ""
 CARTAO_VIVO = CARTAO_FRACO = PAINEL = CROMO = BOLHA = BOLHA_EU = ""
 SOMBRA_CAMADA = ""
+# camada de contato do texto: curta, dura e com pelo menos 80% de preto, igual em
+# todo estilo (a camada larga e a SOMBRA_TEXTO do estilo, que muda de um para outro).
+CONTATO_TEXTO = "rgba(0,0,0,0.85)"
 AMBAR = CIANO = DESTAQUE = ACIDO = NEGADO = NEON = NEON_2 = ""
 FONTE_TITULO = FONTE_LEITURA = FONTE_MONO = ""
 ESTILO_ATUAL = None
@@ -175,7 +178,7 @@ CSS_TIPOGRAFIA = f"""
   .matte-box {{ overflow:hidden; display:block; margin:4px 0; }}
   .matte-text {{ font-family:{FONTE_TITULO}; font-size:92px; line-height:1.05;
     letter-spacing:-0.02em; text-transform:uppercase; display:block; color:{TEXTO};
-    text-shadow:0 4px 22px {SOMBRA_TEXTO}; position:relative; }}
+    text-shadow:0 2px 5px {CONTATO_TEXTO}, 0 4px 22px {SOMBRA_TEXTO}; position:relative; }}
   .matte-text.riscado {{ color:{TEXTO_2}; }}
   .risco {{ position:absolute; left:-2%; top:52%; height:7px; width:0;
     background:{NEGADO}; border-radius:4px; box-shadow:0 0 18px {NEGADO}; }}
@@ -427,7 +430,7 @@ def _galaxia(p, W=1080, H=1920):
         box-shadow:0 0 16px {DESTAQUE}, 0 0 46px rgba(245,238,56,0.55); }}
       .rotulo {{ font-family:{FONTE_MONO}; font-size:38px; font-weight:500;
         letter-spacing:0.16em; text-transform:uppercase; color:{TEXTO};
-        text-shadow:0 2px 16px {SOMBRA_TEXTO}; white-space:nowrap; }}
+        text-shadow:0 2px 4px {CONTATO_TEXTO}, 0 2px 16px {SOMBRA_TEXTO}; white-space:nowrap; }}
       .nave {{ position:absolute; left:0; top:0; width:22px; height:22px;
         margin:-11px 0 0 -11px; border-radius:50%; background:#FFFFFF;
         box-shadow:0 0 22px #FFFFFF, 0 0 70px {NEON}, 0 0 120px {NEON}; }}

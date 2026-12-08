@@ -63,6 +63,14 @@ O canvas padrão é 9:16 para Reel/Short; preserve outra proporção quando pedi
 ou quando a tarefa for somente legendar a fonte. Não acrescente música, efeitos,
 B-roll, cor ou geração a um pedido que só autoriza corte ou legenda.
 
+**Pedido colado do site.** Uma mensagem com `estilo de edição "<Nome>" (<id>)`
+veio da página "Estilos que a Sofia edita" do site. Siga
+[estilos-do-site.md](../sofia-editora/references/estilos-do-site.md): o id
+(`tela-dividida`, `analise`, `colagem`, `motion-narrativo`, `so-legenda`) diz a
+linha da tabela acima e a referência; os valores de "A arte que escolhi" viram as
+opções reais da skill sem nova pergunta, e o que não for opção do estilo fica de
+fora, com aviso. Pergunte só o que falta de verdade, como o arquivo do vídeo.
+
 Estilo visual e formato são escolhas distintas: `collage-broll` pode ilustrar um
 trecho de `analise`, motion ou tela dividida, sem trocar o formato inteiro. É uma
 opção explícita, não o B-roll padrão de todo vídeo nem um acréscimo automático
