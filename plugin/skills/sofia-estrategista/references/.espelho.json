@@ -21,6 +21,7 @@
     "cerebro_habilidade_evoluir",
     "cerebro_habilidade_ligar",
     "cerebro_preferencia",
+    "definir_estilo_de_insert",
     "definir_onde_usa",
     "marcar_etapa",
     "perfil_definir_alvo",

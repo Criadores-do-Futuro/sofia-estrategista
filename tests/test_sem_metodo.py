@@ -76,7 +76,8 @@ skills/sofia-editora/references/formatos-sofia.md
 # O que pode ficar em cada pasta references/ das skills da Sofia.
 PERMITIDOS = {
     'sofia-estrategista': {'.espelho.json', 'indice.md', 'interruptor.md', 'primeiro-uso.md', 'sem-conector.md'},
-    'sofia-editora': {'aprender-edicao.md', 'editores.md', 'estilo.md', 'motion.md', 'estilos-do-site.md', 'estilos-do-site.json'},
+    'sofia-editora': {'aprender-edicao.md', 'editores.md', 'estilo.md', 'motion.md', 'estilos-do-site.md', 'estilos-do-site.json',
+                      'inserts-da-conta.md'},
     'sofia-vendas': set(),
 }
 

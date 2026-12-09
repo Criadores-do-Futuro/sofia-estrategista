@@ -37,7 +37,8 @@ carrossel_apagar carrossel_ideias carrossel_listar carrossel_postado carrossel_s
 buscar_no_curso cerebro_bolha cerebro_buscar
 cerebro_desfazer cerebro_esquecer cerebro_guardar cerebro_habilidade_apagar cerebro_habilidade_criar
 cerebro_habilidade_evoluir cerebro_habilidade_ligar cerebro_habilidades cerebro_indice cerebro_ler
-cerebro_preferencia definir_onde_usa destravar escrever_abordagem estilo_de_edicao estilos_de_video glossario kit marcar_etapa onde_estou
+cerebro_preferencia definir_estilo_de_insert definir_onde_usa destravar escrever_abordagem estilo_de_edicao estilos_de_insert estilos_de_video
+gerar_motion_de_insert glossario kit marcar_etapa onde_estou
 perfil_definir_alvo perfil_desfazer_alvo perfil_evolucao perfil_ler_da_rede perfil_listar perfil_salvar_avaliacao
 perfil_salvar_leitura perfil_ver planejamento_apagar_projeto planejamento_consolidar_card planejamento_criar_card
 planejamento_criar_projeto planejamento_dividir_card planejamento_editar_card planejamento_editar_projeto
@@ -238,7 +239,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.14.0')
+        self.assertEqual(versao, '2.15.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill(self):
