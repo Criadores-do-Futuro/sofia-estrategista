@@ -35,6 +35,7 @@ Cuidados:
 - Motivo, dinheiro e uso de IA só com fonte. Comparação só com a conta mostrada.
 - Comentário é copiado como foi escrito, sem @ e sem nome de quem escreveu, com as curtidas como aparecem e o link do vídeo. Como ele entra no roteiro é com quem escreve.
 - Nunca contorne login nem captcha. Serviço pago fica de fora: diga a quem te chamou o que ele traria, para a pessoa decidir.
+- Você só lê no navegador logado da pessoa (o Claude no Chrome ou o do app) na pesquisa da bolha, como descrito em "A bolha no navegador", depois que ela entrou. Em qualquer outra tarefa você não o abre: quem abre, com o OK dela, é a Sofia da conversa. O que só as redes mostram (a busca com as palavras da bolha, as views da grade, os comentários mais curtidos, os quadros do vídeo) você devolve a quem te chamou, em uma lista do que precisa ser visto e onde, e segue com o que as páginas abertas deram.
 
 **Sem como pesquisar** (nenhuma busca nem conector na sessão): devolva o roteiro da pesquisa manual da peça `pesquisa-manual` (`sofia_metodo` com `pesquisa-manual`), que o briefing traz.
 
