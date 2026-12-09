@@ -29,6 +29,13 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.16.0: os 18 modelos de carrossel
+
+- **O que mudou.** O carrossel ganha 18 modelos aprovados: seis estilos (cola, passo a passo, lista, história, opinião contrária e photo dump), com três modelos cada, chamados pelo código (C1 a C3, P1 a P3, L1 a L3, H1 a H3, OC1 a OC3 e D1 a D3). Cada modelo traz o visual, as cores e um exemplo. A Sofia propõe cada ideia já com o código de um modelo e salva o código no `modelo` do `carrossel_salvar`.
+- **As fotos.** Os modelos com foto pedem uma foto por lâmina, que a pessoa põe no estúdio de carrosséis do site, no "Pôr foto" de cada lâmina. A Sofia avisa as lâminas que ainda estão sem foto. O photo dump leva pouco texto e uma sugestão de música.
+- **O aprendizado por modelo.** A nota do carrossel postado leva o modelo. O resumo "Carrosséis: o que já aprendemos" mostra, por modelo, o que rendeu mais no perfil, e a Sofia escolhe o próximo modelo por ele.
+- **Sem ferramenta nova.** O passo a passo continua no guia `carrosseis` do conector. A trava dos agentes e a conta de ferramentas ficam como na 2.15.0.
+
 ## Versão 2.15.1: a pesquisa pelo navegador da pessoa
 
 - **O que mudou.** Para pesquisar e para ler um vídeo, a Sofia passa a usar primeiro o navegador da própria pessoa (o Claude no Chrome ou o do app), com o OK dela uma vez por conversa. Quem entra na conta é a pessoa, digitando a senha e o código; a Sofia só lê. O passo a passo vem do conector, nas peças `instrucoes/criadores-e-feed` e `instrucoes/ler-videos`.
