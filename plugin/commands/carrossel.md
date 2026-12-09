@@ -6,4 +6,4 @@ Use a skill `sofia-estrategista`, no caminho "Carrossel". Carregue `carrosseis` 
 
 Pedido: $ARGUMENTS
 
-Se o pedido estiver vazio, pergunte em uma frase de qual perfil é o carrossel e proponha de 3 a 5 ideias que já estão no perfil, cada uma com o estilo e uma capa possível. Se o pedido for registrar um carrossel que já saiu, vá direto ao `carrossel_postado`.
+Se o pedido estiver vazio, pergunte em uma frase de qual perfil é o carrossel e proponha de 3 a 5 ideias que já estão no perfil, cada uma com um dos 18 modelos aprovados (o código, como P1 ou OC2, que `carrossel_ideias` lista; o resumo "Por modelo" do cérebro diz qual rende mais no perfil) e uma capa possível. O código vai no `modelo` do `carrossel_salvar`; as fotos a pessoa põe no estúdio do site, no "Pôr foto" de cada lâmina. Se o pedido for registrar um carrossel que já saiu, vá direto ao `carrossel_postado`.
