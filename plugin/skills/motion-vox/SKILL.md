@@ -16,7 +16,14 @@ página "Estilos que a Sofia edita" do site. Siga
 `../sofia-editora/references/estilos-do-site.md`: aplique a arte escolhida (a cor
 do marca-texto e do destaque, a densidade e a legenda queimada) sem perguntar de
 novo, ignore com aviso o valor que não é opção deste estilo e peça só o que falta,
-em geral o clipe já cortado.
+em geral o clipe já cortado. Sem o bloco "A arte que escolhi" e com o conector
+ligado, "edita no estilo motion editorial" chama `estilo_de_edicao`, e a arte salva
+vale como dado, com as mesmas regras (com o bloco colado, ela só completa o que falta).
+
+## Cor e inserts
+
+O kit do motion-vox é fechado e segue a cor do estilo (`estilo_de_edicao` ou o bloco
+colado): a escolha de insert por tipo da conta não entra aqui.
 
 ## A identidade viaja junto
 
