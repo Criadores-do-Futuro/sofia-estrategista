@@ -29,6 +29,13 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.15.1: a pesquisa pelo navegador da pessoa
+
+- **O que mudou.** Para pesquisar e para ler um vídeo, a Sofia passa a usar primeiro o navegador da própria pessoa (o Claude no Chrome ou o do app), com o OK dela uma vez por conversa. Quem entra na conta é a pessoa, digitando a senha e o código; a Sofia só lê. O passo a passo vem do conector, nas peças `instrucoes/criadores-e-feed` e `instrucoes/ler-videos`.
+- **Os agentes da equipe.** O pesquisador só lê no navegador logado na pesquisa da bolha, depois que a pessoa avisou que entrou. Nas outras tarefas, quem abre o navegador é a Sofia da conversa, e o que só as redes mostram volta para ela como uma lista do que precisa ser visto.
+- **A tarefa agendada do feed.** Continua sem login: lê só páginas públicas e comandos sem login, e deixa a leitura completa para quando a pessoa usa o vídeo.
+- **Sem mudança nas ferramentas.** A trava dos agentes e a conta de ferramentas ficam como na 2.15.0.
+
 ## Versão 2.15.0: a arte salva e os inserts da conta
 
 - **O que mudou.** Até a 2.14.0, quem pedia "edita no estilo X" sem colar nada perdia a arte que salvou na página do estilo, e as escolhas de insert por tipo nunca chegavam à edição. Agora a Sofia consulta o conector. Sem conector, nada muda.
