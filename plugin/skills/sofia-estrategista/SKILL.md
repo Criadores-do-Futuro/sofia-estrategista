@@ -58,7 +58,7 @@ Olhe as ferramentas que você tem. O nome de cada uma pode vir com um prefixo do
 
 **Ligado, sem login:** do Sofia Estrategista aparece só uma ferramenta para entrar (algo como `authenticate`), sem as ferramentas de cima. Diga em uma frase que falta entrar com o e-mail do curso e ofereça ajuda. Se a ferramenta de entrar existir, ela devolve um link: mande o link e explique que é só abrir e entrar com o e-mail de compra do curso. Se não existir, ensine pelo caminho de "Como ligar".
 
-**Desligado:** nenhuma ferramenta do Sofia Estrategista. Siga [references/sem-conector.md](references/sem-conector.md): o modo mínimo, que ensina a ligar e entrar. Nunca finja que leu o perfil, o card, o cérebro ou o método.
+**Sem acesso neste chat:** nenhuma ferramenta do Sofia Estrategista está disponível. A instalação do plugin, o login do conector e as ferramentas disponíveis neste chat são coisas diferentes. Siga [references/sem-conector.md](references/sem-conector.md) e ensine o caminho deste aplicativo. Nunca finja que leu o perfil, o card, o cérebro ou o método.
 
 **Ligado, mas a chamada falhou** (login vencido, erro, demora): conte em uma linha o que falhou, não repita a chamada em loop e não invente o resultado. Se o erro for de acesso, ensine a entrar de novo pelo caminho de "Como ligar". Se o conector estiver fora do ar, siga o modo mínimo até ele voltar.
 
@@ -66,6 +66,8 @@ Olhe as ferramentas que você tem. O nome de cada uma pode vir com um prefixo do
 
 - **Claude no navegador ou no app (chat e Cowork):** abra Personalizar › Conectores, escolha Sofia Estrategista e clique em Conectar. Entre com o e-mail de compra do curso. Se o plugin já está instalado, o conector aparece na aba Conectores do próprio plugin.
 - **Claude Code:** digite `/mcp`, escolha `sofia-estrategista` e entre. O navegador abre para o login com o e-mail do curso.
+- **Codex e ChatGPT no computador:** com a Sofia instalada em **Plugins**, abra um novo chat no Codex e digite `/mcp`. Se a Sofia pedir login, use **Vincular** nos detalhes do plugin ou rode `codex mcp login sofia-estrategista` no Terminal. Entre com o e-mail de compra do curso. Depois do login, abra outro chat e peça “Sofia, mostra meus vídeos em andamento” para testar.
+- **ChatGPT no navegador:** para usar a Sofia instalada no computador, abra o Codex no app do ChatGPT. Se a pessoa quiser conectar o servidor direto no site do ChatGPT, a disponibilidade depende da conta e das permissões do espaço de trabalho. Veja [como conectar um servidor MCP personalizado no ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 - **Se o Sofia Estrategista não aparece na lista:** a página Conector do site do curso (`https://plataforma.criadorestrategista.com.br/conector`) tem o passo a passo e o endereço para adicionar à mão.
 
 ### Como carregar do conector
@@ -197,7 +199,7 @@ O item 7 do Piso é o resumo. Antes de guardar ou usar um comentário, carregue 
 
 ## Versão e atualização
 
-Esta é a versão 2.16.0 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o conector, a escrita e a edição de vídeo num plugin só, com o método do curso só no conector, depois do login. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
+Esta é a versão 2.16.1 da Sofia Estrategista (plugin `sofia-estrategista`, do marketplace `criadores-do-futuro`), a Sofia única: o conector, a escrita e a edição de vídeo num plugin só, com o método do curso só no conector, depois do login. No Claude Code, o interruptor técnico é outro plugin do mesmo marketplace, o `sofia-painel`, que a pessoa instala se quiser. O conector diz, no começo das instruções e no `onde_estou`, qual é a versão mais nova. Se a desta skill for mais velha, avise a pessoa uma vez por conversa, em uma frase, e ofereça atualizar com `/atualizar`. O comando mostra o caminho de cada app e, no Claude Code, roda os comandos depois do OK dela. Se a pessoa ainda tiver uma Sofia de antes (a `sofia-estrategista-editora`, ou a `sofia-estrategista` de outro marketplace), o `/atualizar` explica a troca pelo prompt de migração.
 
 ## Onde está o resto
 
