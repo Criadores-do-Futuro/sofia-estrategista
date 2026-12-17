@@ -68,5 +68,35 @@ class TestCamaAbreEspacoParaAVoz(unittest.TestCase):
         self.assertLess(com_voz, sem_voz - 2)
 
 
+class TestFaixaDaBiblioteca(unittest.TestCase):
+    def test_expressao_do_ganho_rampa_so_onde_a_cama_muda(self):
+        movs = [{"ateS": 2.0, "cama": "mantem"}, {"ateS": 4.0, "cama": "mantem"},
+                {"ateS": 6.0, "cama": "some"}]
+        self.assertEqual(trilha.expressao_do_ganho(movs), "1.000+(-1.000)*clip((t-3.750)/0.5,0,1)")
+        self.assertEqual(trilha.expressao_do_ganho([]), "1")
+
+    def test_faixa_curta_repete_ate_o_fim_e_some_onde_o_guia_manda(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as t:
+            faixa, saida = Path(t) / "faixa.mp3", Path(t) / "cama.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=f=220:d=1",
+                            str(faixa)], check=True)
+            trilha.da_biblioteca(faixa, [{"ateS": 2.0, "cama": "mantem"},
+                                         {"ateS": 5.0, "cama": "some"}], 5.0, saida)
+            with wave.open(str(saida)) as w:
+                self.assertEqual((w.getnchannels(), w.getframerate()), (2, 48000))
+                self.assertAlmostEqual(w.getnframes() / w.getframerate(), 5.0, places=1)
+            tocando = _rms_db("-ss", "1.2", "-t", "0.5", "-i", str(saida))
+            sumiu = _rms_db("-ss", "3.0", "-t", "0.5", "-i", str(saida))
+        self.assertGreater(tocando, -30)
+        self.assertLess(sumiu, tocando - 40)
+
+    def test_faixa_que_nao_existe_para_com_o_caminho(self):
+        with tempfile.TemporaryDirectory() as t:
+            with self.assertRaises(SystemExit) as erro:
+                trilha.da_biblioteca(Path(t) / "nada.mp3", [], 2.0, Path(t) / "c.wav")
+        self.assertIn("nada.mp3", str(erro.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

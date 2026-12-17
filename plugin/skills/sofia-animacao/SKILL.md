@@ -1,18 +1,20 @@
 ---
 name: sofia-animacao
-description: A Sofia como animadora. Faz um vídeo curto de desenho animado do zero (história animada, cena de personagens, desenho para Reels, TikTok ou YouTube) com traço a pincel, sombra de cel, luz única de cena, fundos pintados, atuação em dois e trilha com efeitos sintetizados, entregue em MP4 com som. Use quando a pessoa pedir para gerar ou animar uma história, um desenho animado, uma animação com personagens, um curta animado, ou para refazer, alongar ou corrigir um desses. Pergunta a premissa antes de desenhar e nunca copia personagem ou cena de filme. Não use para motion graphics sobre um vídeo gravado (skills motion-vox e beditor) nem para editar gravação (skill sofia-editora).
+description: A Sofia como animadora. Faz um vídeo curto de desenho animado do zero (história animada, cena de personagens, desenho para Reels, TikTok ou YouTube) com traço a pincel, sombra de cel, luz única de cena, fundos pintados, atuação em dois, música pronta da biblioteca do site e efeitos no ponto certo, entregue em MP4 com som e com o link do painel do som, onde a pessoa troca a música, os efeitos e a voz. Use quando a pessoa pedir para gerar ou animar uma história, um desenho animado, uma animação com personagens, um curta animado, ou para refazer, alongar ou corrigir um desses. Pergunta a premissa antes de desenhar e nunca copia personagem ou cena de filme. Não use para motion graphics sobre um vídeo gravado (skills motion-vox e beditor) nem para editar gravação (skill sofia-editora).
 ---
 
 # Sofia Animadora
 
 Faz um curta de desenho animado a partir de uma ideia, inteiro em código: cada quadro é desenhado em Canvas a
-partir do tempo `t`, renderizado pelo motion da Sofia (`plugin/motion`) e juntado com um som gerado por fórmula.
+partir do tempo `t`, renderizado pelo motion da Sofia (`plugin/motion`) e juntado com a música e os efeitos da
+biblioteca de sons do site, mais o foley do personagem feito por fórmula.
 O resultado tem cara de longa-metragem de animação desenhado à mão: contorno de pincel que engrossa do lado da
 sombra, cores chapadas com sombra e brilho recortados, céu e cenário pintados com pinceladas, e personagens que
 atuam com intenção.
 
-Tudo o que a skill usa é próprio do plugin: o motor (`motor/motor.js`), os scripts e o sintetizador
-(`som/sintetizador.py`). Os personagens, objetos e cenários de cada filme são criados para ele.
+O desenho é todo do plugin: o motor (`motor/motor.js`), os scripts e o sintetizador do foley
+(`som/sintetizador.py`). Os personagens, objetos e cenários de cada filme são criados para ele. A música e os
+efeitos vêm da biblioteca de sons do site, com licença aberta, pelo conector (guia `som`).
 
 ## O que precisa na máquina
 
@@ -21,7 +23,8 @@ Tudo o que a skill usa é próprio do plugin: o motor (`motor/motor.js`), os scr
 | Node.js e `npm ci --prefix motion` (na pasta do plugin) | prévia, quadros de teste e render | nada roda |
 | Google Chrome (ou `CHROME_PATH`) | o navegador que desenha os quadros | nada roda |
 | `ffmpeg` | MP4, folha de contato e junção do som | sai sem vídeo |
-| `python3` com `numpy` | o som | sai mudo |
+| `python3` com `numpy` | o foley do personagem | sai sem foley |
+| O conector Sofia Estrategista | a música, os efeitos e o painel do som | sai só com o foley |
 
 As pastas abaixo são relativas à pasta do plugin (`${CLAUDE_PLUGIN_ROOT}` no Claude Code). Os arquivos de
 trabalho grandes (projeto, quadros, MP4) vão para uma pasta da pessoa, fora do plugin.
@@ -50,8 +53,9 @@ Escreva para a pessoa, curto, antes do código:
 - **Título** e a **premissa** em uma frase.
 - **Os planos**, com início e fim em segundos: o que se vê, a ação, a câmera (aberto, médio, close; parada,
   aproximando, acompanhando). De 3 a 6 planos em 10 s.
-- **Os tempos-chave** (`CUE`): o instante de cada gesto, olhar, toque e corte. A música e os efeitos se
-  prendem a eles.
+- **Os tempos-chave** (`CUE`): o instante de cada gesto, olhar, toque e corte. A música, os efeitos e o foley
+  se prendem a eles.
+- **O clima da música**: o que o filme quer provocar (alegria, encanto, saudade, tensão, humor).
 - **A luz**: de onde vem e de que cor. Uma luz só no filme inteiro.
 - **A paleta**: base, sombra e brilho de cada material (pele, cabelo, roupa, objeto principal, céu).
 
@@ -90,11 +94,23 @@ quadros ficam fora do projeto, porque qualquer arquivo dentro dele muda o regist
 
 ## Passo 6. O som
 
-Escreva o `som.py` do projeto com o sintetizador (`referencias/som.md`) e gere:
+Leia `referencias/som.md`. A pasta do filme (`<fora>`, a mesma do MP4) guarda `som/`, o MP4 e o `mudo.mp4`: é a
+pasta que a pessoa abre no painel do som.
+
+1. **A trilha.** Com o conector, leia o guia `som` (a skill `som` do conector, ou `sofia_metodo` com
+   `guias/som`), uma vez por conversa. `som_buscar` com o clima traz as faixas; com `o_que: "efeito"`, os
+   efeitos. Marque cada efeito num `CUE`. `som_salvar_video` guarda a receita (com `pasta: "<fora>"` e
+   `arquivos.video: "<filme>.mp4"`) e devolve o link do painel, a linha de crédito da música e os comandos.
+   Rode os comandos na pasta do filme: o `mixar.mjs` grava `som/trilha.wav` no computador da pessoa, de graça.
+2. **O foley.** Escreva o `som.py` do projeto só com o som do personagem e do lugar, sem música, e gere:
 
 ```sh
-SOFIA_SOM=skills/sofia-animacao/som python3 -I <projeto>/som.py <pasta>/som.wav
+SOFIA_SOM=skills/sofia-animacao/som python3 -I <projeto>/som.py <fora>/som/foley.wav
 ```
+
+Música feita por código não entra: soa artificial, e o dono do curso não aprova. Sem o conector, o filme sai com o
+foley e sem música, e a Sofia diz numa frase que a música da biblioteca e o painel do som chegam com o conector
+ligado (skill `/conectar`).
 
 ## Passo 7. Prévia, revisão e render
 
@@ -102,20 +118,31 @@ SOFIA_SOM=skills/sofia-animacao/som python3 -I <projeto>/som.py <pasta>/som.wav
 node motion/bin/motion.mjs preview --projeto <projeto>
 node motion/bin/motion.mjs approve --projeto <projeto> --registro <fora>/revisao.json
 node motion/bin/motion.mjs render  --projeto <projeto> --registro <fora>/revisao.json --saida <fora>/mudo.mp4
-node skills/sofia-animacao/scripts/juntar.mjs --video <fora>/mudo.mp4 --som <fora>/som.wav --saida <fora>/<filme>.mp4
+node skills/sofia-animacao/scripts/juntar.mjs --video <fora>/mudo.mp4 --som <fora>/som/trilha.wav --foley <fora>/som/foley.wav --saida <fora>/<filme>.mp4
 ```
 
 A prévia é para a pessoa assistir no navegador. Registre a revisão (`approve`) depois que ela viu e aprovou,
 ou quando ela pediu para seguir sem paradas; diga qual dos dois foi. O render leva uns 20 s por segundo de
-filme em 1080p (um curta de 12 s, uns 4 min): rode em segundo plano e avise. O `juntar` normaliza a altura do
-som para -14 LUFS, o padrão das redes.
+filme em 1080p (um curta de 12 s, uns 4 min): rode em segundo plano e avise. O `juntar` põe o foley por baixo da
+trilha e normaliza a altura do som para -14 LUFS, o padrão das redes. Sem o conector, passe o foley no `--som`, sem
+`--foley`.
 
 ## Passo 8. Entregar
 
-Mande o MP4 final. Diga em poucas linhas o que foi escolhido pela pessoa e o que a Sofia escolheu por ela
-(título, cores, desenho dos personagens), para ela pedir troca. Apague o que foi só de passagem (quadros de
-teste, `mudo.mp4`, `som.wav`) e diga em uma linha quanto espaço voltou. O projeto fica: é o que permite alongar
-ou corrigir o filme depois.
+Mande o MP4 final e o link do painel do som, com esta linha: "Se quiser trocar a música, os efeitos ou a voz, abra
+aqui, escolha a pasta do vídeo e ouça na hora." Mande também a linha de crédito da música para a descrição do post.
+Diga em poucas linhas o que foi escolhido pela pessoa e o que a Sofia escolheu por ela (título, cores, desenho dos
+personagens, música), para ela pedir troca. Apague só os quadros de teste e diga em uma linha quanto espaço voltou.
+O projeto e a pasta do filme ficam: o projeto permite alongar ou corrigir o filme, e a pasta (o MP4, o `mudo.mp4` e
+`som/`) é a que o painel e a troca do som usam.
+
+## Quando a pessoa salvou escolhas no painel do som
+
+O pedido chega colado do painel ("aplica as escolhas do painel do som no vídeo ..."). `som_ver_video` mostra o que
+ela mudou, em palavras, e traz um link novo da mixagem. Na pasta do filme, rode o `mixar.mjs` com esse link e
+`--saida som/trilha.wav`, junte de novo (`juntar.mjs` com `--foley som/foley.wav`, numa saída nova, como
+`<filme>-2.mp4`), entregue e chame `som_aplicado`. A imagem não renderiza de novo. Se ela trocou a voz, o filme
+renderiza de novo: as bocas seguem o tempo das falas novas.
 
 ## Para alongar ou corrigir um filme pronto
 

@@ -1,44 +1,53 @@
 # Som
 
-O som é gerado por fórmula com `som/sintetizador.py` (só numpy), num `som.py` dentro do projeto. Ele nasce
-dos mesmos tempos-chave (`CUE`) do `animation.js`: copie os números, porque o som tem de bater com a imagem.
+O som do filme tem duas camadas:
 
-## A mesa
+1. **A trilha**: música e efeitos da biblioteca de sons do site, com licença aberta (guia `som` do conector,
+   `som_buscar`, `som_salvar_video`). O `mixar.mjs` mistura no computador da pessoa e grava `som/trilha.wav`.
+   Música feita por código não entra: soa artificial, e o dono do curso não aprova.
+2. **O foley**: o som do personagem e do lugar, que a biblioteca não tem (roupa, respiração, riso, passos, vento,
+   motor). Ele é gerado por fórmula com `som/sintetizador.py` (só numpy), num `som.py` dentro do projeto, e grava
+   `som/foley.wav`. O `juntar.mjs` põe o foley por baixo da trilha (`--foley`).
+
+As duas nascem dos mesmos tempos-chave (`CUE`) do `animation.js`: copie os números, porque o som tem de bater com
+a imagem.
+
+## A trilha
+
+- **A música** pelo clima do filme (alegria, encanto, saudade, tensão, humor), instrumental e uma só no curta.
+  Ela começa no primeiro quadro, com subida curta.
+- **Os efeitos** no ponto exato: o whoosh no corte com movimento, o pop no texto ou no objeto que aparece, o
+  impacto e o riser grosso terminando na virada, o brilho no encanto, o "ooooh" da plateia e o tape stop só em humor. Nível 1 no
+  gancho e na virada, 2 no resto. Efeito em todo corte vira ruído.
+- Na receita (`som_salvar_video`): a duração, as cenas (o início de cada plano), os momentos (gancho, virada,
+  revelação), os efeitos com o ponto e o nível, e `arquivos.video` com o nome do MP4 final na pasta do filme.
+  Filme com fala: uma fala por arquivo, com o começo e o fim medidos no áudio.
+
+## O foley
 
 ```python
-m = Mesa(DUR)                                    # três barramentos: música, efeitos, ambiente
-m.acordes([(0.2, 3.0, 'D', 'add9'), (3.2, 2.4, 'G', 'maj7')], volume=0.3)   # cama de acordes
-m.arpejo([(3.2, 2.4, 'G', 'maj7')], passo=0.25, volume=0.1)                 # cordas dedilhadas por cima
-m.musica(CUE['toque'], sino(nota('A5')), 0.34)   # nota pontual num momento
+m = Mesa(DUR)                                    # efeitos e ambiente (o barramento de música fica vazio)
 m.efeito(CUE['aceno'], tecido(0.5), 0.35, pan=-0.5)
+m.efeito(CUE['aceno'] + 0.15, respiro(0.5, riso=True), 0.3)
 m.cama(0, DUR, vento, 0.4)                       # ambiente contínuo com entrada e saída suaves
 m.gravar(sys.argv[1], sai=1.0)                   # sala (reverb), saturação suave, normalização, WAV estéreo
 ```
 
-## Instrumentos e efeitos
-
 | Peça | Som | Uso |
 | --- | --- | --- |
-| `tapete(freqs, dur)` / `m.acordes` | acorde longo e quente | a harmonia de cada plano |
-| `corda(f)` / `m.arpejo` | corda dedilhada | movimento, viagem |
-| `kalimba(f)` | nota de lâmina, doce | motivo do personagem, gestos leves |
-| `sino(f)` | sino pequeno | o momento-chave (toque, sorriso, revelação) |
-| `brilho(dur)` | cintilação aguda | magia, encanto, paixão |
+| `tecido(dur)` | roupa | aceno, abraço, braço que alcança |
+| `respiro(dur, riso)` | respiração, riso | suspiro, surpresa, riso |
+| `sopro(dur, subindo)` | passagem de ar | antes de um corte, objeto que passa |
 | `vento`, `motor` | camas de ambiente | lugar e movimento |
-| `sopro(dur, subindo)` | passagem de ar | antes de um corte |
-| `tecido(dur)`, `respiro(dur, riso)` | roupa, respiração, riso | gestos dos personagens |
 | `gaivota(dur)` | piado | vida no cenário |
-
-`nota('F#5')` dá a frequência; `acorde('D', 'add9', 3)` dá as notas (tipos: `maj`, `min`, `maj7`, `min7`,
-`add9`, `sus2`, `sus4`, `6`, `7`).
+| `brilho(dur)` | cintilação aguda | magia (se a biblioteca não tiver um brilho que combine) |
 
 ## Regras
 
-- **Um tom só** no filme curto, com no máximo três acordes. Tom maior com `add9` e `maj7` dá calor; menor
-  para saudade.
-- **A música muda nos cortes**: o acorde troca no instante do corte (ou um pouco antes, em antecipação).
-- **Cada ação visível tem som**: o aceno tem tecido, o riso tem respiração, o toque tem tecido e sino. Som sem
-  imagem confunde; imagem importante sem som perde força.
-- **Volumes de partida**: acordes 0,3; arpejo 0,1; sino 0,2 a 0,35; efeitos 0,25 a 0,5; vento 0,3 a 0,4;
-  motor 0,1 (longe) a 0,22 (perto). Ajuste de ouvido.
+- **Cada ação visível tem som**: o aceno tem tecido, o riso tem respiração, o toque tem tecido. Som sem imagem
+  confunde; imagem importante sem som perde força.
+- **Volumes de partida do foley**: efeitos 0,25 a 0,5; vento 0,3 a 0,4; motor 0,1 (longe) a 0,22 (perto). O
+  `juntar.mjs` desce o foley 12 dB antes de somar à trilha; se ainda brigar com a música, use
+  `--volume-do-foley -16`.
+- **Sem `m.acordes`, `m.arpejo` nem `m.musica`**: a música é a da biblioteca.
 - A junção final (`scripts/juntar.mjs`) normaliza para -14 LUFS. Não normalize antes.

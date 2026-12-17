@@ -86,7 +86,7 @@ class CaminhoTest(unittest.TestCase):
 
     def test_agendar_com_sugestao_registro_e_cancelamento(self):
         agendar = secao(self.texto, 'Deixar o feed automático')
-        for trecho in ('na segunda e na quinta às 8h (horário de Brasília)', 'Uma pergunta só',
+        for trecho in ('na segunda e na quinta às 8h (horário de Brasília)', 'Sem perguntar, com o padrão',
                        '"Feed da Sofia"', '`CRON_TZ=America/Sao_Paulo 0 8 * * 1,4`', '`/loop`', '`CronCreate`',
                        'vence em 30 dias', '`referencia_agendar_feed`, `acao: "agendar"`', '`noComputador: true`',
                        '`acao: "cancelar"`', 'Cancelar no site não apaga a tarefa no app', 'próxima prevista',

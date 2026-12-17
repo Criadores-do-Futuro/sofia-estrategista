@@ -269,6 +269,9 @@ não repetir a fala nem com pedir fato demais (`rotas-de-geracao.md`).
 - No máximo 35% dos planos de motion são `palavras` ou `cartela`.
 - A fala não nega uma palavra que o plano escreve sem `riscar`.
 - Todo momento tem `porque`. `musica.cama` é sobe/desce/mantem/some.
+- A faixa da cama vem pronta da biblioteca de sons do site (`trilha.arquivo`, que a Sofia põe no guia
+  na etapa final, pelo conector). Você não compõe nem escolhe a faixa: escreve o `musica.clima` e o
+  `musica.cama` de cada momento, que valem sobre ela.
 - Guia com motion tem `direcaoMotion` com os oito itens, e cada motion tem `cena`
   com os cinco; o `texto` da cena tem no máximo 6 palavras.
 

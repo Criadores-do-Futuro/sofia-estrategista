@@ -9,6 +9,11 @@ existe (etapa 2 aprovada).
 1. `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/montar.py --etapa final --guia guia/guia.json --fatos guia/fatos.json --take <take> --falas <take>.whisper.json --projeto edicao/motion --edicao edicao`
    Isto acrescenta ao que já foi aprovado: cama por momento (`trilha.py`, volume calculado
    por LUFS), legenda, e a grade da identidade (bloom, aberração, vinheta, grão, curva).
+   **A cama é uma faixa pronta da biblioteca de sons do site**: antes de rodar, com o conector,
+   leia o guia `som`, escolha a música com `som_buscar` pelo clima do vídeo, baixe a faixa para
+   `guia/` e escreva `"trilha": {"arquivo": "<faixa>.mp3"}` no `guia.json`. O `musica.cama` de
+   cada momento (`sobe`/`desce`/`mantem`/`some`) continua valendo sobre a faixa. Sem o conector,
+   o `trilha.py` compõe a cama; diga que a faixa da biblioteca soa melhor e precisa do conector.
 2. O script termina medindo (`medir.py`: preto, cobertura, loudness, separação da cama).
    Se `FALHOU`, corrija a causa e rode de novo — nunca mostre preview reprovado como pronto.
 3. Entregue `edicao/motion/out/preview.mp4` com o resultado da medição.
@@ -20,8 +25,9 @@ existe (etapa 2 aprovada).
    montado o script para e diz — nunca escreva num caminho de volume ausente, que
    cria uma pasta parecida no disco interno e o arquivo some da vista.
 4. Ajustes desta etapa:
-   - "a música está alta/baixa" → `musica.cama` do momento (`sobe`/`desce`/`mantem`/`some`)
-     ou o clima em `trilha.py`; o volume base sai do LUFS medido, não do palpite.
+   - "a música está alta/baixa" → `musica.cama` do momento (`sobe`/`desce`/`mantem`/`some`);
+     o volume base sai do LUFS medido, não do palpite.
+   - "troca a música" → outra faixa do `som_buscar` em `trilha.arquivo` e rode de novo.
    - "a legenda atrapalha aqui" → `legenda: false` no momento.
    - "quero mais/menos grão, menos vinheta" → a grade em `compor.py`, que é a mesma de
      `referencias/linguagem-visual.md`; mudar ali muda a identidade, avise antes.

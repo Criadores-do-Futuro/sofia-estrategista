@@ -51,8 +51,11 @@ referencia_apagar_criador referencia_buscar referencia_criadores referencia_edit
 referencia_feed referencia_listar referencia_salvar referencia_salvar_anuncios referencia_salvar_criadores referencia_salvar_feed
 referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_exportar sofia_grifos sofia_metodo
 sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
+cadernos_apagar cadernos_apagar_pasta cadernos_criar cadernos_editar cadernos_ler cadernos_listar cadernos_pasta
+laboratorio_anotar laboratorio_apagar laboratorio_buscar laboratorio_compartilhar laboratorio_enviar laboratorio_ler
+laboratorio_notas som_aplicado som_buscar som_salvar_video som_ver_video som_videos
 '''.split())
-FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda|portfolio|avatar)_[a-z0-9_]+$')
+FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda|portfolio|avatar|cadernos|laboratorio|som)_[a-z0-9_]+$')
 
 ESCRITORES = {'redator-de-hook', 'roteirista'}
 REVISORES = {'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura', 'revisor-de-fatos'}
@@ -239,7 +242,7 @@ class SofiaUnicaTest(unittest.TestCase):
         texto = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         secao = texto.split('## Versão e atualização', 1)[1].split('\n## ', 1)[0]
         versao = json.loads((ROOT / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version']
-        self.assertEqual(versao, '2.18.0')
+        self.assertEqual(versao, '2.19.0')
         self.assertIn(f'Esta é a versão {versao}', secao)
 
     def test_chave_de_volta_na_skill(self):

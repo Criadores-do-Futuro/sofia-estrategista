@@ -2,17 +2,23 @@
 """
 trilha.py — a cama musical, composta a partir do guia.
 
-Por que compor em vez de licenciar: nao ha biblioteca de musica na maquina,
-e baixar de banco externo e decisao de quem edita. O que sai daqui e
-original — senoides, ruido filtrado e envelopes — entao nao tem obra de
-terceiro, nem licenca a cumprir, nem Content ID a temer.
+Faixa pronta primeiro: com o conector, a Sofia escolhe a musica na biblioteca de
+sons do site (som_buscar: faixas instrumentais com licenca aberta para uso
+comercial), baixa a faixa e escreve `trilha.arquivo` no guia. `da_biblioteca`
+leva essa faixa ao tamanho do video e segue o `musica.cama` de cada momento.
+Musica composta por codigo soa artificial e o dono do curso nao aprova: o
+`compor` abaixo fica so para quando nao ha conector nem faixa.
+
+Sem faixa, compor: o que sai daqui e original — senoides, ruido filtrado e
+envelopes — entao nao tem obra de terceiro, nem licenca a cumprir, nem
+Content ID a temer.
 
 O desenho e o do canal: grave, escuro, poucas notas, muito espaco. A cama nao
 toca melodia; sustenta um acorde e muda de cor quando o assunto muda. Quem
 diz quando o assunto muda e o diretor: cada momento traz `musica.clima` (a
 cor) e `musica.cama` (sobe, desce, mantem, some).
 """
-import math, struct, sys, wave
+import math, struct, subprocess, sys, wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -158,3 +164,42 @@ def compor(movimentos, total, saida_wav, estilo="vox"):
             q += struct.pack("<hh", int(max(-1.0, min(1.0, esq[i] * g)) * 32767),
                              int(max(-1.0, min(1.0, dir_[i] * g)) * 32767))
         w.writeframes(bytes(q))
+
+
+def ganhos_da_cama(movimentos):
+    """[(ateS, ganho)] em ordem: o `musica.cama` de cada momento (sobe, desce,
+    mantem, some) vira o ganho da faixa ate o fim dele."""
+    return [(float(m["ateS"]), CAMA.get(m.get("cama", "mantem"), 1.0)) for m in movimentos]
+
+
+def expressao_do_ganho(movimentos, rampa=0.5):
+    """O ganho por momento como expressao do filtro volume do ffmpeg: cada troca
+    vira uma rampa de `rampa` segundos centrada no fim do momento, para a faixa
+    nao pular de volume no corte."""
+    ganhos = ganhos_da_cama(movimentos)
+    if not ganhos:
+        return "1"
+    expr, antes = f"{ganhos[0][1]:.3f}", ganhos[0][1]
+    for (ate, _), (_, depois) in zip(ganhos, ganhos[1:]):
+        if depois != antes:
+            expr += f"+({depois - antes:.3f})*clip((t-{ate - rampa / 2:.3f})/{rampa},0,1)"
+        antes = depois
+    return expr
+
+
+def da_biblioteca(arquivo, movimentos, total, saida_wav, entrada=0.3, saida=1.5):
+    """Uma faixa pronta (biblioteca de sons do site, licenca aberta) no lugar da
+    cama composta: entra com subida curta (o gancho ja tem musica), repete se
+    for mais curta que o video, segue o `musica.cama` de cada momento e desce
+    nos ultimos `saida` segundos. Sai um WAV de 48 kHz estereo; o volume base
+    continua saindo do LUFS medido (`acabamento.volume_da_cama`)."""
+    arquivo = Path(arquivo)
+    if not arquivo.is_file():
+        raise SystemExit(f"trilha: a faixa do guia (trilha.arquivo) nao existe: {arquivo}")
+    fim = max(0.0, total - saida)
+    # asetpts: a repeticao de um MP3 deixa buracos no relogio, e o -t corta pelo relogio
+    af = (f"aresample={SR},asetpts=N/SR/TB,volume='{expressao_do_ganho(movimentos)}':eval=frame,"
+          f"afade=t=in:d={entrada},afade=t=out:st={fim:.3f}:d={saida}")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(arquivo),
+                    "-t", f"{total:.3f}", "-af", af, "-ac", "2", "-ar", str(SR), str(saida_wav)],
+                   check=True)

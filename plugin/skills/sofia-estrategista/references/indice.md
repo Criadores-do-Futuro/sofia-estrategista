@@ -49,6 +49,12 @@
 |---|---|---|
 | Antes da primeira ferramenta `avatar_` (guardar, listar, ver, mudar e apagar os avatares) | `avatares` | `guias/avatares` |
 
+## O som dos vídeos gerados (skills `sofia-animacao`, `sofia-editora` e vídeo por código)
+
+| Quando | Skill do conector | Sem skills: `sofia_metodo` com |
+|---|---|---|
+| Antes da primeira ferramenta `som_`, antes de pôr música ou efeito num vídeo e quando a pessoa pede para trocar a música, os efeitos ou a voz (ou cola o pedido do painel do som) | `som` | `guias/som` |
+
 ## O que fica no plugin
 
 | Quando | Leia |

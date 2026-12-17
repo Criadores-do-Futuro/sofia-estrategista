@@ -767,7 +767,13 @@ def cama(guia, tabela, edicao, projeto):
                      "cama": mus.get("cama", "mantem")})
     total = tabela[-1]["corteAte"] / 1000 if tabela else 0
     wav = edicao / "trilha.wav"
-    trilha.compor(movs, total, wav, estilos.escolher(guia, "musica"))
+    faixa = (guia.get("trilha") or {}).get("arquivo")
+    if faixa:
+        # a faixa pronta da biblioteca de sons do site (som_buscar): o caminho e
+        # relativo a pasta do guia.json, e main() ja o deixou absoluto
+        trilha.da_biblioteca(faixa, movs, total, wav)
+    else:
+        trilha.compor(movs, total, wav, estilos.escolher(guia, "musica"))
     m4a = projeto / "public" / "trilha.m4a"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", acabamento.CAMA,
                     "-c:a", "aac", "-b:a", "160k", str(m4a)], check=True)
@@ -809,6 +815,9 @@ def main():
     sdr.exigir_sdr(a.take, a.aceitar_hdr)
 
     guia = json.loads(Path(a.guia).read_text(encoding="utf-8"))
+    faixa = (guia.get("trilha") or {}).get("arquivo")
+    if faixa and not Path(faixa).is_absolute():
+        guia["trilha"]["arquivo"] = str((Path(a.guia).resolve().parent / faixa).resolve())
     fatos = json.loads(Path(a.fatos).read_text(encoding="utf-8")) \
         if a.fatos and Path(a.fatos).exists() else {}
     erros = validar.validar(guia)
@@ -899,7 +908,8 @@ def main():
             acabamento.tratar_voz(com_jcut or aroll, voz, cortes_voz)
             cadeia_arq.write_text(cadeia, encoding="utf-8")
         if a.etapa == "final" and not guia.get("semMusica"):
-            print("cama: compondo a trilha por momento", flush=True)
+            print("cama: a faixa do guia" if (guia.get("trilha") or {}).get("arquivo")
+                  else "cama: compondo a trilha por momento", flush=True)
             m4a = cama(guia, tabela, edicao, projeto)
             plano["trilhaVolume"] = acabamento.volume_da_cama(voz, m4a)
             print(f"cama: volume {plano['trilhaVolume']:.3f}", flush=True)
