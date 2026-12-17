@@ -29,6 +29,12 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.18.0: os estilos validados de carrossel
+
+- **O que mudou.** O carrossel sai só em estilos validados em perfis do Instagram: oito copiados de carrosséis campeões (a pior coisa que pode acontecer, uma função por lâmina, serviços e quanto cobrar, a era nova, tutorial em marcador, errado x certo, regras em cartões e dump com letra de mão) e a lista, o único estilo antigo que segue as regras validadas. Cada estilo traz a composição inteira: o visual, o texto, a psicologia, o que os números confirmaram, o que atrapalhou e o molde. Os outros estilos antigos saem do catálogo; os carrosséis já feitos neles continuam abrindo.
+- **O favorito.** A pessoa marca o estilo favorito no estúdio do site, ou diz à Sofia, que salva com `favorito: true` no `carrossel_salvar`. Sem marca, vale o estilo que ela mais usa no perfil. O `carrossel_ideias` mostra o favorito primeiro e a Sofia escreve nele por padrão.
+- **Sem ferramenta nova.** O passo a passo continua no guia `carrosseis` do conector. A trava dos agentes e a conta de ferramentas ficam como na 2.17.0.
+
 ## Versão 2.17.0: a Sofia mais direta
 
 - **O que mudou.** A Sofia pede menos e mostra menos. Ela faz uma etapa e segue para a próxima sem "posso seguir?" nem plano para aprovar, e mostra o resultado com uma ou duas linhas de contexto, sem explicar o método. A seção "Sem atrito" da skill `sofia-estrategista` junta as regras.
