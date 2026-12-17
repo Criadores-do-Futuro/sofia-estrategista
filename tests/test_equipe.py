@@ -53,9 +53,9 @@ referencia_usar referencia_ver sofia_apagar sofia_briefing sofia_conferir sofia_
 sofia_meus_videos sofia_perfil sofia_preparar_escrita sofia_salvar sofia_video ver_etapa ver_situacao
 cadernos_apagar cadernos_apagar_pasta cadernos_criar cadernos_editar cadernos_ler cadernos_listar cadernos_pasta
 laboratorio_anotar laboratorio_apagar laboratorio_buscar laboratorio_compartilhar laboratorio_enviar laboratorio_ler
-laboratorio_notas som_aplicado som_buscar som_salvar_video som_ver_video som_videos
+laboratorio_notas som_aplicado som_buscar som_salvar_video som_ver_video som_videos elenco_apagar elenco_listar elenco_salvar elenco_ver cenario_salvar cenario_ver
 '''.split())
-FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda|portfolio|avatar|cadernos|laboratorio|som)_[a-z0-9_]+$')
+FAMILIA = re.compile(r'^(sofia|planejamento|cerebro|referencia|perfil|prospeccao|agenda|portfolio|avatar|cadernos|laboratorio|som|elenco|cenario)_[a-z0-9_]+$')
 
 ESCRITORES = {'redator-de-hook', 'roteirista'}
 REVISORES = {'revisor-o-que-nao-fazer', 'revisor-de-hook', 'revisor-de-voz', 'revisor-de-estrutura', 'revisor-de-fatos'}
