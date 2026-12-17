@@ -122,9 +122,12 @@ def trechos_silero(x, sr=SR):
     except ImportError:
         return None
     x16 = _reamostrar(mono(x), sr, 16000)
-    modelo = load_silero_vad()
-    ts = get_speech_timestamps(torch.from_numpy(x16), modelo, sampling_rate=16000,
-                               return_seconds=True)
+    try:
+        modelo = load_silero_vad()
+        ts = get_speech_timestamps(torch.from_numpy(x16), modelo, sampling_rate=16000,
+                                   return_seconds=True)
+    except Exception:                  # noqa: BLE001 — modelo que nao carrega volta para a energia
+        return None
     return [(round(float(t["start"]), 3), round(float(t["end"]), 3)) for t in ts]
 
 

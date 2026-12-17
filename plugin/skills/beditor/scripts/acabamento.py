@@ -234,6 +234,18 @@ def filtro_loudnorm_2passes(medidas, alvo=MIX_LUFS, tp=MIX_TP, lra=MIX_LRA):
             f":offset={medidas['target_offset']}:linear=true")
 
 
+def filtro_ganho_e_teto(medidas, alvo=MIX_LUFS, tp=MIX_TP):
+    """o mesmo ganho unico do loudnorm linear, com um limitador 1 dB abaixo
+    do teto. Quando o ganho levaria o pico acima do teto, o loudnorm desiste do
+    linear e cai no modo dinamico (bombeia e sobe a amostragem para 192 kHz);
+    aqui o limitador segura so os picos e o resto do mix nao muda."""
+    medido = float(medidas["input_i"])
+    ganho = alvo - medido if math.isfinite(medido) and medido > -70 else 0.0   # mix mudo fica como esta
+    teto = 10 ** ((tp - 1.0) / 20)   # 1 dB de folga: o AAC passa um pouco do pico
+    return (f"volume={ganho:.2f}dB,"
+            f"alimiter=limit={teto:.4f}:attack=5:release=50:level=false:latency=true")
+
+
 def normalizar_mix(video, saida=None, alvo=MIX_LUFS, tp=MIX_TP, motor="auto"):
     """o mix final (voz + musica + efeitos) em `alvo` LUFS e `tp` dBTP, em duas
     passadas, sem recomprimir o video (`-c:v copy`). Antes so a voz era
@@ -287,8 +299,15 @@ def pico_real(arquivo):
 
 # Alto-falante de celular: quase nada abaixo de 300 Hz, quase nada acima de
 # 7 kHz, um monte de 2-3 kHz. E onde metade das pessoas vai ouvir o video.
-CELULAR = ("pan=mono|c0=0.5*c0+0.5*c1,highpass=f=300:poles=2,highpass=f=300:poles=2,"
-           "lowpass=f=7000:poles=2,equalizer=f=2500:t=q:w=1:g=3")
+_CELULAR_FILTRO = ("highpass=f=300:poles=2,highpass=f=300:poles=2,"
+                   "lowpass=f=7000:poles=2,equalizer=f=2500:t=q:w=1:g=3")
+# o aformat sobe o arquivo mono (a voz limpa sai mono) para estereo do mesmo
+# jeito que o mix faz; sem ele, o pan pegava metade do unico canal (-6 dB) e a
+# voz parecia 3 dB mais baixa no celular do que fica no video.
+CELULAR = "aformat=channel_layouts=stereo,pan=mono|c0=0.5*c0+0.5*c1," + _CELULAR_FILTRO
+# somar em mono um estereo com os dois lados iguais ja le 3 dB a menos no
+# ebur128 (dois canais viram um): essa e a base, a perda conta a partir dela.
+MONO_BASE_DB = 10 * math.log10(2)
 CELULAR_SEPARACAO_MIN_DB = 12.0
 MONO_PERDA_MAX_DB = 3.0
 
@@ -331,7 +350,8 @@ def teste_de_celular(mix, voz=None, cama=None, cama_volume=1.0, previa=None):
 
     - mono: muita gente ouve com um alto-falante so; se o estereo perde mais
       de 3 dB somado em mono, ou se os canais estao em fase invertida, a
-      musica some e a voz fica oca.
+      musica some e a voz fica oca. Os 3 dB que todo estereo perde ao virar
+      um canal so nao contam.
     - celular: com a voz e a cama separadas, mede quantos dB a cama fica
       abaixo da voz depois do filtro de celular. Musica com muito medio
       engole a fala ali, mesmo quando o fone mostra tudo certo.
@@ -341,7 +361,7 @@ def teste_de_celular(mix, voz=None, cama=None, cama_volume=1.0, previa=None):
     if _canais(mix) >= 2:
         estereo = lufs(mix)
         somado = _lufs_af(mix, "pan=mono|c0=0.5*c0+0.5*c1")
-        perda = estereo - somado
+        perda = max(0.0, estereo - somado - MONO_BASE_DB)
         medidas["mono_perda_db"] = round(perda, 1)
         corr = correlacao_estereo(mix)
         medidas["correlacao"] = round(corr, 2) if corr is not None else None

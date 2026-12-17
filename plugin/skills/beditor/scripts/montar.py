@@ -610,13 +610,15 @@ def separacao_da_cama(guia):
     diz a quantos dB a cama fica abaixo da FALA, contando o quanto ela abaixa,
     e a Sofia escreve esse numero em `trilha.abaixoDaVozDb` no guia. O volume
     e esse numero menos o que o ducking tira (`acabamento.DUCKING_DB`), entre
-    o minimo que o `medir` aceita e 30 dB. Sem o numero, o padrao de sempre."""
+    o minimo que o `medir` aceita (mais 1 dB de folga) e 30 dB. Sem o numero, o padrao de sempre."""
     valor = (guia.get("trilha") or {}).get("abaixoDaVozDb")
     if valor is None:
         return acabamento.SEPARACAO_DB
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
         raise SystemExit(f"trilha.abaixoDaVozDb tem de ser um numero, veio {valor!r}")
-    return float(min(30.0, max(medir.SEPARACAO_MIN_DB, valor - acabamento.DUCKING_DB)))
+    # 1 dB acima do minimo: o volume e arredondado e a medida oscila um decimo,
+    # e no minimo exato a previa reprovava metade das vezes um mix certo.
+    return float(min(30.0, max(medir.SEPARACAO_MIN_DB + 1.0, valor - acabamento.DUCKING_DB)))
 
 
 def cortar_aroll(take, tabela, recorte, edicao, altura=1920):
@@ -947,9 +949,13 @@ def main():
             fonte_voz, sem_afftdn = com_jcut or aroll, False
             if limpar:
                 limpa = edicao / f"voz-limpa{suf}.wav"
-                rel = limpar_voz.tratar(fonte_voz, limpa, edicao / f"voz-limpeza{suf}.json",
-                                        log=lambda m: print(m, flush=True))
-                fonte_voz, sem_afftdn = limpa, rel["ruido_ia"]
+                try:
+                    rel = limpar_voz.tratar(fonte_voz, limpa, edicao / f"voz-limpeza{suf}.json",
+                                            log=lambda m: print(m, flush=True))
+                    fonte_voz, sem_afftdn = limpa, rel["ruido_ia"]
+                except Exception as erro:      # noqa: BLE001 — a limpeza e opcional: nunca derruba o render
+                    print(f"  · aviso: a limpeza da voz falhou ({str(erro)[:120]}); "
+                          "segue a cadeia de sempre", flush=True)
             acabamento.tratar_voz(fonte_voz, voz, cortes_voz, sem_afftdn)
             cadeia_arq.write_text(cadeia, encoding="utf-8")
         if a.etapa == "final" and not guia.get("semMusica"):

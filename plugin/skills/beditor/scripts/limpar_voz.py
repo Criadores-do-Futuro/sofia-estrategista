@@ -266,9 +266,14 @@ def tirar_eco(x, sr=SR, log=print):
         _aviso("eco", log)
         return None, None
     y = fala.mono(x)[None, :]
-    Y = stft(y, size=512, shift=128).transpose(2, 0, 1)
-    Z = wpe(Y, taps=10, delay=3, iterations=3, statistics_mode="full").transpose(1, 2, 0)
-    z = np.asarray(istft(Z, size=512, shift=128))[0].astype(np.float32)
+    try:
+        Y = stft(y, size=512, shift=128).transpose(2, 0, 1)
+        Z = wpe(Y, taps=10, delay=3, iterations=3, statistics_mode="full").transpose(1, 2, 0)
+        z = np.asarray(istft(Z, size=512, shift=128))[0].astype(np.float32)
+    except Exception as erro:          # noqa: BLE001 — memoria, take curto: segue com o eco
+        if log:
+            log(f"  · aviso: tirar o eco falhou ({str(erro)[:80]}); a voz segue com o eco")
+        return None, None
     n = len(x)
     z = np.concatenate([z, np.zeros(max(0, n - len(z)), np.float32)])[:n]
     return z, "nara_wpe"

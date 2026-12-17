@@ -437,11 +437,14 @@ def rotular_clap(efeitos, resto, sr=SR, avisos=None):
         modelo.load_ckpt()
         x48 = np.interp(np.linspace(0, len(resto) - 1, int(len(resto) * 48000 / sr)),
                         np.arange(len(resto)), mono(resto)).astype(np.float32)
+        # todo trecho com o mesmo tamanho (o mais longo, entre 1 e 10 s, a janela
+        # do CLAP): com tamanhos diferentes o np.stack falhava no primeiro riser
+        n = min(10 * 48000, max(48000, max(int(ef["duracao_s"] * 48000) for ef in efeitos)))
         trechos = []
         for ef in efeitos:
             a = int(ef["inicio_s"] * 48000)
-            b = a + max(48000, int(ef["duracao_s"] * 48000))
-            trechos.append(np.pad(x48[a:b], (0, max(0, b - a - len(x48[a:b])))))
+            pedaco = x48[a:a + min(n, max(48000, int(ef["duracao_s"] * 48000)))]
+            trechos.append(np.pad(pedaco, (0, n - len(pedaco))))
         emb_a = modelo.get_audio_embedding_from_data(x=np.stack(trechos), use_tensor=False)
         tipos = list(TEXTOS_CLAP)
         emb_t = modelo.get_text_embedding([TEXTOS_CLAP[t] for t in tipos])

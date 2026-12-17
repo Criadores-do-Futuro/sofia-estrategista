@@ -129,7 +129,7 @@ class TestMontar(unittest.TestCase):
                          23 - montar.acabamento.DUCKING_DB)
         # nunca abaixo do minimo que o medir aceita, nunca a ponto de sumir
         self.assertEqual(montar.separacao_da_cama({"trilha": {"abaixoDaVozDb": 18}}),
-                         montar.medir.SEPARACAO_MIN_DB)
+                         montar.medir.SEPARACAO_MIN_DB + 1.0)
         self.assertEqual(montar.separacao_da_cama({"trilha": {"abaixoDaVozDb": 60}}), 30.0)
         with self.assertRaises(SystemExit):
             montar.separacao_da_cama({"trilha": {"abaixoDaVozDb": "alto"}})

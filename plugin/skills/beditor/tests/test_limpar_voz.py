@@ -235,6 +235,24 @@ class TestFerramentasDeMentira(unittest.TestCase):
         self.assertTrue(any("recusado" in a for a in r["avisos"]))
         self.assertEqual(r["nota_antes"]["motor"], "dnsmos")
 
+    def test_ferramenta_que_quebra_rodando_nao_derruba_a_limpeza(self):
+        wpe_falso = types.ModuleType("nara_wpe")
+        utils = types.ModuleType("nara_wpe.utils")
+        utils.stft = lambda y, size, shift: (_ for _ in ()).throw(MemoryError("sem memoria"))
+        utils.istft = lambda Z, size, shift: Z
+        modulo_wpe = types.ModuleType("nara_wpe.wpe")
+        modulo_wpe.wpe = lambda *a, **k: None
+        vad = types.ModuleType("silero_vad")
+        vad.load_silero_vad = lambda: (_ for _ in ()).throw(RuntimeError("modelo JIT nao carrega"))
+        vad.get_speech_timestamps = lambda *a, **k: []
+        x = _take()
+        with mock.patch.dict(sys.modules, {"nara_wpe": wpe_falso, "nara_wpe.utils": utils,
+                                           "nara_wpe.wpe": modulo_wpe, "silero_vad": vad,
+                                           "torch": types.ModuleType("torch")}):
+            self.assertEqual(limpar_voz.tirar_eco(x, log=None), (None, None))
+            self.assertIsNone(fala.trechos_silero(x))
+            self.assertEqual(fala.trechos(x, log=None)[1], "energia")
+
     def test_assinatura_muda_com_a_ferramenta_instalada(self):
         antes = limpar_voz.assinatura()
         _programa(self.bin, "dpdfnet", FALHA)

@@ -147,6 +147,36 @@ shutil.copy(args[0], pasta / "ref_(Instrumental)_m.wav")
         self.assertEqual(motor, "audioset (panns_inference)")
         self.assertEqual((efs[0]["tipo"], efs[0]["rotulo_por"]), ("whoosh", "audioset"))
 
+    def test_rotulo_clap_com_efeitos_de_tamanhos_diferentes(self):
+        falso = types.ModuleType("laion_clap")
+        tamanhos = []
+
+        class CLAP:
+            def __init__(self, enable_fusion=False):
+                pass
+
+            def load_ckpt(self):
+                pass
+
+            def get_audio_embedding_from_data(self, x, use_tensor=False):
+                tamanhos.append(x.shape)
+                emb = np.zeros((x.shape[0], 7), np.float32)
+                emb[:, 2] = 1.0                 # tudo soa como riser
+                return emb
+
+            def get_text_embedding(self, textos):
+                return np.eye(len(textos), dtype=np.float32)
+
+        falso.CLAP_Module = CLAP
+        efs = [{"tipo": "efeito", "inicio_s": 0.5, "duracao_s": 0.1, "confianca": 0.3, "rotulo_por": "formato"},
+               {"tipo": "efeito", "inicio_s": 2.0, "duracao_s": 1.4, "confianca": 0.3, "rotulo_por": "formato"}]
+        with mock.patch.dict(sys.modules, {"laion_clap": falso}), \
+                mock.patch.object(mod, "_tem_modulo", lambda n: n == "laion_clap"):
+            motor = mod.rotular_clap(efs, np.zeros(SR * 4, np.float32), avisos=[])
+        self.assertEqual(motor, "clap (laion_clap)")
+        self.assertEqual(tamanhos, [(2, int(1.4 * 48000))])
+        self.assertEqual([e["rotulo_por"] for e in efs], ["clap", "clap"])
+
     def test_linha_de_comando_nao_sobrescreve(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)

@@ -99,7 +99,7 @@ import oficina  # noqa: E402
 import visao    # noqa: E402
 from oficina import FPS, H, SR, W  # noqa: E402
 
-DUCKING_VERSAO = "multibanda-v2"   # muda a chave da mistura quando o ducking muda
+DUCKING_VERSAO = "multibanda-v2-lufs"   # muda a chave da mistura quando o ducking ou o loudness muda
 
 L_ALVO, L_MIN = 240, 140        # o corte L: alvo e mínimo, em ms
 ENCOSTA = 700                   # cartão marcado até isto antes do pedaço encosta nele
@@ -880,11 +880,18 @@ def audio(cfg, linha, man):
         if pico > 1.0:
             mix /= pico
             print(f"mistura normalizada (pico era {pico:.2f})", flush=True)
-        mix_p.write_bytes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
-        # o mix inteiro (voz + cama + efeitos) em -14 LUFS e -1,5 dBTP, em duas passadas
-        cru = ["-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", str(mix_p)]
-        norm = acabamento.filtro_loudnorm_2passes(acabamento.medir_loudnorm(mix_p, args_entrada=cru))
-        oficina.ffmpeg(*cru, "-af", norm, "-c:a", "aac", "-b:a", "256k", str(m4a))
+        # o mix inteiro (voz + cama + efeitos) em -14 LUFS e -1,5 dBTP, em duas
+        # passadas. O mix guardado ja sai normalizado: a revisao (m4a) e a
+        # entrega (master-final) leem dele e tem o mesmo volume.
+        bruto = mix_p.with_suffix(".bruto")
+        bruto.write_bytes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
+        cru = ["-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", str(bruto)]
+        norm = acabamento.filtro_ganho_e_teto(acabamento.medir_loudnorm(bruto, args_entrada=cru))
+        oficina.ffmpeg(*cru, "-af", norm, "-ar", str(SR), "-ac", "2", "-f", "s16le",
+                       str(mix_p.with_suffix(".parcial")))
+        mix_p.with_suffix(".parcial").replace(mix_p)
+        bruto.unlink()
+        oficina.ffmpeg("-f", "s16le", "-ar", SR, "-ac", "2", "-i", str(mix_p), "-c:a", "aac", "-b:a", "256k", str(m4a))
     man.etapa("audio", int(refeita_voz) + int(refeita_mix), 2 - int(refeita_voz) - int(refeita_mix), t0=t0)
     return voz_p, mix_p, m4a
 
