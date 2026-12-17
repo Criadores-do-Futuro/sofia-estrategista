@@ -29,6 +29,15 @@ O mesmo método que escolhe o formato, a estrutura e o hook decide o corte, a im
 | Interruptor técnico (só no Claude Code) | Desde a 2.2.0 fica num plugin à parte, o `sofia-painel`, do mesmo marketplace: o interruptor que guarda o modo da Sofia neste computador (ligada, só quando chamada ou desligada). Desde a 2.4.4 ele não tem mais o painel visual. Veja "Versão 2.4.4" e o README em `painel-plugin/` no repositório |
 | Ferramentas | `scripts/` e o pacote Python `beditor/` (medição, pranchas, transcrição, biblioteca, plano editorial, pontes do CapCut e do DaVinci), `schemas/`, `motion/`, os scripts das skills `beditor` e `motion-vox`, o `painel/` de revisão e as fontes livres (OFL) do motion |
 
+## Versão 2.17.0: a Sofia mais direta
+
+- **O que mudou.** A Sofia pede menos e mostra menos. Ela faz uma etapa e segue para a próxima sem "posso seguir?" nem plano para aprovar, e mostra o resultado com uma ou duas linhas de contexto, sem explicar o método. A seção "Sem atrito" da skill `sofia-estrategista` junta as regras.
+- **O padrão no lugar da pergunta.** Onde há um padrão sensato (a estrutura, a bolha mais parecida, o perfil do card, o horário da rotina do feed, a versão mais forte do roteiro), ela usa e diz numa linha qual foi. Qual ideia vira vídeo e qual hook abre o vídeo continuam sendo escolha da pessoa, com a escolha da Sofia já marcada, para um "sim" bastar.
+- **Com referência.** Modelar segue a referência inteira (o hook, o estilo e a estrutura), troca só as `{keywords}` e não oferece opções de hook nem de estilo.
+- **A qualidade continua.** A equipe, os revisores, o crítico e a pesquisa com fonte rodam por trás; da conferência, só uma linha. Apagar, juntar, desfazer, serviço pago, pagar e publicar ou enviar para fora continuam perguntando antes, e o que é gravado continua contado numa linha, com o link.
+- **O primeiro uso.** O tutorial termina com uma dica do modo, sem pergunta. Sem o conector, a Sofia já mostra os passos de ligar, sem perguntar se a pessoa quer ver.
+- **Sem ferramenta nova.** A trava dos agentes e a conta de ferramentas ficam como na 2.16.0.
+
 ## Versão 2.16.1
 
 A Sofia ensina a atualizar o marketplace, entrar com o e-mail do curso quando o Codex pedir e conferir a conexão num chat novo.

@@ -63,8 +63,8 @@ Leia cada uma com a ferramenta de ler imagem. Para o personagem, peça a descri�
 
 Escreva a **ficha** em linguagem simples, só com o que dá para desenhar: formato do rosto, tom de pele, cabelo
 (corte, cor, risca, volume), olhos (formato e cor), sobrancelha, nariz, boca, barba, óculos, brincos, sardas e
-a roupa dos vídeos. Nada de idade, origem, saúde ou outra coisa que não se desenha. Mostre a ficha e peça
-correção numa mensagem só.
+a roupa dos vídeos. Nada de idade, origem, saúde ou outra coisa que não se desenha. Mostre a ficha em poucas
+linhas e siga para a receita sem esperar: se a pessoa corrigir algo, você ajusta e desenha de novo.
 
 Depois monte a **receita** (JSON) pela ficha, com os campos e valores de `referencias/receita.md`, e grave em
 `<pasta>/receita.json`. Se o desenhista não tem o corte ou a roupa exata, escolha o mais parecido e diga qual.
