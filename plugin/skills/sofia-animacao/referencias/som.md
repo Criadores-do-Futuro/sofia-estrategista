@@ -14,6 +14,8 @@ a imagem.
 
 ## A trilha
 
+- **O jeito do som** vem antes da música: `som_buscar` com `o_que: "jeito"` traz os seis, e o escolhido vai em
+  `opcoes.jeito` da receita. O `som_salvar_video` avisa o que passou do jeito (efeitos demais, um que não entra).
 - **A música** pelo clima do filme (alegria, encanto, saudade, tensão, humor), instrumental e uma só no curta.
   Ela começa no primeiro quadro, com subida curta.
 - **Os efeitos** no ponto exato: o whoosh no corte com movimento, o pop no texto ou no objeto que aparece, o

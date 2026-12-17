@@ -20,3 +20,5 @@ O MCP informa que `endFrame` é exclusivo em medições feitas no Resolve Studio
 na máquina real. Em 12 de novembro de 2026, nesta máquina, o MCP respondeu que
 não havia instância ativa e a tentativa de inicialização retornou
 `RESOLVE_NOT_RUNNING`. Não houve edição nem verificação de timeline do Resolve.
+
+A API de scripts do Resolve não altera volume, EQ nem automação de áudio. Por isso a música entra na timeline já abaixada sob a fala (`skills/beditor/scripts/ducking.py --saida`, importada com volume 1) e a voz já tratada (`skills/beditor/scripts/limpar_voz.py`); o resto do som é passo manual.

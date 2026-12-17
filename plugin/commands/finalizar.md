@@ -10,13 +10,32 @@ existe (etapa 2 aprovada).
    Isto acrescenta ao que já foi aprovado: cama por momento (`trilha.py`, volume calculado
    por LUFS), legenda, e a grade da identidade (bloom, aberração, vinheta, grão, curva).
    **A cama é uma faixa pronta da biblioteca de sons do site**: antes de rodar, com o conector,
-   leia o guia `som`, escolha a música com `som_buscar` pelo clima do vídeo, baixe a faixa para
-   `guia/` e escreva `"trilha": {"arquivo": "<faixa>.mp3"}` no `guia.json`. O `musica.cama` de
-   cada momento (`sobe`/`desce`/`mantem`/`some`) continua valendo sobre a faixa. Sem o conector,
-   o `trilha.py` compõe a cama; diga que a faixa da biblioteca soa melhor e precisa do conector.
-2. O script termina medindo (`medir.py`: preto, cobertura, loudness, separação da cama).
-   Se `FALHOU`, corrija a causa e rode de novo — nunca mostre preview reprovado como pronto.
-3. Entregue `edicao/motion/out/preview.mp4` com o resultado da medição.
+   leia o guia `som` (e as peças `som/*` do `sofia_metodo` quando precisar do detalhe), escolha
+   o jeito do som pelo tipo do vídeo (`som_buscar` com `o_que: "jeito"`), a música com
+   `som_buscar` pelo clima, baixe a faixa para `guia/` e escreva
+   `"trilha": {"arquivo": "<faixa>.mp3", "abaixoDaVozDb": <a cama do jeito>, "dropNoMomento": "<id>"}`
+   no `guia.json`. `dropNoMomento` é o momento da revelação: o script mede o drop da faixa (o
+   salto do grave) e corta o começo dela para o drop cair no começo desse momento; se o drop da
+   faixa vem antes, ela entra do começo e o script avisa. O `musica.cama` de cada momento
+   (`sobe`/`desce`/`mantem`/`some`) continua valendo sobre a faixa. Sem o conector, o `trilha.py` compõe a cama; diga que a faixa da biblioteca soa melhor
+   e precisa do conector.
+   **O som que o script faz sozinho:** a voz passa pela limpeza (`limpar_voz.py`: mede o take,
+   só usa separação, eco ou ruído por IA quando o take pede e o programa está instalado, abaixa
+   as respirações, põe o tom da sala nos buracos, suaviza cada emenda e recusa o que piorou a
+   nota da fala; o relatório fica em `edicao/voz-limpeza.json`) e depois pela cadeia de sempre.
+   A cama abaixa na fala e abre espaço só em volta de 2,6 kHz, sem low pass fixo. O vídeo final
+   sai com a loudness do mix inteiro (voz, música e efeitos) em -14 LUFS, em duas passadas.
+   Aviso de programa que falta: conte e pergunte antes de instalar.
+2. O script termina medindo (`medir.py`: preto, cobertura, loudness, separação da cama) e
+   fazendo o teste do celular e do mono: a mistura em mono e com o filtro de alto-falante de
+   celular, gravada em `preview-celular.m4a` ao lado do preview. Se `FALHOU`, corrija a causa e
+   rode de novo — nunca mostre preview reprovado como pronto. Cada `aviso:` (a fala some no
+   celular, a mistura perde volume em mono) vai junto na entrega, com o número medido.
+3. Entregue `edicao/motion/out/preview.mp4` com o resultado da medição e os avisos. Com o
+   conector, sugira 1 ou 2 músicas em alta que combinam (`som_buscar` com `o_que: "em_alta"`),
+   só com o link e o aviso que vem junto: conta de empresa não tem as músicas famosas no app,
+   versão instrumental não resolve, e o caminho seguro é postar com a parecida da biblioteca.
+   A música famosa nunca entra no arquivo.
 
    **Todo render que o editor vai assistir vai para o SSD**, não fica só na pasta de
    trabalho — `edicao/` guarda proxy, pedaços e passadas, que ninguém quer ver:
@@ -28,6 +47,9 @@ existe (etapa 2 aprovada).
    - "a música está alta/baixa" → `musica.cama` do momento (`sobe`/`desce`/`mantem`/`some`);
      o volume base sai do LUFS medido, não do palpite.
    - "troca a música" → outra faixa do `som_buscar` em `trilha.arquivo` e rode de novo.
+   - "a voz ficou estranha, metálica ou abafada" → leia `edicao/voz-limpeza.json` (passos, notas
+     antes e depois) e rode de novo com `BEDITOR_SEM_LIMPEZA=1`, que volta à cadeia sem a limpeza.
+   - "a fala some no celular" → mais `abaixoDaVozDb` em `trilha`, ou `desce` no momento.
    - "a legenda atrapalha aqui" → `legenda: false` no momento.
    - "quero mais/menos grão, menos vinheta" → a grade em `compor.py`, que é a mesma de
      `referencias/linguagem-visual.md`; mudar ali muda a identidade, avise antes.

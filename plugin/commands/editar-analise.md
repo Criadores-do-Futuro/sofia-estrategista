@@ -33,10 +33,15 @@ plugin em uma chamada.** Nada de pipeline na pasta de rascunho.
    `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/silencio.py edicao/dados.json <linha.wav que o decupar imprimiu>`
    `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/decupar.py <projeto> --estrutura`
 3. **Renderizar** — `edicao/plano.json` tem fontes, cartões, marcadores, hook e
-   cama (formato na docstring de `render_analise.py`). A cama vem da biblioteca
-   (`python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/biblioteca.py cama --clima <clima>`
-   imprime o bloco `musicas` pronto para colar) e o aviso de licença de cada faixa
-   vai junto para o `provas.json` — regras em `referencias/biblioteca.md`. Em
+   cama (formato na docstring de `render_analise.py`). Com o conector, a cama vem
+   da biblioteca de sons do site, com licença aberta (`som_buscar` pelo clima, com o
+   jeito do som do vídeo): baixe a faixa e escreva o bloco `musicas` com `arq`, `src`,
+   `url`, `titulo` e `autor` dela, e a linha de crédito (CC BY) vai para a descrição.
+   A pasta local (`python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/biblioteca.py cama --clima <clima>`
+   imprime o bloco `musicas` pronto para colar) tem versões instrumentais de músicas
+   famosas com licença desconhecida: só quando a pessoa pedir, nunca em conta de
+   cliente, e o aviso de licença de cada faixa vai junto para o `provas.json` — regras
+   em `referencias/biblioteca.md`. O render abaixa a cama na fala sozinho. Em
    segundo plano, com `Monitor` filtrando `segmentos|MASTER|Traceback|!!`.
    `python3 ${CLAUDE_PLUGIN_ROOT}/skills/beditor/scripts/render_analise.py <projeto> --revisao`
    A primeira rodada paga tudo (rosto, A-roll, clipes, 100% dos segmentos). As
