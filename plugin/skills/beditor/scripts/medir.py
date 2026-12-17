@@ -7,6 +7,11 @@ de quem monta. Aqui o preview e medido: blackdetect por trecho (com o plano
 correspondente), cobertura da timeline e loudness. Falha e falha.
 
 Uso: medir.py preview.mp4 --plano plano.json [--voz voz.m4a --cama trilha.m4a --cama-volume 0.5]
+     [--previa-celular preview-celular.m4a]
+
+Depois dos erros, o teste do celular e do mono vira aviso: o mix somado em
+mono, a fase entre os canais e a cama medida pelo filtro de alto-falante de
+celular, onde musica com muito medio engole a fala.
 """
 import argparse, json, math, re, subprocess, sys
 from pathlib import Path
@@ -41,7 +46,11 @@ def _plano_em(plano, s):
     return None
 
 
-def avaliar(video, plano, voz=None, cama=None, cama_volume=1.0):
+def avaliar(video, plano, voz=None, cama=None, cama_volume=1.0, avisos=None, previa_celular=None):
+    """os erros que reprovam o preview. `avisos` (lista), se vier, recebe o
+    que nao reprova mas a pessoa precisa saber: o teste do celular e do mono
+    (`acabamento.teste_de_celular`), com a previa pelo filtro de celular em
+    `previa_celular`."""
     erros = []
     total, pior = 0.0, []
     for a, b in trechos_pretos(video):
@@ -72,6 +81,9 @@ def avaliar(video, plano, voz=None, cama=None, cama_volume=1.0):
             lc = acabamento.lufs(cama) + 20 * math.log10(max(1e-6, cama_volume))
             if lv - lc < SEPARACAO_MIN_DB:
                 erros.append(f"cama: {lv - lc:.1f} dB abaixo da voz (minimo {SEPARACAO_MIN_DB})")
+    if avisos is not None:
+        celular = acabamento.teste_de_celular(video, voz, cama, cama_volume, previa_celular)
+        avisos.extend(celular["avisos"])
     return erros
 
 
@@ -82,9 +94,13 @@ def main():
     ap.add_argument("--voz")
     ap.add_argument("--cama")
     ap.add_argument("--cama-volume", type=float, default=1.0)
+    ap.add_argument("--previa-celular", help="grava o mix pelo filtro de alto-falante de celular")
     a = ap.parse_args()
     plano = json.loads(Path(a.plano).read_text(encoding="utf-8"))
-    erros = avaliar(a.video, plano, a.voz, a.cama, a.cama_volume)
+    avisos = []
+    erros = avaliar(a.video, plano, a.voz, a.cama, a.cama_volume, avisos, a.previa_celular)
+    for av in avisos:
+        print("· aviso:", av)
     for e in erros:
         print("·", e)
     print("medicao: " + ("FALHOU" if erros else "ok"))

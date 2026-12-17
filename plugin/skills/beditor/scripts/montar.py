@@ -11,12 +11,13 @@ Uso: montar.py --guia guia/guia.json [--fatos guia/fatos.json] --take take.mov
                --falas take.whisper.json --projeto motion/ --edicao edicao/
                [--so-planos] [--sem-preview] [--deslocamento 0]
 """
-import argparse, json, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tempo, travas, acabamento, cor, trilha, medir, validar, sdr, direcao, estilos, mascara  # noqa: E402
+import limpar_voz  # noqa: E402
 import voz as vozlib  # noqa: E402
 
 FPS = 30
@@ -603,6 +604,21 @@ def planos_do_guia(guia, fatos, tabela, fps=FPS):
 
 # ---------- material ------------------------------------------------------
 
+def separacao_da_cama(guia):
+    """o volume da cama: quantos dB ela fica abaixo da voz antes do ducking.
+    O jeito do som do video (no conector, `som_buscar` com `o_que: "jeito"`)
+    diz a quantos dB a cama fica abaixo da FALA, contando o quanto ela abaixa,
+    e a Sofia escreve esse numero em `trilha.abaixoDaVozDb` no guia. O volume
+    e esse numero menos o que o ducking tira (`acabamento.DUCKING_DB`), entre
+    o minimo que o `medir` aceita e 30 dB. Sem o numero, o padrao de sempre."""
+    valor = (guia.get("trilha") or {}).get("abaixoDaVozDb")
+    if valor is None:
+        return acabamento.SEPARACAO_DB
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        raise SystemExit(f"trilha.abaixoDaVozDb tem de ser um numero, veio {valor!r}")
+    return float(min(30.0, max(medir.SEPARACAO_MIN_DB, valor - acabamento.DUCKING_DB)))
+
+
 def cortar_aroll(take, tabela, recorte, edicao, altura=1920):
     """proxy na altura pedida -> pedacos com output seeking -> concat CFR.
     O metodo que provou frame-accuracy: -ss depois do -i, e -r fixo.
@@ -687,6 +703,9 @@ def cortar_aroll(take, tabela, recorte, edicao, altura=1920):
         if len(f) < a1 - a0:                   # fim do take: completa com silencio
             f = np.vstack([f, np.zeros((a1 - a0 - len(f), 2), np.int16)])
         fatias.append(f)
+    # cada emenda ganha 6 ms de fade de cada lado: o jump cut deixa de estalar
+    # e a duracao nao muda uma amostra (`limpar_voz.suavizar_emendas`)
+    fatias = limpar_voz.suavizar_emendas(fatias, SR)
     voz = np.concatenate(fatias)
     total_q = sum(_q(t["brutoAte"]) - _q(t["brutoDe"]) for t in tabela)
     assert len(voz) == total_q * por_quadro, "o som nao fecha com a imagem, amostra a amostra"
@@ -756,6 +775,21 @@ def captions(palavras, tabela, grafia=None):
     return out
 
 
+def drop_no_video(guia, tabela):
+    """o tempo (s, no corte) em que o drop da faixa deve cair: o comeco do
+    momento que o guia aponta em `trilha.dropNoMomento` (a revelacao). Sem
+    ele, ou com um momento cortado ou que nao existe, None."""
+    alvo = (guia.get("trilha") or {}).get("dropNoMomento")
+    if not alvo:
+        return None
+    for m in guia["momentos"]:
+        if m["id"] == alvo and m["decisao"] != "cortar":
+            t = bruto_para_corte(tabela, m["deMs"])
+            return None if t is None else t / 1000
+    print(f"trilha: dropNoMomento {alvo!r} nao e um momento mantido do guia; drop sem encaixe", flush=True)
+    return None
+
+
 def cama(guia, tabela, edicao, projeto):
     movs = []
     for m in guia["momentos"]:
@@ -771,7 +805,8 @@ def cama(guia, tabela, edicao, projeto):
     if faixa:
         # a faixa pronta da biblioteca de sons do site (som_buscar): o caminho e
         # relativo a pasta do guia.json, e main() ja o deixou absoluto
-        trilha.da_biblioteca(faixa, movs, total, wav)
+        trilha.da_biblioteca(faixa, movs, total, wav, drop_em=drop_no_video(guia, tabela),
+                             log=lambda m: print(m, flush=True))
     else:
         trilha.compor(movs, total, wav, estilos.escolher(guia, "musica"))
     m4a = projeto / "public" / "trilha.m4a"
@@ -900,18 +935,28 @@ def main():
         cadeia_arq = edicao / "voz-cadeia.txt"
         cortes_voz = vozlib.cortes_para(take, Path(a.guia).resolve().parent.parent,
                                         log=lambda m: print(m, flush=True))
-        cadeia = acabamento.cadeia_voz(cortes_voz)
+        # a limpeza (`limpar_voz.py`) entra na chave: instalar o DPDFNet ou o
+        # audio-separator depois muda a assinatura, e a voz e refeita
+        limpar = not os.environ.get("BEDITOR_SEM_LIMPEZA")
+        cadeia = acabamento.cadeia_voz(cortes_voz) + (
+            f"\n# {limpar_voz.assinatura()}" if limpar else "\n# sem limpeza")
         cadeia_mudou = not cadeia_arq.exists() or cadeia_arq.read_text(encoding="utf-8") != cadeia
         if corte_mudou or cadeia_mudou or not voz.exists():
             print("acabamento: voz (-14 LUFS)", flush=True)
             com_jcut = cortar_voz(take, tabela, jcuts_por_trecho(guia, tabela), edicao, suf)
-            acabamento.tratar_voz(com_jcut or aroll, voz, cortes_voz)
+            fonte_voz, sem_afftdn = com_jcut or aroll, False
+            if limpar:
+                limpa = edicao / f"voz-limpa{suf}.wav"
+                rel = limpar_voz.tratar(fonte_voz, limpa, edicao / f"voz-limpeza{suf}.json",
+                                        log=lambda m: print(m, flush=True))
+                fonte_voz, sem_afftdn = limpa, rel["ruido_ia"]
+            acabamento.tratar_voz(fonte_voz, voz, cortes_voz, sem_afftdn)
             cadeia_arq.write_text(cadeia, encoding="utf-8")
         if a.etapa == "final" and not guia.get("semMusica"):
             print("cama: a faixa do guia" if (guia.get("trilha") or {}).get("arquivo")
                   else "cama: compondo a trilha por momento", flush=True)
             m4a = cama(guia, tabela, edicao, projeto)
-            plano["trilhaVolume"] = acabamento.volume_da_cama(voz, m4a)
+            plano["trilhaVolume"] = acabamento.volume_da_cama(voz, m4a, separacao_da_cama(guia))
             print(f"cama: volume {plano['trilhaVolume']:.3f}", flush=True)
         elif a.etapa == "final":
             # `semMusica` no guia: a cama sintetica do `trilha.py` nao passa de
@@ -1031,8 +1076,12 @@ def main():
     if a.etapa == "motion":
         print(f"motion: {saida} — reveja momento a momento (GUIA.md tem a ideia de cada um)")
         return
+    avisos = []
     erros = medir.avaliar(saida, plano, projeto / "public" / "voz.m4a",
-                          projeto / "public" / "trilha.m4a", plano["trilhaVolume"])
+                          projeto / "public" / "trilha.m4a", plano["trilhaVolume"], avisos,
+                          previa_celular=saida.with_name(saida.stem + "-celular.m4a"))
+    for av in avisos:
+        print("  · aviso:", av)
     # O teste de imagem do `medir` compara pixel, e no master a grade e o zoom
     # achatam a correlacao: nos 19 e 20 (2026-09-27) ele deu "3 quadros" num
     # master certo e deixou passar 5 quadros num master errado. A energia de

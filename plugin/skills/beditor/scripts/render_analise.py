@@ -99,6 +99,8 @@ import oficina  # noqa: E402
 import visao    # noqa: E402
 from oficina import FPS, H, SR, W  # noqa: E402
 
+DUCKING_VERSAO = "multibanda-v2"   # muda a chave da mistura quando o ducking muda
+
 L_ALVO, L_MIN = 240, 140        # o corte L: alvo e mínimo, em ms
 ENCOSTA = 700                   # cartão marcado até isto antes do pedaço encosta nele
 TETO_LEGENDA = 1500             # grupo de legenda a mais que isto da borda é descartado
@@ -760,7 +762,8 @@ def chave_da_mistura(plano, kv):
     musicas = plano.get("musicas", {})
     return oficina.chave({"voz": kv, "mus": {k: (oficina.identidade(m["arq"]), m["src"]) for k, m in musicas.items()},
                           "trilha": plano.get("trilha", []), "cruzada": plano.get("cruzada", 1.4),
-                          "ganho": plano.get("ganho", 0.0), "cama": acabamento.CAMA, **km_extra})
+                          "ganho": plano.get("ganho", 0.0), "cama": acabamento.CAMA,
+                          "ducking": DUCKING_VERSAO, **km_extra})
 
 
 def audio(cfg, linha, man):
@@ -842,6 +845,19 @@ def audio(cfg, linha, man):
             cama[j:j + len(x)] += x * env
         if trocas:
             print("trilha: " + " → ".join(f"{k}@{t:.1f}s" for t, k in trocas), flush=True)
+        if trocas and GANHO > 0:
+            # a cama abaixa e abre o buraco de 2,6 kHz so onde a voz fala
+            # (`ducking.py`, os mesmos numeros do CapCut e do DaVinci). O
+            # `ganho` do plano foi acertado de ouvido para baixo da fala: ele
+            # continua valendo ali, e nas pausas longas (mais que a rampa) a
+            # cama sobe os dB do ducking, em vez de afundar sob a voz.
+            import ducking
+            import fala
+            achados, motor = fala.trechos(fala.mono(voz), SR, log=None)
+            desce, volta = ducking.tempos_da_rampa()
+            mapa = fala.juntar(achados, ducking.ANTES_S, ducking.DEPOIS_S, desce + volta)
+            cama, _ = ducking.abaixar(cama, mapa, SR, 10 ** (ducking.ABAIXA_DB / 20))
+            print(f"ducking: {len(mapa)} trecho(s) de fala ({motor})", flush=True)
         mix = voz * voz_ganho
         n = min(len(mix), len(cama))
         mix[:n] += (cama[:n] * GANHO)[:, None]
@@ -865,7 +881,10 @@ def audio(cfg, linha, man):
             mix /= pico
             print(f"mistura normalizada (pico era {pico:.2f})", flush=True)
         mix_p.write_bytes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
-        oficina.ffmpeg("-f", "s16le", "-ar", SR, "-ac", "2", "-i", str(mix_p), "-c:a", "aac", "-b:a", "256k", str(m4a))
+        # o mix inteiro (voz + cama + efeitos) em -14 LUFS e -1,5 dBTP, em duas passadas
+        cru = ["-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", str(mix_p)]
+        norm = acabamento.filtro_loudnorm_2passes(acabamento.medir_loudnorm(mix_p, args_entrada=cru))
+        oficina.ffmpeg(*cru, "-af", norm, "-c:a", "aac", "-b:a", "256k", str(m4a))
     man.etapa("audio", int(refeita_voz) + int(refeita_mix), 2 - int(refeita_voz) - int(refeita_mix), t0=t0)
     return voz_p, mix_p, m4a
 

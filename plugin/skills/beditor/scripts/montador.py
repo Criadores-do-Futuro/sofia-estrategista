@@ -611,6 +611,11 @@ def main():
     cmd += ["-t", f"{dur:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
             "-movflags", "+faststart", str(saida)]
     subprocess.run(cmd, check=True)
+    if len(mix) > 1:
+        # voz + cama + swoosh somados passam do teto: o mix inteiro em duas passadas
+        import acabamento
+        norm = acabamento.normalizar_mix(saida)
+        print(f"mix: {norm['antes']:.1f} -> {norm['depois']:.1f} LUFS ({norm['motor']})", flush=True)
     print(f"pronto: {saida}")
 
 

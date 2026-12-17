@@ -110,6 +110,30 @@ class TestMontar(unittest.TestCase):
         self.assertEqual(ps[1]["palavras"], ["segunda", "longa"])
         self.assertFalse(ps[1]["legenda"])
 
+    def test_drop_cai_no_comeco_do_momento_apontado(self):
+        g = json.loads(json.dumps(GUIA))
+        tab = montar.tabela_corte([{"brutoDe": 0, "brutoAte": 4250}, {"brutoDe": 5250, "brutoAte": 10000}])
+        segundo = g["momentos"][1]
+        g["trilha"] = {"arquivo": "a.mp3", "dropNoMomento": segundo["id"]}
+        esperado = montar.bruto_para_corte(tab, segundo["deMs"]) / 1000
+        self.assertEqual(montar.drop_no_video(g, tab), esperado)
+        g["trilha"]["dropNoMomento"] = "nao-existe"
+        self.assertIsNone(montar.drop_no_video(g, tab))
+        del g["trilha"]["dropNoMomento"]
+        self.assertIsNone(montar.drop_no_video(g, tab))
+
+    def test_jeito_do_som_muda_quanto_a_cama_fica_abaixo_da_voz(self):
+        self.assertEqual(montar.separacao_da_cama({}), montar.acabamento.SEPARACAO_DB)
+        # o jeito diz a cama na fala; o volume e ela menos o que o ducking tira
+        self.assertEqual(montar.separacao_da_cama({"trilha": {"arquivo": "a.mp3", "abaixoDaVozDb": 23}}),
+                         23 - montar.acabamento.DUCKING_DB)
+        # nunca abaixo do minimo que o medir aceita, nunca a ponto de sumir
+        self.assertEqual(montar.separacao_da_cama({"trilha": {"abaixoDaVozDb": 18}}),
+                         montar.medir.SEPARACAO_MIN_DB)
+        self.assertEqual(montar.separacao_da_cama({"trilha": {"abaixoDaVozDb": 60}}), 30.0)
+        with self.assertRaises(SystemExit):
+            montar.separacao_da_cama({"trilha": {"abaixoDaVozDb": "alto"}})
+
 
 if __name__ == "__main__":
     unittest.main()

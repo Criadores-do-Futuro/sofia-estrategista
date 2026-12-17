@@ -187,19 +187,80 @@ def expressao_do_ganho(movimentos, rampa=0.5):
     return expr
 
 
-def da_biblioteca(arquivo, movimentos, total, saida_wav, entrada=0.3, saida=1.5):
+DROP_SR = 8000            # o grave cabe folgado em 8 kHz
+DROP_PASSO = 0.05         # s entre medidas
+DROP_JANELA = 0.5         # s de cada lado do salto
+DROP_MIN_DB = 6.0         # menos que isso nao e drop, e so a musica crescendo
+
+
+def achar_drop(arquivo):
+    """o drop da faixa: o maior salto de energia no grave (ate 150 Hz) entre
+    duas janelas vizinhas de meio segundo. Devolve (tempo em s, salto em dB),
+    ou (None, salto) quando nenhum salto passa de 6 dB. O mesmo criterio do
+    ouvido das referencias (`scripts/ouvir_referencia.py`)."""
+    import numpy as np
+    bruto = subprocess.run(["ffmpeg", "-v", "error", "-i", str(arquivo), "-vn", "-ac", "1",
+                            "-af", "lowpass=f=150,lowpass=f=150", "-ar", str(DROP_SR),
+                            "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(bruto, np.float32)
+    passo = int(DROP_PASSO * DROP_SR)
+    n = int(DROP_JANELA / DROP_PASSO)
+    quadros = len(x) // passo
+    if quadros < 3 * n:
+        return None, None
+    energia = (x[:quadros * passo].reshape(quadros, passo).astype(np.float64) ** 2).mean(axis=1)
+    media = np.convolve(energia, np.ones(n) / n, mode="valid")
+    media = np.maximum(media, max(float(media.max()) * 1e-6, 1e-12))   # piso 60 dB abaixo
+    salto = 10 * np.log10(media[n:] / media[:-n])
+    i = int(np.argmax(salto))
+    if salto[i] < DROP_MIN_DB:
+        return None, round(float(salto[i]), 1)
+    return round((i + n) * DROP_PASSO, 2), round(float(salto[i]), 1)
+
+
+def inicio_para_o_drop(drop_da_faixa, drop_no_video):
+    """de onde a faixa comeca para o drop dela cair no tempo do video: corta o
+    comeco da faixa. Se o drop vem antes do ponto pedido, cortar nao resolve
+    (atrasar a entrada deixaria o gancho sem musica): devolve None."""
+    if drop_da_faixa is None or drop_no_video is None or drop_da_faixa < drop_no_video:
+        return None
+    return round(drop_da_faixa - drop_no_video, 3)
+
+
+def da_biblioteca(arquivo, movimentos, total, saida_wav, entrada=0.3, saida=1.5, drop_em=None,
+                  log=print):
     """Uma faixa pronta (biblioteca de sons do site, licenca aberta) no lugar da
     cama composta: entra com subida curta (o gancho ja tem musica), repete se
     for mais curta que o video, segue o `musica.cama` de cada momento e desce
     nos ultimos `saida` segundos. Sai um WAV de 48 kHz estereo; o volume base
-    continua saindo do LUFS medido (`acabamento.volume_da_cama`)."""
+    continua saindo do LUFS medido (`acabamento.volume_da_cama`).
+
+    `drop_em` (s, no tempo do video): o drop da faixa, medido, cai ali (a
+    revelacao). A faixa comeca do ponto que faz isso, e o drop, que e um
+    tempo forte da musica, fica no tempo. Devolve de onde a faixa comecou."""
     arquivo = Path(arquivo)
     if not arquivo.is_file():
         raise SystemExit(f"trilha: a faixa do guia (trilha.arquivo) nao existe: {arquivo}")
     fim = max(0.0, total - saida)
+    inicio = 0.0
+    if drop_em is not None:
+        quando, salto = achar_drop(arquivo)
+        comeco = inicio_para_o_drop(quando, drop_em)
+        if comeco is None:
+            motivo = (f"a faixa nao tem drop claro (maior salto {salto} dB)" if quando is None
+                      else f"o drop da faixa ({quando:.1f} s) vem antes da revelacao ({drop_em:.1f} s)")
+            if log:
+                log(f"trilha: {motivo}; a faixa entra do comeco")
+        else:
+            inicio = comeco
+            if log:
+                log(f"trilha: drop da faixa em {quando:.1f} s (+{salto} dB) cai aos {drop_em:.1f} s "
+                    f"do video; a faixa comeca em {inicio:.1f} s")
     # asetpts: a repeticao de um MP3 deixa buracos no relogio, e o -t corta pelo relogio
     af = (f"aresample={SR},asetpts=N/SR/TB,volume='{expressao_do_ganho(movimentos)}':eval=frame,"
           f"afade=t=in:d={entrada},afade=t=out:st={fim:.3f}:d={saida}")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(arquivo),
+    corte = ["-ss", f"{inicio:.3f}"] if inicio > 0 else []
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", *corte, "-i", str(arquivo),
                     "-t", f"{total:.3f}", "-af", af, "-ac", "2", "-ar", str(SR), str(saida_wav)],
                    check=True)
+    return inicio
