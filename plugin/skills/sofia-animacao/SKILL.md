@@ -141,7 +141,8 @@ O projeto e a pasta do filme ficam: o projeto permite alongar ou corrigir o film
 O pedido chega colado do painel ("aplica as escolhas do painel do som no vídeo ..."). `som_ver_video` mostra o que
 ela mudou, em palavras, e traz um link novo da mixagem. Na pasta do filme, rode o `mixar.mjs` com esse link e
 `--saida som/trilha.wav`, junte de novo (`juntar.mjs` com `--foley som/foley.wav`, numa saída nova, como
-`<filme>-2.mp4`), entregue e chame `som_aplicado`. A imagem não renderiza de novo. Se ela trocou a voz, o filme
+`<filme>-2.mp4`), entregue e chame `som_aplicado` com o `id` e o `escolhido_em` que o `mixar.mjs` mostrou no fim
+(se ela salvou outra escolha nesse meio-tempo, a nova fica pendente e você monta de novo). A imagem não renderiza de novo. Se ela trocou a voz, o filme
 renderiza de novo: as bocas seguem o tempo das falas novas.
 
 ## Para alongar ou corrigir um filme pronto
