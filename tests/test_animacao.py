@@ -97,5 +97,41 @@ class Som(unittest.TestCase):
                 self.assertAlmostEqual(w.getnframes() / w.getframerate(), 8.0, places=2)
 
 
+@unittest.skipUnless(TEM_NODE and shutil.which('ffmpeg'), 'node e ffmpeg necessários')
+class Juntar(unittest.TestCase):
+    """O juntar põe a trilha da biblioteca e, por baixo, o foley do sintetizador, e normaliza para as redes."""
+
+    def _arquivos(self, temp):
+        video, trilha, foley = Path(temp) / 'mudo.mp4', Path(temp) / 'trilha.wav', Path(temp) / 'foley.wav'
+        ff = ['ffmpeg', '-y', '-v', 'error']
+        subprocess.run([*ff, '-f', 'lavfi', '-i', 'color=c=black:s=64x112:d=2:r=10', '-pix_fmt', 'yuv420p', str(video)], check=True)
+        subprocess.run([*ff, '-f', 'lavfi', '-i', 'sine=f=220:d=2', '-ac', '2', str(trilha)], check=True)
+        subprocess.run([*ff, '-f', 'lavfi', '-i', 'sine=f=3000:d=2', '-ac', '2', str(foley)], check=True)
+        return video, trilha, foley
+
+    def _tem_audio(self, arquivo):
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name',
+                            '-of', 'csv=p=0', str(arquivo)], capture_output=True, text=True)
+        return r.stdout.strip()
+
+    def test_junta_trilha_e_foley(self):
+        with tempfile.TemporaryDirectory() as temp:
+            video, trilha, foley = self._arquivos(temp)
+            saida = Path(temp) / 'filme.mp4'
+            node(SKILL / 'scripts/juntar.mjs', '--video', video, '--som', trilha, '--foley', foley, '--saida', saida)
+            self.assertEqual(self._tem_audio(saida), 'aac')
+            sem = Path(temp) / 'sem-foley.mp4'
+            node(SKILL / 'scripts/juntar.mjs', '--video', video, '--som', trilha, '--saida', sem)
+            self.assertEqual(self._tem_audio(sem), 'aac')
+
+    def test_recusa_volume_do_foley_fora_da_faixa(self):
+        with tempfile.TemporaryDirectory() as temp:
+            video, trilha, foley = self._arquivos(temp)
+            r = node(SKILL / 'scripts/juntar.mjs', '--video', video, '--som', trilha, '--foley', foley,
+                     '--volume-do-foley', '6', '--saida', Path(temp) / 'x.mp4', ok=False)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('--volume-do-foley', r.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

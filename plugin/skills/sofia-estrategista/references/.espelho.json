@@ -9,9 +9,15 @@
     "avatar_apagar",
     "avatar_editar",
     "avatar_salvar",
+    "cadernos_apagar",
+    "cadernos_apagar_pasta",
+    "cadernos_criar",
+    "cadernos_editar",
+    "cadernos_pasta",
     "carrossel_apagar",
     "carrossel_postado",
     "carrossel_salvar",
+    "cenario_salvar",
     "cerebro_bolha",
     "cerebro_desfazer",
     "cerebro_esquecer",
@@ -23,6 +29,12 @@
     "cerebro_preferencia",
     "definir_estilo_de_insert",
     "definir_onde_usa",
+    "elenco_apagar",
+    "elenco_salvar",
+    "laboratorio_anotar",
+    "laboratorio_apagar",
+    "laboratorio_compartilhar",
+    "laboratorio_enviar",
     "marcar_etapa",
     "perfil_definir_alvo",
     "perfil_desfazer_alvo",
@@ -65,6 +77,8 @@
     "sofia_grifos",
     "sofia_perfil",
     "sofia_preparar_escrita",
-    "sofia_salvar"
+    "sofia_salvar",
+    "som_aplicado",
+    "som_salvar_video"
   ]
 }

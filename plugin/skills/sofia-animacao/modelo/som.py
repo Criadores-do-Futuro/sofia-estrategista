@@ -1,14 +1,20 @@
-"""Som do filme. uso: SOFIA_SOM=<pasta som/ da skill> python3 som.py <saida.wav>"""
+"""Foley e ambiente do filme: o som do personagem e do lugar, sem música.
+
+A música e os efeitos vêm da biblioteca de sons do site (som_buscar, som_salvar_video e mixar.mjs: som/trilha.wav).
+Aqui entra só o que a biblioteca não tem, preso aos tempos-chave (CUE) do animation.js: roupa, respiração, riso,
+passos, vento, motor. O juntar.mjs põe este arquivo por baixo da trilha (--foley).
+
+uso: SOFIA_SOM=<pasta som/ da skill> python3 som.py <pasta do filme>/som/foley.wav
+"""
 import os
 import sys
 
 sys.path.insert(0, os.environ.get('SOFIA_SOM', os.path.dirname(os.path.abspath(__file__))))
-from sintetizador import Mesa, kalimba, nota, vento  # noqa: E402
+from sintetizador import Mesa, tecido, vento  # noqa: E402
 
 DUR = 10.0
+CUE = {'gesto': 1.2}
 m = Mesa(DUR)
-m.acordes([(0.2, 5, 'D', 'add9'), (5, 5, 'G', 'maj7')], volume=0.3)
-for k, n in enumerate(['F#5', 'A5', 'B5', 'A5']):
-    m.musica(0.6 + k * 0.7, kalimba(nota(n)), 0.2)
 m.cama(0, DUR, vento, 0.3)
-m.gravar(sys.argv[1] if len(sys.argv) > 1 else 'som.wav')
+m.efeito(CUE['gesto'], tecido(0.5), 0.35)
+m.gravar(sys.argv[1] if len(sys.argv) > 1 else 'foley.wav')
