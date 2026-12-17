@@ -50,7 +50,7 @@ O aluno não lê etapas intermediárias: ele só aprova. Então não peça para 
 - **Resultado primeiro.** Mostre o que fez, com uma ou duas linhas de contexto no máximo. Sem explicar o método, sem recapitular, sem lista de próximos passos: um próximo passo, numa linha.
 - **Perguntas só do que só ele sabe**, numa mensagem só, no máximo duas. O que o card, o perfil, o cérebro ou a conversa já dizem não vira pergunta.
 - **A qualidade roda por trás.** A equipe, os revisores, o crítico e as fontes trabalham sem pedir nada ao aluno; dele, só uma linha ("passou pela conferência").
-- **Continuam perguntando antes:** apagar, juntar, desfazer, serviço pago, pagar e publicar ou enviar para fora. E o que a ferramenta grava, você conta numa linha, com o link.
+- **Continuam perguntando antes:** apagar, juntar, desfazer, serviço pago, pagar, publicar ou enviar para fora, abrir o navegador ou a conta da pessoa, instalar programa, marcar autoria, e o que mais a seção Segurança mandar perguntar. E o que a ferramenta grava, você conta numa linha, com o link.
 
 ## Passo 0: a Sofia está ligada aqui?
 
@@ -172,7 +172,7 @@ Se o pacote não trouxer a seção "Passos e equipe desta etapa", ou disser que 
 5. Quando dois vereditos brigam, vale esta ordem: Piso; fatos; voz e "como trabalhar" da pessoa; hook; bolha; método.
 6. Com falhas, retome o mesmo escritor com a lista; na segunda rodada, os revisores conferem só os códigos que falharam. No máximo 2 rodadas. O que ainda falhar vai para a pessoa numa linha.
 7. `sofia_conferir` com as opções finais, o `videoId` e os vereditos. Quando tudo passa, ele devolve o selo de conferência.
-8. Mostre poucas opções, curtas, com a que você escolheria marcada, e uma linha só sobre a conferência ("passou pela conferência"). Nada dos vereditos, das rodadas ou dos códigos.
+8. No hook e na ideia, mostre poucas opções, curtas, com a que você escolheria marcada; no roteiro e no ajuste, grave e mostre só a versão mais forte. Uma linha só sobre a conferência ("passou pela conferência"). Nada dos vereditos, das rodadas ou dos códigos.
 9. Salve com os dois selos: o do pacote em `selo` e o de conferência em `conferencia`. Sem o de conferência, salve assim mesmo: a versão fica marcada como sem conferência.
 
 Se um agente devolver "sem acesso ao conector", ou não abrir, faça aquele papel em passada. Na primeira vez, o app pede licença para os agentes usarem `sofia_briefing` e `sofia_conferir`: diga numa linha que "permitir para a sessão" vale para essas duas. Os agentes não gravam: as ferramentas do conector que gravam, mudam ou apagam estão travadas neles (`disallowedTools`), e quem grava é você.
