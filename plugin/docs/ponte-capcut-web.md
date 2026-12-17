@@ -20,7 +20,7 @@ descartá-los. Para áudio separado, o chamador informa por clipe o papel `fala`
 oficial só expõe MUSIC e SOUND: fala é mapeada para SOUND e exige verificação de
 reprodução no editor. Para evitar duplicidade, não se permite o mesmo trecho
 de áudio em sobreposição ao áudio original do vídeo; silencie o vídeo se a fala
-for inserida numa pista separada. J-cuts usam vídeo mudo e áudio independente com
+for inserida numa pista separada (é o caso da voz limpa por `skills/beditor/scripts/limpar_voz.py`). O volume é fixo por clipe, sem keyframe: o ducking da música entra pronto no WAV de `skills/beditor/scripts/ducking.py --saida`, com volume 1. J-cuts usam vídeo mudo e áudio independente com
 intervalos próprios e preservam os tempos informados no plano. Legendas automáticas usam seu fluxo oficial próprio.
 O builder pode indicar que a duração real da mídia não foi verificada; o chamador
 precisa verificar. Todos os timestamps são milissegundos.

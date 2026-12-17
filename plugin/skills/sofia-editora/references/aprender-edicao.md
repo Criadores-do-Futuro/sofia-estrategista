@@ -48,7 +48,17 @@ Cada prancha tem 25 quadros (5 por 5), em ordem, da esquerda para a direita e de
 
 - Transcrição com tempo por palavra: `python3 "$RAIZ/scripts/transcrever_referencia.py" VIDEO --modelo MODELO.pt --saida TRANSCRICAO.json --idioma pt` (outras trilhas com `--trilha`). Revise ouvindo quando possível. Veja `docs/transcricao-local.md`.
 - Para pôr os indícios de fala no manual: `python3 "$RAIZ/scripts/adicionar_transcricao_ao_manual.py" MANUAL.json TRANSCRICAO.json --referencia ref-1 --saida MANUAL-FALA.json`.
-- Você não escuta a trilha. Silêncio e nível medidos, mais a transcrição, mostram respiros, cortes na fala e onde entra outra voz. Música, efeito sonoro e J-cut ou L-cut ficam como `inferido`, com a evidência, ou `indisponivel`.
+- O ouvido da referência: separa a voz da música, mede o volume de cada uma, acha a batida (BPM), o drop e cada efeito sonoro com o tempo e um palpite do tipo (riser, whoosh, impacto, pop, sino).
+
+```sh
+python3 "$RAIZ/scripts/ouvir_referencia.py" VIDEO --saida ANALISE/ref-1-ouvido.json \
+  --notas ANALISE/ref-1-ouvido.md --observacoes ANALISE/ref-1-obs-som.json --referencia ref-1 \
+  [--transcricao TRANSCRICAO.json]
+python3 "$RAIZ/scripts/enriquecer_manual_estilo.py" MANUAL.json --observacoes ANALISE/ref-1-obs-som.json --saida MANUAL-SOM.json
+```
+
+  Ele usa o que estiver instalado e diz o que faltou: `audio-separator` (ou Demucs) para separar a voz, `beat_this` (ou librosa) para a batida, `panns_inference` ou CLAP para dar nome ao efeito. Sem nada disso, mede a mistura inteira com FFmpeg e numpy, e a transcrição separa a fala das pausas. Não sobrescreve arquivo que já existe. A loudness, o BPM e o drop entram como `medido`; o tipo de cada efeito entra como `inferido`, com a confiança. O `.md` é para ler e passar ao `analista-de-edicao` junto com as pranchas. Instale um programa só depois de perguntar.
+- Silêncio e nível medidos, mais a transcrição, mostram respiros, cortes na fala e onde entra outra voz. J-cut e L-cut continuam `inferido`, com a evidência, ou `indisponivel`.
 
 ## 5. Ler a edição, bloco a bloco
 
@@ -114,6 +124,6 @@ Siga o Caminho 1 do SKILL.md com este estilo escolhido. No plano editorial, cada
 ## Limites que você conta à pessoa
 
 - Medição de quadro não reconhece efeito, fonte exata, máscara, tracking nem intenção. Isso vem da leitura das pranchas, e fica como hipótese quando não há prova.
-- Você não ouve a trilha. Música e efeito sonoro são inferidos pelo nível, pelo silêncio, pela transcrição e pela imagem, ou ficam como não verificáveis.
+- Você não ouve como gente. O ouvido mede volume, batida, drop e o tempo de cada efeito; o nome do efeito é palpite (pelo formato do som, ou por um modelo de rótulos se estiver instalado) e fica como hipótese. Música famosa reconhecida na referência não vai para o vídeo novo: a pessoa põe pelo app da rede ao postar.
 - Sem o projeto original, parâmetros (curva do zoom, nome da fonte, preset de cor) são aproximações.
 - O estilo de outra pessoa é referência de linguagem. Marca, texto, provas e rosto dela não vão para o vídeo novo.

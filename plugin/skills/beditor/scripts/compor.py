@@ -809,6 +809,12 @@ def main():
             legenda = faixa_legenda(plano, captions, raiz, W, H, out)
     print("finalizando: legenda, voz, cama, grade", flush=True)
     finalizar(base, plano, raiz, legenda, final, a.crf, W, H)
+    # A voz ja sai em -14 LUFS, mas a musica e os efeitos somam por cima e o
+    # pico passa do teto. O mix inteiro passa pelas duas passadas, sem
+    # recomprimir o video.
+    norm = acabamento.normalizar_mix(final)
+    print(f"mix: {norm['antes']:.1f} -> {norm['depois']:.1f} LUFS, pico {norm['pico']} dBTP "
+          f"({norm['motor']})", flush=True)
     for f in out.glob("_pass*.mp4"):
         f.unlink()
     shutil.rmtree(out / "clips", ignore_errors=True)

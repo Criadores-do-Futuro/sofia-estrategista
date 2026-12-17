@@ -54,6 +54,7 @@
 | Quando | Skill do conector | Sem skills: `sofia_metodo` com |
 |---|---|---|
 | Antes da primeira ferramenta `som_`, antes de pôr música ou efeito num vídeo e quando a pessoa pede para trocar a música, os efeitos ou a voz (ou cola o pedido do painel do som) | `som` | `guias/som` |
+| O detalhe de cada parte do som, quando o guia não basta: as regras, os seis jeitos por tipo de vídeo, os efeitos e o momento de cada um, os climas da música, os passos da voz, a mistura, as músicas em alta, as ferramentas e as bibliotecas | `som` | `som/regras`, `som/jeitos`, `som/efeitos`, `som/climas`, `som/voz`, `som/mixagem`, `som/em-alta`, `som/ferramentas`, `som/bibliotecas` |
 
 ## O que fica no plugin
 

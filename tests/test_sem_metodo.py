@@ -83,7 +83,7 @@ PERMITIDOS = {
 
 # O que o site serve (origin/main em d7bc980, depois do PR 212, com as habilidades video-* do PR 211, mais o guia
 # avatares da 2.10.0, o guia carrosseis da 2.14.0, os guias laboratorio e cadernos com o caminho-estudo-de-perfil, que
-# o site ganhou depois, e o guia som da 2.19.0). Com SOFIA_WEBAPP, vale o checkout.
+# o site ganhou depois, o guia som da 2.19.0 e as peças som/* da 2.20.0). Com SOFIA_WEBAPP, vale o checkout.
 SKILLS_DO_CONECTOR = set("""
 sofia quadro vendas perfis referencias cerebro avatares carrosseis caminho-ideias caminho-roteiro caminho-modelar equipe-sem-agentes
 caminho-edicao venda-cobrar-mais venda-montar-a-oferta venda-conduzir-a-reuniao venda-identificacao-e-urgencia
@@ -112,6 +112,7 @@ knowledge/principios-exemplos linguagem-simples modelo-de-ideia pesquisa-de-bolh
 principios principios-resumo regras-universais sem-slop sem-slop-resumo storyboard vendas/caminho-da-venda
 vendas/cobrar-mais vendas/conduzir vendas/conduzir-a-reuniao vendas/identificacao-e-urgencia vendas/montar-a-oferta
 vendas/objecoes-e-sumiu vendas/prospeccao vendas/renovar-indicar-e-crescer voz-do-aluno zona-de-fixacao
+som/regras som/jeitos som/efeitos som/climas som/voz som/mixagem som/em-alta som/ferramentas som/bibliotecas
 """.split())
 
 CARREGUE = re.compile(r'[Cc]arregue `([a-z0-9-]+)` do conector')

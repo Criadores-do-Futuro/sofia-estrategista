@@ -98,8 +98,12 @@ Leia `referencias/som.md`. A pasta do filme (`<fora>`, a mesma do MP4) guarda `s
 pasta que a pessoa abre no painel do som.
 
 1. **A trilha.** Com o conector, leia o guia `som` (a skill `som` do conector, ou `sofia_metodo` com
-   `guias/som`), uma vez por conversa. `som_buscar` com o clima traz as faixas; com `o_que: "efeito"`, os
-   efeitos. Marque cada efeito num `CUE`. `som_salvar_video` guarda a receita (com `pasta: "<fora>"` e
+   `guias/som`), uma vez por conversa; o detalhe está nas peças `som/regras`, `som/jeitos`, `som/efeitos`,
+   `som/climas`, `som/voz`, `som/mixagem`, `som/em-alta`, `som/ferramentas` e `som/bibliotecas`
+   (`sofia_metodo`). Primeiro o jeito do som, pelo tipo do filme (`som_buscar` com `o_que: "jeito"`; em
+   desenho animado, quase sempre `historia` ou `humor`), gravado em `opcoes.jeito` da receita: ele manda em
+   quantos efeitos entram, quais nunca entram e onde fica o silêncio. `som_buscar` com o clima traz as faixas;
+   com `o_que: "efeito"`, os efeitos. Marque cada efeito num `CUE`. `som_salvar_video` guarda a receita (com `pasta: "<fora>"` e
    `arquivos.video: "<filme>.mp4"`) e devolve o link do painel, a linha de crédito da música e os comandos.
    Rode os comandos na pasta do filme: o `mixar.mjs` grava `som/trilha.wav` no computador da pessoa, de graça.
 2. **O foley.** Escreva o `som.py` do projeto só com o som do personagem e do lugar, sem música, e gere:
@@ -130,7 +134,11 @@ trilha e normaliza a altura do som para -14 LUFS, o padrão das redes. Sem o con
 ## Passo 8. Entregar
 
 Mande o MP4 final e o link do painel do som, com esta linha: "Se quiser trocar a música, os efeitos ou a voz, abra
-aqui, escolha a pasta do vídeo e ouça na hora." Mande também a linha de crédito da música para a descrição do post.
+aqui, escolha a pasta do vídeo e ouça na hora. Lá você também ouve as outras vozes grátis e pode pedir uma." Mande
+também a linha de crédito da música para a descrição do post. Sugira 1 ou 2 músicas em alta que combinam com o filme
+(o `som_salvar_video` já traz; `som_buscar` com `o_que: "em_alta"` mostra todas), só com o link, com o aviso que vem
+junto: conta de empresa não tem as músicas famosas no app, a versão instrumental não resolve (a rede reconhece a
+melodia), e o caminho seguro é postar com a parecida da biblioteca. A música famosa nunca entra no MP4.
 Diga em poucas linhas o que foi escolhido pela pessoa e o que a Sofia escolheu por ela (título, cores, desenho dos
 personagens, música), para ela pedir troca. Apague só os quadros de teste e diga em uma linha quanto espaço voltou.
 O projeto e a pasta do filme ficam: o projeto permite alongar ou corrigir o filme, e a pasta (o MP4, o `mudo.mp4` e
@@ -143,7 +151,10 @@ ela mudou, em palavras, e traz um link novo da mixagem. Na pasta do filme, rode 
 `--saida som/trilha.wav`, junte de novo (`juntar.mjs` com `--foley som/foley.wav`, numa saída nova, como
 `<filme>-2.mp4`), entregue e chame `som_aplicado` com o `id` e o `escolhido_em` que o `mixar.mjs` mostrou no fim
 (se ela salvou outra escolha nesse meio-tempo, a nova fica pendente e você monta de novo). A imagem não renderiza de novo. Se ela trocou a voz, o filme
-renderiza de novo: as bocas seguem o tempo das falas novas.
+renderiza de novo: as bocas seguem o tempo das falas novas. Quando ela pediu uma voz grátis no painel
+(`vozPedida`), o `som_ver_video` avisa: gere as falas de novo com essa voz (um arquivo por fala), meça o começo e
+o fim de cada uma, salve a receita com `som_salvar_video`, o `id` e as opções que ele mostra, ajuste os `CUE` das
+bocas aos tempos novos, renderize e entregue; nesse caso não precisa de `som_aplicado`.
 
 ## Para alongar ou corrigir um filme pronto
 
