@@ -74,6 +74,9 @@ Sem o bloco "A arte que escolhi" e com o conector ligado, o pedido "edita no est
 X" (pelo nome ou pelo id) chama `estilo_de_edicao`, e a arte salva vale como dado, com
 as mesmas regras; com o bloco colado, a arte salva só completa o que falta. Veja "A
 arte salva na conta" em `estilos-do-site.md`.
+Sem estilo pedido e com o conector ligado, leia antes os favoritos de edição do
+perfil do vídeo (`edicao_favoritos`) e escolha entre eles, como manda "Os favoritos
+de edição do perfil" em `estilos-do-site.md`; o pedido do chat vale mais.
 
 Estilo visual e formato são escolhas distintas: `collage-broll` pode ilustrar um
 trecho de `analise`, motion ou tela dividida, sem trocar o formato inteiro. É uma
