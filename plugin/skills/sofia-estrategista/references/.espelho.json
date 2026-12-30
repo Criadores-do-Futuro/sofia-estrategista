@@ -51,6 +51,7 @@
     "planejamento_editar_projeto",
     "planejamento_estruturar_card",
     "planejamento_guardar_card",
+    "planejamento_guardar_fala",
     "planejamento_juntar_duplicado",
     "planejamento_mover_card",
     "planejamento_postado",
